@@ -103,9 +103,13 @@
             <div class="tree-tools">
               <button type="button" class="btn ghost small" id="tree-expand">Expand all</button>
               <button type="button" class="btn ghost small" id="tree-fold">Fold to G4</button>
-              <span class="tree-hint">click a name for the panel · ▸ opens a house</span>
+              <span class="tree-hint">click a box for the panel · the round badge opens or closes a house</span>
             </div>
-            <div class="tree-body" id="tree-body"></div>
+            <div class="chart" id="chart">
+              <div class="chart-head" id="chart-head"></div>
+              <svg class="chart-links" id="chart-links" aria-hidden="true"></svg>
+              <div class="chart-boxes" id="chart-boxes"></div>
+            </div>
           </div>
         </section>
 

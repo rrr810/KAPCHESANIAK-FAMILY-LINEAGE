@@ -33,6 +33,7 @@ const state = {
   mode: "tree",
   treeFolded: new Set(),
   treeDefaultDone: false,
+  chartScrolled: false,
   published: false,
   collapsed: new Set(),
   editing: false,
@@ -526,63 +527,133 @@ function applyDefaultFold({ model, kids, roots }) {
   for (const r of roots) walk(r, 0);
 }
 
-function treeRowHTML(p, model, kids, marriedIn) {
+/* geometry of the chart: one column per generation, one slot per person */
+const CHART = { boxW: 176, boxH: 58, colW: 218, rowH: 64, headH: 34, padTop: 40 };
+
+function boxMeta(p, model, marriedIn) {
   const gen = model.generationOf.get(p.id);
-  const children = kids.get(p.id) || [];
-  const folded = state.treeFolded.has(p.id);
-  const spouses = (p.spouses || []).map((id) => model.byId.get(id)).filter(Boolean).filter(marriedIn);
   const bits = [];
-  if (gen !== undefined) bits.push(`<span class="gpill">G${gen + 1}</span>`);
+  if (gen !== undefined) bits.push(`G${gen + 1}`);
   if (p.born) bits.push(`b. ${p.born}`);
-  if (p.died || p.deceased) bits.push(p.died ? `d. ${p.died}` : "late");
-  if (p.source) bits.push(esc(p.source));
-
-  const rowCls = [
-    "trow",
-    p.id === state.selectedId ? "is-selected" : "",
-    p.id === state.homeId ? "is-home" : "",
-    p.died || p.deceased ? "is-dead" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const toggle = children.length
-    ? `<button type="button" class="tfold" data-fold="${esc(p.id)}" aria-label="${folded ? "Open" : "Fold"} ${esc(p.given)}" aria-expanded="${!folded}">${folded ? "▸" : "▾"}</button>`
-    : `<span class="tfold is-empty"></span>`;
-
-  const spousesHTML = spouses.length
-    ? `<span class="tsp">⚭ ${spouses
-        .map((sp) => `<button type="button" data-id="${esc(sp.id)}">${esc(sp.given)}</button>`)
-        .join(" ")}</span>`
-    : "";
-
-  return `<div class="tnode">
-    <div class="${rowCls}">
-      ${toggle}
-      <button type="button" class="tname" data-id="${esc(p.id)}">${esc(p.given)}${p.family ? " " + esc(p.family) : ""}${
-        p.provisional ? " [?]" : ""
-      }</button>
-      ${spousesHTML}
-      <span class="tdesc">${bits.join(" · ")}</span>
-    </div>
-    ${children.length && !folded ? `<div class="tkids">${children.map((c) => treeRows(c, model, kids, marriedIn)).join("")}</div>` : ""}
-  </div>`;
-}
-
-function treeRows(p, model, kids, marriedIn) {
-  return treeRowHTML(p, model, kids, marriedIn);
+  if (p.died) bits.push(`d. ${p.died}`);
+  else if (p.deceased) bits.push("late");
+  if (p.source) bits.push(p.source);
+  const spouses = (p.spouses || []).map((id) => model.byId.get(id)).filter(Boolean).filter(marriedIn);
+  const sp = spouses.length ? `⚭ ${spouses.map((x) => x.given).join(", ")} · ` : "";
+  return `${sp}${bits.join(" · ")}`;
 }
 
 function renderTree() {
-  const box = $("#tree-body");
-  if (!box || !state.model) return;
+  const host = $("#chart-boxes");
+  const svg = $("#chart-links");
+  const head = $("#chart-head");
+  const chart = $("#chart");
+  if (!host || !chart || !state.model) return;
+
   const tree = treeData();
   applyDefaultFold(tree);
-  box.innerHTML = tree.roots.map((r) => treeRowHTML(r, tree.model, tree.kids, tree.marriedIn)).join("");
+  const { model, kids, roots, marriedIn } = tree;
+
+  const boxes = [];
+  const links = [];
+  let slot = 0;
+  let maxDepth = 0;
+
+  /* only a person with nothing shown below them takes a fresh row. A parent
+     is then centred exactly on its children, which closes the holes a
+     slot-per-person layout leaves in a fan-out this wide. */
+  const walk = (p, depth) => {
+    if (depth > maxDepth) maxDepth = depth;
+    const children = kids.get(p.id) || [];
+    const folded = state.treeFolded.has(p.id);
+    const shown = folded ? [] : children.map((c) => walk(c, depth + 1));
+    const y = shown.length ? (shown[0].y + shown[shown.length - 1].y) / 2 : CHART.rowH * slot++;
+    const node = { p, depth, y, children, folded, kids: shown };
+    boxes.push(node);
+    for (const c of shown) links.push([node, c]);
+    return node;
+  };
+  for (const r of roots) walk(r, 0);
+
+  const width = (maxDepth + 1) * CHART.colW;
+  const height = CHART.padTop + slot * CHART.rowH + CHART.boxH + 20;
+  const px = (n) => n.depth * CHART.colW;
+  const py = (n) => CHART.padTop + n.y;
+
+  chart.style.width = width + "px";
+  chart.style.height = height + "px";
+  chart.style.paddingTop = "0px";
+
+  /* connectors: out of the parent's right edge, elbow, into the child's left */
+  svg.setAttribute("width", String(width));
+  svg.setAttribute("height", String(height));
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  svg.style.width = width + "px";
+  svg.style.height = height + "px";
+  svg.innerHTML = links
+    .map(([a, b]) => {
+      const ax = px(a) + CHART.boxW;
+      const ay = py(a) + CHART.boxH / 2;
+      const bx = px(b);
+      const by = py(b) + CHART.boxH / 2;
+      const mid = ax + (bx - ax) / 2;
+      return `<path d="M${ax} ${ay} H${mid} V${by} H${bx}" data-a="${esc(a.p.id)}" data-b="${esc(b.p.id)}" />`;
+    })
+    .join("");
+
+  /* generation headers, one per column */
+  const perGen = new Map();
+  for (const p of model.people) {
+    const g = model.generationOf.get(p.id);
+    if (g === undefined) continue;
+    perGen.set(g, (perGen.get(g) || 0) + 1);
+  }
+  head.innerHTML = [...perGen.keys()]
+    .sort((a, b) => a - b)
+    .map((g) => `<span style="left:${g * CHART.colW}px"><b>G${g + 1}</b> · ${perGen.get(g)} people</span>`)
+    .join("");
+
+  host.innerHTML = boxes
+    .map((n) => {
+      const p = n.p;
+      const cls = [
+        "cbox",
+        p.id === state.selectedId ? "is-selected" : "",
+        p.id === state.homeId ? "is-home" : "",
+        p.died || p.deceased ? "is-dead" : "",
+        p.provisional ? "is-provisional" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      const badge = n.children.length
+        ? `<button type="button" class="fold ${n.folded ? "" : "is-open"}" data-fold="${esc(p.id)}" aria-label="${
+            n.folded ? "Open" : "Close"
+          } ${esc(p.given)}'s house" aria-expanded="${!n.folded}">${n.folded ? n.children.length : "−"}</button>`
+        : "";
+      return `<div class="${cls}" role="button" tabindex="0" data-id="${esc(p.id)}"
+        style="left:${px(n)}px;top:${py(n)}px"
+        title="${esc(p.given)}${p.family ? " " + esc(p.family) : ""}${p.source ? " · " + esc(p.source) : ""}">
+        <span class="nm">${esc(p.given)}${p.family ? " " + esc(p.family) : ""}</span>
+        <span class="mt">${esc(boxMeta(p, model, marriedIn))}</span>
+        ${badge}
+      </div>`;
+    })
+    .join("");
+
+  /* the founder sits at the vertical middle of her own descendants, so open
+     the page on her rather than on whichever box sorts to the top */
+  if (!state.chartScrolled && roots.length) {
+    state.chartScrolled = true;
+    const first = boxes.find((n) => n.p.id === roots[0].id);
+    const scroller = $("#tree");
+    if (first && scroller) {
+      scroller.scrollTop = Math.max(0, CHART.padTop + first.y - scroller.clientHeight / 2 + 60);
+    }
+  }
 }
 
 function revealInTree(id) {
-  scrollToEl($(`#tree-body [data-id="${id}"]`), { block: "center", behavior: "smooth" });
+  scrollToEl($(`#chart-boxes [data-id="${id}"]`), { block: "center", inline: "center", behavior: "smooth" });
 }
 
 function foldTree(id) {
@@ -590,6 +661,8 @@ function foldTree(id) {
   else state.treeFolded.add(id);
   renderTree();
   applySelection();
+  const el = $(`#chart-boxes [data-id="${id}"]`);
+  scrollToEl(el, { block: "center", inline: "center" });
 }
 
 /* ────────────────────────────────────────────────────────────── canvas */
@@ -959,10 +1032,16 @@ function applySelection() {
     el.classList.toggle("is-home", id === state.homeId);
     el.classList.toggle("is-line", spot && path.has(id) && id !== sel);
   });
-  $$("#tree-body .trow").forEach((el) => {
-    const id = el.querySelector(".tname")?.dataset.id;
+  $$("#chart-boxes .cbox").forEach((el) => {
+    const id = el.dataset.id;
     el.classList.toggle("is-selected", id === sel);
     el.classList.toggle("is-home", id === state.homeId);
+    el.classList.toggle("is-on-line", spot && path.has(id) && id !== sel);
+  });
+  $$("#chart-links path").forEach((path2) => {
+    const a = path2.dataset.a;
+    const b = path2.dataset.b;
+    path2.classList.toggle("on-line", spot && path.has(a) && path.has(b));
   });
   $$("#houses [data-id]").forEach((el) => {
     el.classList.toggle("is-selected", el.dataset.id === sel);
@@ -1759,9 +1838,20 @@ $("#mode-map").addEventListener("click", () => {
 
 $("#tree").addEventListener("click", (e) => {
   const fold = e.target.closest("[data-fold]");
-  if (fold) return foldTree(fold.dataset.fold);
+  if (fold) {
+    e.stopPropagation();
+    return foldTree(fold.dataset.fold);
+  }
   const el = e.target.closest("[data-id]");
   if (el?.dataset.id) select(el.dataset.id, { focus: false });
+});
+
+$("#tree").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const el = e.target.closest?.("[data-id]");
+  if (!el) return;
+  e.preventDefault();
+  select(el.dataset.id, { focus: false });
 });
 
 $("#tree-expand").addEventListener("click", () => {
