@@ -31,11 +31,12 @@ You now have the first two values:
 | --- | --- | --- |
 | `TURSO_DATABASE_URL` | `turso db show kapchesaniak --url` | `libsql://kapchesaniak-rrr810.turso.io` |
 | `TURSO_AUTH_TOKEN` | `turso db tokens create kapchesaniak` | `eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9…` |
-| `EDIT_TOKEN` | **you invent it** | `nyonjin-kokwet-four-words` |
+| `EDIT_TOKEN` | **you invent it** | `sogola2020` |
 
-`EDIT_TOKEN` is the family passphrase typed into the site to publish changes. Long and memorable beats short and
-random — four words. It is *not* your Vercel or Turso password, and it is safe to share with relatives you trust
-with the tree.
+`EDIT_TOKEN` is the family passphrase typed into the site to publish changes. It is *not* your Vercel or Turso
+password, and it is safe to share with relatives you trust with the tree. Keep it easy to type on a phone —
+lowercase, no symbols. Eight characters or more is wise if the deployment is open to anyone with the link;
+`sogola2020` is fine once Deployment Protection is on.
 
 ---
 
@@ -91,7 +92,7 @@ and **Development**, then redeploy (variables only take effect on a fresh build)
 ```
 TURSO_DATABASE_URL   libsql://kapchesaniak-<org>.turso.io
 TURSO_AUTH_TOKEN     eyJ…
-EDIT_TOKEN           your-four-words
+EDIT_TOKEN           sogola2020
 ```
 
 Check the wiring without opening the site:
