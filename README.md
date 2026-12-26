@@ -1,7 +1,7 @@
 # Kapchesaniak Family Lineage
 
-**Oret ab Kapchesaniak** — an interactive family tree of **277 people across five named generations**, from
-Chesaniak Kogo to the children born in the 2010s, with Kalenjin kinship words, birth-name readings, and room
+**Oret ab Kapchesaniak** — an interactive family tree of **449 people across five named generations**, from
+Chesaniak Kogo down to children named in the 2020s, with Kalenjin kinship words, birth-name readings, and room
 for photographs.
 
 No build step, no framework, no accounts, no database. One HTML page, three small JavaScript modules and one
@@ -133,9 +133,9 @@ node tools/validate.mjs
 ```
 
 ```
-people: 277
-generations: 5  (G1:1  G2:9  G3:25  G4:83  G5:159)
-canvas: 54978 × 1052 px, 277 cards, 412 connectors
+people: 449
+generations: 5  (G1:1  G2:9  G3:25  G4:103  G5:311)
+canvas: 88252 × 1052 px, 449 cards, 667 connectors
 ✓ data and layout check out
 ```
 
@@ -222,9 +222,13 @@ still what Kalenjin speakers call Mount Elgon. A name beginning Kap- reads as a 
 
 ## Where the names come from
 
-The tree is transcribed from **a handwritten 2020 diary** kept by the family. Twenty pages have been
+The tree is transcribed from **a handwritten 2020 diary** kept by the family. Thirty pages have been
 photographed and read; the originals are in `records/raw/`, the reading is in `records/transcription.md`, and
 `tools/build-lineage.mjs` is the only place a name is typed.
+
+**The diary restarts its page numbers every month.** February runs 2–29, March 1–12, so files and references
+carry the month: `feb-p13.jpg` is a different page from `mar-p03.jpg`, and a person's panel says *Feb p13* or
+*Mar p3*.
 
 ```
 records/raw/p13.jpg ──►  records/transcription.md  ──►  tools/build-lineage.mjs  ──►  data/family.json
@@ -256,8 +260,9 @@ demo back.
 
 Things this build is ready for, in rough order of usefulness:
 
-- [x] real records for the Kapchesaniak line — 277 people from the 2020 notebook
-- [ ] the remaining notebook pages (1, 4–7, 16, 23 and after 29)
+- [x] real records for the Kapchesaniak line — 449 people from the 2020 notebook
+- [x] Kiprugut arap Tuga's grandchildren, sons' wing (46, cross-checked) and daughters' wing
+- [ ] the remaining notebook pages (Feb 1, 4–7, 16, 23, 30+; Mar 2, 8)
 - [ ] portraits
 - [ ] photographs from the family album, scanned
 - [ ] audio: elders pronouncing the kin words and telling a story per person

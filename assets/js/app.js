@@ -47,13 +47,21 @@ const yearsOf = (p) => {
   return `${p.born}–${p.died}`;
 };
 
-/** The photograph of a notebook page, for the "recorded on" link. */
+/** "feb p13" / "mar p1" -> the photograph of that page in records/raw. */
 function pageImage(source) {
   if (!source) return "";
-  if (source === "p8" || source === "p9") return "records/raw/p08-09.jpg";
-  if (/^p\d+$/.test(source)) return `records/raw/p${source.slice(1).padStart(2, "0")}.jpg`;
-  return `records/raw/${source}.jpg`;
+  const [month, page] = source.split(/\s+/);
+  const prefix = month === "mar" ? "mar" : "feb";
+  if (prefix === "feb" && (page === "p8" || page === "p9")) return "records/raw/feb-p08-09.jpg";
+  if (/^p[\d-]+$/.test(page)) {
+    const num = page.slice(1).split("-").map((n) => n.padStart(2, "0")).join("-");
+    return `records/raw/${prefix}-p${num}.jpg`;
+  }
+  return "";
 }
+
+/** "feb p13" -> "Feb p13", for reading. */
+const pageLabel = (source) => source.replace(/^(feb|mar)\b/i, (m) => (m.toLowerCase() === "feb" ? "Feb" : "Mar"));
 
 const ageOf = (p) => (p.born && p.died ? p.died - p.born : p.born && !p.died ? new Date().getFullYear() - p.born : null);
 
@@ -581,8 +589,12 @@ function renderDrawer() {
           ${p.ipinda ? `<dt>Ibinda</dt><dd>${esc(p.ipinda)}</dd>` : ""}
           ${
             p.source
-              ? `<dt>Recorded</dt><dd><a href="${esc(pageImage(p.source))}" target="_blank" rel="noopener"
-                  title="Open the photograph of this page">2020 notebook, ${esc(p.source)} ↗</a></dd>`
+              ? `<dt>Recorded</dt><dd>${
+                  pageImage(p.source)
+                    ? `<a href="${esc(pageImage(p.source))}" target="_blank" rel="noopener"
+                        title="Open the photograph of this page">2020 notebook, ${esc(pageLabel(p.source))} ↗</a>`
+                    : `2020 notebook, ${esc(pageLabel(p.source))}`
+                }</dd>`
               : ""
           }
         </dl>
@@ -1231,10 +1243,29 @@ function renderAbout() {
     <ul>
       <li>Each person's panel ends with <b>Recorded — 2020 notebook, p13</b>. That page is a photograph in
       <code>records/raw/</code>, so any name can be checked against the ink.</li>
-      <li>Pages still missing: <b>1, 4–7, 16, 23</b> and anything after <b>29</b>. The early pages matter most —
-      that is where Chesaniak Kogo's own parents would be.</li>
+      <li>The diary restarts its page numbers every month, so a page is cited as <b>Feb p13</b> or <b>Mar p3</b>.</li>
+      <li>Pages still missing: February <b>1, 4–7, 16, 23</b> and after 29; March <b>2</b> and <b>8</b>. The early
+      February pages matter most — that is where Chesaniak Kogo's own parents would be.</li>
       <li>Phone numbers written in the book are deliberately left out: they belong to living people.</li>
     </ul>
+
+    ${
+      (state.data.meta?.unplaced || []).length
+        ? `<h3>Recorded, but not yet placed</h3>
+    <p>These households are written in the notebook, but the page never says whose children they are — so they are
+    held out of the tree rather than guessed into it.</p>
+    <ul>
+      ${(state.data.meta.unplaced || [])
+        .map(
+          (u) =>
+            `<li><b>${esc(u.name)}</b> — wife ${esc(u.wife)}; ${u.children.length} children. Notebook ${esc(
+              pageLabel(u.page),
+            )}. <span style="opacity:.75">${esc(u.note || "")}</span></li>`,
+        )
+        .join("")}
+    </ul>`
+        : ""
+    }
 
     <p>This is a single-page family archive: no accounts, no server. The tree is drawn from one JSON file —
     <code>data/family.json</code> — by a small layout engine that keeps parents centred over their children and

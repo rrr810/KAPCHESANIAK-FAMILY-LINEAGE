@@ -30,7 +30,10 @@ const FEMALE_NAMES = new Set(
    rosaline pauline patrice gertrude leah adah joyce martha helen jane joan magret margaret lillian sarah peris
    violet cordely christina julia nelly rosemary dorathy suzanne susan selina salina agnes beatrice caroline diana
    faith florence gladys hannah irene janet lucy millicent nancy purity teresia winifred mercy naomi tabitha zipporah
-   cherop chebet chepkoech chepkemoi chepkirui chelangat chepngetich cherotich chepkosgei chepchirchir chepkorir`
+   cherop chebet chepkoech chepkemoi chepkirui chelangat chepngetich cherotich chepkosgei chepchirchir chepkorir
+   priscillah sally magret flora agnes milka regine josephine damaris zibora marcy nelly jackline angela angelle
+   diana juliana scolastica beula phila stella vibiah ambia nusubah judy chelagat chelimo chemeli chebichiy
+   chepkemboi cherutol cheptoo chebwambok chepkemei chepkwait kipngetich`
     .split(/\s+/)
     .filter(Boolean),
 );
@@ -55,6 +58,15 @@ function inferGender(name) {
   if (MALE.test(first)) return "m";
   return "m";
 }
+
+/** "p13" is a February page; March is written "mar p4" — the diary restarts numbering each month. */
+const normSource = (src) => {
+  if (!src) return "";
+  const t = String(src).trim();
+  return /^(feb|mar)\s/i.test(t) ? t.replace(/\s+/g, " ") : `feb ${t}`;
+};
+
+const cleanName = (name) => String(name).replace(/\[\?\]/g, "").replace(/\s+/g, " ").trim();
 
 const slug = (s) =>
   String(s || "")
@@ -652,6 +664,352 @@ kiberen.wives = [
 ];
 kiprugut.kids.push(kiberen);
 
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   MARCH PAGES — the diary restarts its numbering each month, so these are
+   "mar p1", "mar p4" … and are NOT the February pages of the same number.
+   Photographs: records/raw/mar-p01.jpg … mar-p12.jpg (missing: mar p2, mar p8).
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+const index = new Map();
+(function walk(node) {
+  if (!node) return;
+  if (node.name && !index.has(cleanName(node.name))) index.set(cleanName(node.name), node);
+  for (const wife of node.wives || []) walk(wife);
+  for (const kid of node.kids || []) walk(kid);
+})(ROOT);
+
+const at = (name) => {
+  const node = index.get(cleanName(name));
+  if (!node) throw new Error(`build-lineage: no such person in the tree — "${name}"`);
+  return node;
+};
+
+/* mar p1 · MUKUNDOI RESIDENTS — Kibet Boror's second son, written in full at last */
+at("Kipkorit arap Mugun").place = "Mukundoi";
+at("Kipkorit arap Mugun").note =
+  "Written 'Kipkorir arap Mugun Bett' on mar p1, where his house at Mukundoi is recorded. Second son of Kibet Boror (feb p13).";
+at("Kipkorit arap Mugun").wives = [
+  w("Rebecca Mugun", { page: "mar p1" }, [
+    p("Samuel Kimeli Korir", { page: "mar p1" }),
+    p("Thomas Kiplagat", { page: "mar p1" }),
+    p("Willy Kipkoech", { page: "mar p1" }),
+    p("Priscillah", { g: "f", page: "mar p1" }),
+    p("Jacob Kipiel", { page: "mar p1" }),
+    p("Benjamin Kipyego", { page: "mar p1" }),
+    p("David Kipkurgat", { page: "mar p1" }),
+    p("Dorcas Cherop", { g: "f", page: "mar p1" }),
+  ]),
+];
+
+/* mar p1 · LELWAK RESIDENTS — Arap Boror's son */
+at("Kiptanui arap Maritim").place = "Lelwak";
+at("Kiptanui arap Maritim").wives = [
+  w("Anna Cheptabut", { page: "mar p1" }, [
+    p("Jackson Kiprono", { page: "mar p1" }),
+    p("Vincent Kiptum", { page: "mar p1" }),
+    p("Sally Cherotich", { g: "f", page: "mar p1" }),
+    p("Esau Kimisik", { page: "mar p1" }),
+    p("Sylvester Kipchumba", { page: "mar p1" }),
+    p("David Kipkemboi", { page: "mar p1" }),
+    p("Evangeline[?] Chepkoech", { g: "f", page: "mar p1" }),
+    p("Rose Chepkogei", { g: "f", page: "mar p1" }),
+  ]),
+];
+
+/* ─────────────────────────── mar p3 · the sons of Kiprugut and their children */
+
+at("Peter Kimutai Rugut").wives = [
+  w("Rosebella Rugut", { page: "mar p3" }, [
+    p("Felix Kipkorir Mutai", { page: "mar p3" }),
+    p("Esther Chemesunde", { g: "f", page: "mar p3" }),
+    p("Aron Kipngatiuk[?] Mutai", {
+      page: "mar p3",
+      note: "Written 'Aron Kipngatiuk Mutai' on mar p3 and 'Aron Kipngetich' in the mar p12 summary.",
+    }),
+    p("Albert[?] Kipkosgei Rugut", {
+      page: "mar p3",
+      note: "Read as 'Adgeth Kiplkosgei Rugut' on mar p3, but the mar p12 summary lists 'Albert Kipkosgei'. The summary is probably right.",
+    }),
+    p("Anna Cheruto", { g: "f", page: "mar p3" }),
+    p("Franco Mutai", { page: "mar p3" }),
+  ]),
+];
+
+at("Philip Kipchering Rugut").wives = [
+  w("Romana", { page: "mar p3" }, [
+    p("Joyce Chebwambok", { g: "f", page: "mar p3" }),
+    p("Kipngetich", { page: "mar p3" }),
+    p("Mary", { g: "f", page: "mar p3" }),
+    p("Angelle Chepkoech", { g: "f", page: "mar p3" }),
+    p("Chebet", { g: "f", page: "mar p3", note: "Written 'Chebel' on mar p3, 'Chebet' on mar p12." }),
+  ]),
+];
+
+at("Lucas Maina Too").wives = [
+  w("Rosebella Too", { page: "mar p3" }, [
+    p("Irene Chepkoech", { g: "f", page: "mar p3" }),
+    p("Abraham Kipleting", { page: "mar p3" }),
+    p("Solomon Kipruto", { page: "mar p3" }),
+    p("John Tom Kipkorir", { page: "mar p3" }),
+    p("Dorcas Chebet", { g: "f", page: "mar p3" }),
+    p("Damaris Chemutai", { g: "f", page: "mar p3" }),
+  ]),
+];
+
+at("Julius Kipketer Rugut").wives = [
+  w("Ann Chepkosgei Rugut", { page: "mar p3" }, [
+    p("Aron Kipruto Ketter", { page: "mar p3" }),
+    p("Susan Chepkoech", { g: "f", page: "mar p3" }),
+    p("Faith Chemurgor", { g: "f", page: "mar p3" }),
+    p("Abraham Kiplimo Ketter", { page: "mar p3" }),
+  ]),
+];
+
+/* ─────────────────────────── mar p4 */
+at("Joseph Kipserem Rugut").wives = [
+  w("Esther Rugut", { page: "mar p4" }, [
+    p("Judy Chepkoech", { g: "f", page: "mar p4" }),
+    p("Priscillah Chepleting", { g: "f", page: "mar p4" }),
+    p("Silas Kipkorir", { page: "mar p4" }),
+    p("Alice Chepngetich", { g: "f", page: "mar p4" }),
+    p("Samson Kiptoo", { page: "mar p4" }),
+  ]),
+];
+
+at("Jonathan Malakwen Rugut").wives = [
+  w("Susane Rugut", { page: "mar p4" }, [
+    p("Robert Kipchumba Kidur", { page: "mar p4" }),
+    p("Irene Cherono", { g: "f", page: "mar p4" }),
+    p("Gladys Cherop", { g: "f", page: "mar p4" }),
+    p("Isaac Kipkosgei", { page: "mar p4" }),
+    p("Mercy Chepkemoi", { g: "f", page: "mar p4" }),
+    p("Emmanuel Kiplagat", { page: "mar p4" }),
+    p("Deni[?] Kimutai", { page: "mar p4" }),
+  ]),
+];
+
+/* ═══════════════════════════════════════════════ the daughters' wing, mar p6–11
+   Each daughter is already a child of Kiprugut; here she gets her husband (named
+   only as "married to X" on the page) and her own children. */
+
+at("Salome Chepchering Lagat").place = "Chepkorgaiye";
+at("Salome Chepchering Lagat").partner = "Lagat";
+at("Salome Chepchering Lagat").partnerNote =
+  "Married in. The page writes her as 'Salome Chepkerine Lagat (Chebaskwony)' with residence at Chepkorgaiye.";
+at("Salome Chepchering Lagat").kids = [
+  p("Kiprotich", { page: "mar p6", late: true }),
+  p("Priscillah Chesimo", { g: "f", page: "mar p6" }),
+  p("Philimon Kiplimo", { page: "mar p6" }),
+  p("Rosaline Chepkemei", { g: "f", page: "mar p6" }),
+];
+
+at("Alice").place = "Kitale";
+at("Alice").partner = "Chemiron";
+at("Alice").note = "Written 'Alice Chepkolel Chemiron = Kitale' on mar p6 — she married into a family at Kitale.";
+at("Alice").kids = [
+  p("Vibiah Cheptoo", { g: "f", page: "mar p6" }),
+  p("Isaac Kiprop", { page: "mar p6" }),
+  p("Ambia Chepkwech", { g: "f", page: "mar p6" }),
+  p("Nicholas Kipchirchir", { page: "mar p6" }),
+  p("Chebet", { g: "f", page: "mar p6" }),
+];
+
+at("Emily Chesang").partner = "Stanley Barmoko Egoyo";
+at("Emily Chesang").partnerNote = "Recorded as 'married to Stanley Barmoko Egoyo — Border'.";
+at("Emily Chesang").kids = [
+  p("Chelagat", { g: "f", page: "mar p6" }),
+  p("Nusubah[?] Cheruto Bue", { g: "f", page: "mar p6", late: true }),
+  p("Benjamin", { page: "mar p6" }),
+  p("David", { page: "mar p6" }),
+  p("Elind[?]", { page: "mar p6" }),
+  p("Kiptoo", { page: "mar p6" }),
+];
+
+at("Dorcas Chepkinyer").partner = "Arap Misoi";
+at("Dorcas Chepkinyer").partnerNote =
+  "Recorded as 'married to Arap Misoi' — that is 'son of Misoi', so his own name is not written.";
+at("Dorcas Chepkinyer").kids = [
+  p("Kiprotich", { page: "mar p6" }),
+  p("Nulah", { g: "f", page: "mar p6" }),
+  p("Chepkemboi", { g: "f", page: "mar p6" }),
+  p("Cheruto", { g: "f", page: "mar p6" }),
+  p("Alfred Kipkimo", { page: "mar p6" }),
+  p("Kipketing", { page: "mar p6" }),
+  p("Chepkosgei", { g: "f", page: "mar p6" }),
+  p("Chepkwait[?]", { g: "f", page: "mar p6", note: "Written over the calendar strip; the last name is not certain." }),
+];
+
+at("Clara Tanui").partner = "Alexander Tanui";
+at("Clara Tanui").kids = [
+  p("Julius", { page: "mar p7" }),
+  p("Angela", { g: "f", page: "mar p7" }),
+  p("Stephen Lel", { page: "mar p7" }),
+  p("Jane Lel", { g: "f", page: "mar p7" }),
+  p("Alfred Lel", { page: "mar p7" }),
+  p("Leah Lel", { g: "f", page: "mar p7" }),
+  p("Agatha", { g: "f", page: "mar p7", note: "Written 'Agatha sister' — possibly a sister of the house rather than a daughter." }),
+  p("Lucy", { g: "f", page: "mar p7" }),
+  p("Vaschalis[?] Lel", { g: "f", page: "mar p7" }),
+  p("Francis Lel", { page: "mar p7", late: true }),
+  p("Mathias Lel", { page: "mar p7", late: true }),
+  p("Jacob Lel", { page: "mar p7", note: "One of twins." }),
+  p("Mike Lel", { page: "mar p7", note: "One of twins." }),
+  p("Zacharia Lel", { page: "mar p7" }),
+];
+
+at("Mary Rop").partner = "Simon Rop";
+at("Mary Rop").partnerBorn = 1933;
+at("Mary Rop").partnerDied = 2025;
+at("Mary Rop").kids = [
+  p("Esther Chemeli", { g: "f", page: "mar p7" }),
+  p("David Sang", { page: "mar p7" }),
+  p("Rosa Rop", { g: "f", page: "mar p7" }),
+  p("Juliana Sawe", { g: "f", page: "mar p7" }),
+  p("Solomon Sang", { page: "mar p7" }),
+  p("Cornelious Lel[?]", { page: "mar p7" }),
+  p("Abraham Tuwei", { page: "mar p7" }),
+  p("Susan Kurgat", { g: "f", page: "mar p7", note: "Written 'Dr.' after her name." }),
+  p("Ambrose Sang", { page: "mar p7" }),
+  p("Elizabeth Sang", { g: "f", page: "mar p7" }),
+  p("John Sang", { page: "mar p7" }),
+  p("Julius Sang", { page: "mar p7" }),
+  p("Diana Sang", { g: "f", page: "mar p7" }),
+];
+
+at("Jacinta Choge").partner = "Dominic Choge";
+at("Jacinta Choge").kids = [
+  p("Scolastica Chebet", { g: "f", page: "mar p9" }),
+  p("Pascal Kipkorir", { page: "mar p9" }),
+  p("Roberth Kipchumba", { page: "mar p9" }),
+  p("Kipmutai Kipiel", { page: "mar p9" }),
+  p("Alfred Kipyego Too", { page: "mar p9" }),
+  p("Julius Too", { page: "mar p9" }),
+  p("Januarius Too", { page: "mar p9" }),
+  p("Susan Surian[?]", { g: "f", page: "mar p9" }),
+];
+
+at("Georgina Chepkoir").note =
+  "Written 'Georgina Chepkorir sister' on mar p9 — the word 'sister' is on the page and its meaning is not certain.";
+at("Georgina Chepkoir").kids = [
+  p("Chebulei", { g: "f", page: "mar p9" }),
+  p("Kibet", { page: "mar p9" }),
+  p("Kilele", { page: "mar p9" }),
+];
+
+at("Dinah Chebosukul").partner = "Busienei";
+at("Dinah Chebosukul").partnerNote = "Recorded as 'married to Busienei' — a family name only.";
+at("Dinah Chebosukul").kids = [
+  p("Chesang", { page: "mar p9" }),
+  p("Denis Kiprono", { page: "mar p9" }),
+  p("Chepchirchir", { g: "f", page: "mar p9" }),
+  p("Chebwot", { g: "f", page: "mar p9" }),
+  p("Judy", { g: "f", page: "mar p9" }),
+];
+
+at("Ruth Tapkeron Chumo").place = "Tikiroyo";
+at("Ruth Tapkeron Chumo").partner = "Christopher Chumo";
+at("Ruth Tapkeron Chumo").kids = [
+  p("Rose Chepkemoi", { g: "f", page: "mar p10" }),
+  p("Denis Kiprono", { page: "mar p10" }),
+  p("Agatha Cherutol", { g: "f", page: "mar p10" }),
+  p("Felix Kwech", { page: "mar p10" }),
+  p("John Koech", { page: "mar p10" }),
+  p("Stephen Koech", { page: "mar p10" }),
+  p("Alfred Kiplagat", { page: "mar p10" }),
+  p("Sally Chebichiy", { g: "f", page: "mar p10" }),
+  p("Magret Chumo", { g: "f", page: "mar p10" }),
+  p("Joyce Chembon[?]", { g: "f", page: "mar p10" }),
+  p("Flora Chebet", { g: "f", page: "mar p10" }),
+  p("Esther Chesang", { g: "f", page: "mar p10" }),
+  p("Agnes Chemutai", { g: "f", page: "mar p10" }),
+];
+
+at("Catherine Senge Sitienei").partner = "Vincent Sitienei";
+at("Catherine Senge Sitienei").partnerNote = "Recorded as 'Vincent Sitienei (Kamondi) — Emdin'.";
+at("Catherine Senge Sitienei").kids = [
+  p("Regine Chepkemboi", { g: "f", page: "mar p10" }),
+  p("Musa Kipkoech", { page: "mar p10" }),
+  p("Milka Cheptoo", { g: "f", page: "mar p10" }),
+  p("Josephine Chepngetich", { g: "f", page: "mar p10", late: true }),
+  p("Noah Kipkoech", { page: "mar p10" }),
+  p("Susan Chebwambok", { g: "f", page: "mar p10" }),
+  p("Cyrus Kirwa", { page: "mar p10" }),
+  p("William Kiprono", { page: "mar p10" }),
+  p("Reuben Kiplagat", { page: "mar p10" }),
+  p("Daniel Kipklozer[?]", { page: "mar p10" }),
+  p("Victor Kibet", { page: "mar p10" }),
+];
+
+at("Marcella Chepkogei").place = "Kamelo";
+at("Marcella Chepkogei").partner = "Thomas Sugut";
+at("Marcella Chepkogei").kids = [
+  p("Nelly Chepkorir", { g: "f", page: "mar p11" }),
+  p("Jackline Chemutai", { g: "f", page: "mar p11" }),
+  p("Zibora Chemeli", { g: "f", page: "mar p11" }),
+  p("Marcy Cheruto", { g: "f", page: "mar p11" }),
+  p("Enock Kiplagat", { page: "mar p11" }),
+  p("Emmanuel Kiprotich", { page: "mar p11" }),
+  p("Drubena Chepngetich", { g: "f", page: "mar p11" }),
+];
+
+at("Grace Cherotich Koech").place = "Chemenei Kaburini";
+at("Grace Cherotich Koech").partner = "Joseph Koech";
+at("Grace Cherotich Koech").kids = [
+  p("Jackline Chepkorir", { g: "f", page: "mar p11" }),
+  p("Noah Kipruto", { page: "mar p11" }),
+  p("Hosea Kipchirchir", { page: "mar p11" }),
+  p("Phila Chelimo", { g: "f", page: "mar p11" }),
+  p("Ruth Chemeli", { g: "f", page: "mar p11" }),
+  p("Beula Chemutai", { g: "f", page: "mar p11" }),
+];
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Households the March pages record WITHOUT saying whose children they are.
+   They are not attached to anyone in the tree — inventing a parent would be a
+   guess. They live in meta.unplaced and are listed in the About panel.
+   ───────────────────────────────────────────────────────────────────────────── */
+const UNPLACED = [
+  {
+    name: "Nicholas Talam",
+    page: "mar p4",
+    wife: "Flomena Talam",
+    note: "Written between the sons of Kiprugut but with no 'arap' and no stated parent. Possibly a son-in-law.",
+    children: ["Ambrose Tarus", "Christine Chepkemoi", "Athanus Tarus", "Viola Chepleting", "Tecla Chelimo", "Margaret Cherotich"],
+  },
+  {
+    name: "Sylvester Kimugei Chemirmir Chumba",
+    page: "mar p4",
+    wife: "Ascar Chumba",
+    note: "Carries both 'Chemirmir' and 'Chumba' — probably of Chemirmir's line (Kiboror's eldest son), but the page does not say.",
+    children: ["Caroline Chumba", "Emmanuel Kipkosgei", "Lillian Chumba", "Edwin Kiprop", "Stella Chemeli"],
+  },
+  {
+    name: "Pius Chumba",
+    page: "mar p5",
+    wife: "Helen Chumba",
+    note: "Recorded on the page before Kiprugut's daughters' wing. Same 'Chumba' house as above.",
+    children: ["Susan Cheptoo", "Elia Kimaru", "Maryline Cherobon", "Merdy[?] Chepkoech", "Faith Chepkorir"],
+  },
+  {
+    name: "Stephen Kimaguti Chumba",
+    page: "mar p5",
+    wife: "Alphina Chebotip Chumba",
+    note: "As above — the Chumba household, link to Kiboror's line not stated.",
+    children: [
+      "Victorine Chemutai",
+      "Joan Chebet",
+      "Rhoda Chepkosgei",
+      "Amos Kipkoech",
+      "Hoseah Kiptoo",
+      "Abigail Chepleting",
+      "Francisca Chelimo",
+      "Noel Kimeli",
+      "Anthony Kipchumba (Jnr)",
+    ],
+  },
+];
+
 /* ───────────────────────────────────────────────────────────── flattening */
 const people = [];
 const used = new Map();
@@ -664,8 +1022,6 @@ function uniqueId(given, born, suffix) {
   used.set(id, true);
   return id;
 }
-
-const cleanName = (name) => String(name).replace(/\[\?\]/g, "").replace(/\s+/g, " ").trim();
 
 function storyOf(node) {
   const uncertain = /\[\?\]/.test(node.name);
@@ -697,10 +1053,36 @@ function emit(node, father, mother, asWife = false) {
     spouses: [],
     photo: "",
     story: storyOf(node),
-    source: node.page || "",
+    source: normSource(node.page),
     ...(node.placeholder ? { placeholder: true } : {}),
   };
   people.push(person);
+
+  /* a daughter's husband: the notebook writes "married to X", so X becomes a real (married-in) card */
+  let partnerId = null;
+  if (node.partner) {
+    partnerId = uniqueId(cleanName(node.partner), null);
+    people.push({
+      id: partnerId,
+      given: cleanName(node.partner),
+      family: "",
+      gender: female ? "m" : "f",
+      born: node.partnerBorn ?? null,
+      died: node.partnerDied ?? null,
+      deceased: Boolean(node.partnerDied),
+      place: node.partnerPlace || "",
+      clan: "",
+      ipinda: "",
+      father: null,
+      mother: null,
+      spouses: [id],
+      photo: "",
+      story: node.partnerNote || "Married in — the notebook records the marriage, not this person's own family.",
+      /* the marriage is written on the page that lists the children, not on the wife's own page */
+      source: normSource(node.partnerPage || node.kids?.[0]?.page || node.page),
+    });
+    person.spouses.push(partnerId);
+  }
 
   /* wives: each one a person, each one's children mothered by her */
   for (const wife of node.wives || []) {
@@ -714,8 +1096,8 @@ function emit(node, father, mother, asWife = false) {
   /* children without a named other parent (a wife's children belong to her husband's loop) */
   if (asWife) return id;
   for (const kid of node.kids || []) {
-    if (person.gender === "m") emit(kid, id, null);
-    else emit(kid, null, id);
+    if (person.gender === "m") emit(kid, id, partnerId);
+    else emit(kid, partnerId, id);
   }
   return id;
 }
@@ -747,7 +1129,7 @@ for (const m of marriedOut) {
     spouses: [partner.id],
     photo: "",
     story: `Married in. Recorded only as the husband of ${partner.given} (${m.page}).`,
-    source: m.page,
+    source: normSource(m.page),
   });
   partner.spouses.push(id);
 }
@@ -763,7 +1145,8 @@ const data = {
     updated: new Date().toISOString().slice(0, 10),
     isSample: false,
     source: "2020 notebook, pages 8–29 (see records/)",
-    noteShort: `From Chesaniak Kogo (17th century) to the families of today — ${people.length} people from one notebook.`,
+    noteShort: `From Chesaniak Kogo (17th century) to the children of today — ${people.length} people read out of one notebook.`,
+    unplaced: UNPLACED,
   },
   people,
 };

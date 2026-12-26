@@ -1,7 +1,16 @@
 # Working transcription — 2020 notebook
 
-Source: twenty photographed pages of a lined 2020 diary, written by hand in blue and black ink.
-Originals: `records/raw/p02-03.jpg … p29.jpg` (page numbers as printed in the diary's corner).
+Source: thirty photographed pages of a lined 2020 diary, written by hand in blue and black ink.
+
+**The diary restarts its page numbers every month**, which matters more than it sounds:
+
+| run | pages photographed | files |
+| --- | --- | --- |
+| February | 2–3, 8–15, 17–22, 24–29 | `records/raw/feb-p08-09.jpg`, `feb-p10.jpg` … |
+| March | 1, 3–7, 9–12 | `records/raw/mar-p01.jpg`, `mar-p03.jpg` … |
+
+So a bare "p10" means nothing — every reference here and in the tree reads **feb p10** or **mar p10**, and those
+are different pages.
 
 **How to read this file.** The handwriting is cursive and the photographs are small (576 × 1280), so
 readings are marked:
@@ -576,17 +585,419 @@ the patronymic alone — flagged, not asserted.
 
 ---
 
+# BATCH THREE — March pages 1, 3–7, 9–12
+
+`[note]` Ten photographs, and the most detailed stretch of the book so far. Two things happen here: **Kibet
+Boror's sons finally get their households written out** (Mukundoi and Lelwak), and **Kiprugut arap Tuga's
+grandchildren are recorded one house at a time** — first the sons (mar p3–4, summarised as 46 names on mar p12),
+then the daughters (mar p5–11).
+
+Not photographed in this run: **March pages 2 and 8**. The head of a March page 8 is just visible at the foot of
+the mar p7 photograph, which is how we know it exists.
+
+## mar p1 · March, Sunday · MUKUNDOI RESIDENTS
+
+### III A KIPKORIR ARAP MUGUN BETT
+
+wife: Rebecca Mugun
+siblings:
+1. Samuel Kimeli Korir
+2. Thomas Kiplagat
+3. Willy Kipkoech
+4. Priscillah
+5. Jacob Kipiel
+6. Benjamin Kipyego
+7. David Kipkurgat
+8. Dorcas Cherop
+
+`[note]` This is the man recorded as "Kipkorit[?] arap Mugun[?]" — second of Kibet Boror's children on feb p13.
+March gives him his full name, his wife and his eight children. **The spellings are still settling** (Kipkorit /
+Kipkorir), so both are kept.
+
+### III A ARAP KOGO:
+
+`[heading only — no descendants written]` `[note]` Matches "Arap Kogo — late", the ninth child on feb p13.
+
+### LELWAK RESIDENTS
+
+### KIPTANUI ARAP MARITIM — DESCENDANTS
+
+wife: Anna Cheptabut
+siblings:
+1. Jackson Kiprono
+2. Vincent Kiptum
+3. Sally Cherotich
+4. Esau Kimisik
+5. Sylvester Kipchumba
+6. David Kipkemboi
+7. Evangeline[?] Chepkoech
+8. Rose Chepkogei
+
+`[note]` "Kiptanui arap Maritim" is the third child of Arap Boror on feb p13. His house is at **Lelwak**, and the
+same page gives Mukundoi for Kipkorir's — the first two residence names from this side of the family.
+
+## mar p3 · March, Tuesday
+
+### PETER KIMUTAI RUGUT — DESCENDANTS
+
+wife: Rosebella Rugut
+siblings:
+1. Felix Kipkorir Mutai
+2. Esther Chemesunde
+3. Aron Kipngatiuk[?] Mutai
+4. Albert[?] Kipkosgei Rugut
+5. Anna Cheruto
+6. Franco Mutai
+
+`[note]` Item 4 reads like "Adgeth Kiplkosgei Rugut" here, but the mar p12 summary lists **Albert Kipkosgei**. I
+believe the summary — "Albert" is a common name in this book and "Adgeth" is not a name at all.
+`[note]` Item 3 reads "Kipngatiuk" here and "Kipngetich" on mar p12. Both kept.
+
+### PHILIP KIPKERING RUGUT — DESCENDANTS
+
+wife: Romana
+siblings:
+1. Joyce Chebwambok
+2. Kipngetich
+3. Mary
+4. Angelle Chepkoech
+5. Chebet `[written "Chebel" here, "Chebet" on mar p12]`
+
+### LUCAS MAINA ARAP TOO — DESCENDANTS
+
+wife: Rosebella Too
+siblings:
+1. Irene Chepkoech
+2. Abraham Kipleting
+3. Solomon Kipruto
+4. John Tom Kipkorir
+5. Dorcas Chebet
+6. Damaris Chemutai
+
+### JULIUS KIPKETER RUGUT CHEMIRMIR
+
+wife: Anne Chepkosgei Rugut — siblings:
+1. Aron Kipruto Ketter
+2. Susan Chepkoech
+3. Faith Chemurgor
+4. Abraham Kiplimo Ketter
+
+`[note]` His name here carries "Chemirmir", the house of Kiboror's eldest son. He is listed on feb p20 as plain
+"Julius Kipketer Rugut", fourth wife's child.
+
+## mar p4 · March, Wednesday
+
+### JOSEPH KIPSEREM RUGUT — DESCENDANTS
+
+wife: Esther Rugut
+1. Judy Chepkoech
+2. Priscillah Chepleting
+3. Silas Kipkorir
+4. Alice Chepngetich
+5. Samson Kiptoo
+
+### JONATHAN MALAKWEN RUGUT — DESCENDANTS
+
+wife: Susane Rugut
+1. Robert Kipchumba Kidur
+2. Irene Cherono
+3. Gladys Cherop
+4. Isaac Kipkosgei
+5. Mercy Chepkemoi
+6. Emmanuel Kiplagat
+7. Deni[?] Kimutai
+
+### NICHOLAS TALAM — DESCENDANTS
+
+wife: Flomena Talam — (siblings)
+1. Ambrose Tarus
+2. Christine Chepkemoi
+3. Athanus Tarus
+4. Viola Chepleting
+5. Tecla Chelimo
+6. Margaret Cherotich
+
+`[note]` No "arap", no stated parent. He sits between two sons of Kiprugut, which suggests a son-in-law, but the
+page does not say so. **Held out of the tree** — see "not yet placed" below.
+
+### SYLVESTER KIMUGEI CHEMIRMIR CHUMBA
+
+wife: Ascar Chumba — siblings
+1. Caroline Chumba
+2. Emmanuel Kipkosgei
+3. Lillian Chumba
+4. Edwin Kiprop
+5. Stella Chemeli
+
+`[note]` Carries both **Chemirmir** and **Chumba**. Probably of Chemirmir's line (Kiboror's eldest son), possibly
+one of the grandsons named on feb p21 — but nothing on the page states the link. Held out of the tree.
+
+## mar p5 · March, Thursday
+
+### PIUS CHUMBA — DESCENDANTS
+
+wife: Helen Chumba — siblings
+1. Susan Cheptoo
+2. Elia Kimaru
+3. Maryline Cherobon
+4. Merdy[?] Chepkoech
+5. Faith Chepkorir
+
+### STEPHEN KIMAGUTI CHUMBA — DESCENDANTS
+
+wife: Alphina Chebotip Chumba — siblings
+1. Victorine Chemutai
+2. Joan Chebet
+3. Rhoda Chepkosgei
+4. Amos Kipkoech
+5. Hoseah Kiptoo
+6. Abigail Chepleting
+7. Francisca Chelimo
+8. Noel Kimeli
+9. Anthony Kipchumba (Jnr)
+
+`[note]` Pius and Stephen are written on the same page, immediately before the writers' own family resumes. The
+name "Anthony Kipchumba (Jnr)" points straight at **Anthony Kipchumba Maina** on feb p21 — Kipchumba's house. But
+the connection is a resemblance, not a line on the page. Held out of the tree; this is question 12 below.
+
+### PETRO KIPRUGUT ARAP TUGA (DAUGHTERS WING)
+
+1. Salom Chepkering
+2. Alice Chemiron
+3. Emily Chesang
+4. Dorcas Chepkinyor
+5. Clara Tanui
+6. Mary Rop
+7. Jacinta Choge
+8. Georgina Chepkorir
+9. Dinah Chebosukul
+10. Rutha Chumo
+11. Catherine Senge
+12. Agatha Sum
+13. Marcella Chepkogei
+14. Grace Cherotich Koech
+
+`[note]` **Fourteen daughters**, matching exactly the daughters named across feb p19 and p20: four by the first
+wife (Chebungei), five by the third (Taptumei Kogo), five by the fourth (Cheptabut). Each of them gets her own
+household on the pages that follow — except **Agatha Sum (12)**, whose page is one of the two missing ones.
+
+## mar p6–11 · the daughters' households
+
+`[note]` The writer's shorthand: **"siblings"** means *this woman's children*, and "married to X" or "= Place"
+sits in the heading. Husbands who are only implied by a married name (Lagat, Chemiron) are given as such.
+
+### ① Salome Chepkerine Lagat (Chebaskwony) — resident Chepkorgaiye
+
+1. Kiprotich `late`
+2. Priscillah Chesimo
+3. Philimon Kiplimo
+4. Rosaline Chepkemei
+
+### ② Alice Chepkolel Chemiron — = Kitale
+
+1. Vibiah Cheptoo
+2. Isaac Kiprop
+3. Ambia Chepkwech
+4. Nicholas Kipchirchir
+5. Chebet
+
+### ③ Emily Chesang — married to Stanley Barmoko Egoyo, Border
+
+1. Chelagat
+2. Nusubah[?] Cheruto Bue `late`
+3. Benjamin
+4. David
+5. Elind[?]
+6. Kiptoo
+
+### ④ Dorcas Chepkinyor — married to Arap Misoi
+
+1. Kiprotich
+2. Nulah
+3. Chepkemboi
+4. Cheruto `[written over the calendar strip]`
+5. Alfred Kipkimo
+6. Kipketing
+7. Chepkosgei
+8. Chepkwait[?]
+
+### ⑤ Clara Tanui — married to Alexander Tanui
+
+1. Julius
+2. Angela
+3. Stephen Lel
+4. Jane Lel
+5. Alfred Lel
+6. Leah Lel
+7. Agatha `[written "Agatha sister"]`
+8. Lucy
+9. Vaschalis[?] Lel
+10. Francis Lel `late`
+11. Mathias Lel `late`
+12. Jacob Lel } `twins`
+13. Mike Lel }
+14. Zacharia Lel
+
+`[note]` The writer's own tally in the margin: **8 boys, 6 girls** — fourteen, which matches.
+
+### ⑥ Mary Rop — married to Simon Rop `1933–2025`
+
+1. Esther Chemeli
+2. David Sang
+3. Rosa Rop
+4. Juliana Sawe
+5. Solomon Sang
+6. Cornelious Lel[?]
+7. Abraham Tuwei
+8. Susan Kurgat `Dr.`
+9. Ambrose Sang
+10. Elizabeth Sang
+11. John Sang
+12. Julius Sang
+13. Diana Sang
+
+### ⑦ Jacinta Choge — married to Dominic Choge
+
+1. Scolastica Chebet
+2. Pascal Kipkorir
+3. Roberth Kipchumba
+4. Kipmutai Kipiel
+5. Alfred Kipyego Too
+6. Julius Too `[numbering corrected on the page]`
+7. Januarius Too
+8. Susan Surian[?]
+
+### ⑧ Georgina Chepkorir `sister`
+
+1. Chebulei
+2. Kibet
+3. Kilele
+
+`[note]` The word "sister" is on the page after her name and no husband is given. It may mean she is a sister of
+the house, or a member of a religious sisterhood. Not guessed.
+
+### ⑨ Dinah Chebosukul — married to Busienei
+
+1. Chesang
+2. Denis Kiprono
+3. Chepchirchir
+4. Chebwot
+5. Judy
+
+### ⑩ Rutha Tapkeron — married Christopher Chumo, resident Tikiroyo
+
+1. Rose Chepkemoi
+2. Denis Kiprono
+3. Agatha Cherutol
+4. Felix Kwech
+5. John Koech
+6. Stephen Koech
+7. Alfred Kiplagat
+8. Sally Chebichiy
+9. Magret Chumo
+10. Joyce Chembon[?]
+11. Flora Chebet
+12. Esther Chesang
+13. Agnes Chemutai
+
+### ⑪ Catherine Senge — married to Vincent Sitienei (Kamondi), Emdin
+
+1. Regine Chepkemboi
+2. Musa Kipkoech
+3. Milka Cheptoo
+4. Josephine Chepngetich `late`
+5. Noah Kipkoech
+6. Susan Chebwambok
+7. Cyrus Kirwa
+8. William Kiprono
+9. Reuben Kiplagat
+10. Daniel Kipklozer[?]
+11. Victor Kibet
+12. — `[line left empty]`
+
+### ⑬ Marcella Chepkogei Sugut — married to Thomas Sugut, resident Kamelo
+
+1. Nelly Chepkorir
+2. Jackline Chemutai
+3. Zibora Chemeli
+4. Marcy Cheruto
+5. Enock Kiplagat
+6. Emmanuel Kiprotich
+7. Drubena Chepngetich
+
+### ⑭ Grace Cherotich Koech — married to Joseph Koech, resident Chemenei Kaburini
+
+1. Jackline Chepkorir
+2. Noah Kipruto
+3. Hosea Kipchirchir
+4. Phila Chelimo
+5. Ruth Chemeli
+6. Beula Chemutai
+7. — `[line left empty]`
+
+## mar p12 · March, Thursday
+
+### PETRO KIPRUGUT ARAP TUGA: GRAND CHILDREN (SONS WING)
+
+A numbered two-column summary, **1 to 46**:
+
+| | | | |
+| --- | --- | --- | --- |
+| 1 Gedruty Chepkemboi | 2 Leah Cherono | 3 Abraham Kipchumba | 4 Adah Chepkoech |
+| 5 Ruth Chelagat | 6 Felix Kipkorir | 7 Aron Kipngetich | 8 Albert Kipkosgei |
+| 9 Ann Cheruto | 10 Franco Mutai | 11 Joyce Chebwambok | 12 Kipngetich `late` |
+| 13 Mary | 14 Angela Chepkoech | 15 Chebet | 16 Alexander Kiptoo |
+| 17 Victor Kiplagat | 18 Paul Kimurgor | 19 Henry Kibet | 20 Magret Chiri |
+| 21 Joyce Cherobon | 22 Chepkoech | 23 Kipleting | 24 Kipruto |
+| 25 Ian | 26 Chebet | 27 Chemutai | 28 Aron Kipruto |
+| 29 Susan Chepkoech | 30 Faith Chemurgor | 31 Abraham Kiplimo | 32 Amos Kiprop Mokor[?] |
+| 33 Rosemary Chebichiy | 34 Esther Chemesunde | 35 — | 36 — |
+| 37 — | 38 — | 39 Samson Kiptoo | 40 Rebeth Kipchumba |
+| 41 Irene Cherono | 42 Gladys Cherop | 43 Isaac Kipkosgei | 44 Mercy Chepkemoi |
+| 45 Emmanuel Kiplagat | 46 Denis Kimutai | | |
+
+`[note]` **This list is the arithmetic check for the whole batch.** The sons of Kiprugut whose houses are written
+out have 7 (John Mokoros) + 6 (Simon Kipkemei) + 6 (Peter Kimutai) + 5 (Philip) + 6 (Lucas Maina) + 4 (Julius) +
+5 (Joseph Kipserem) + 7 (Jonathan Malakwen) = **46 children**. The summary has 46 entries. That agreement is why I
+am confident the sons' wing is complete — and why **Kiberen arap Rugut** (feb p2–3, nine children) is *not* one
+of Kiprugut's sons: none of his nine appear in this list. He belongs somewhere else, and the tree keeps the
+patronymic flag on him.
+
+`[note]` Entries 1–5 are John Mokoros Rugut's children, written on feb p2–3 as Gertrude Chepkemboi, Leah Cherono,
+Abraham Kipchumba, Adah Chepkoech, Ruth Chelagat — the same five, spelled slightly differently. The book is
+consistent; my reading of the earlier page was the weaker one.
+
+---
+
+# Recorded, but not yet placed
+
+Four households appear in the notebook without any statement of whose children they are. They are **not** in the
+tree, because attaching them would mean inventing a parent. They are listed in the site's About panel too.
+
+| household | wife | children | page |
+| --- | --- | --- | --- |
+| Nicholas Talam | Flomena Talam | 6 | mar p4 |
+| Sylvester Kimugei Chemirmir Chumba | Ascar Chumba | 5 | mar p4 |
+| Pius Chumba | Helen Chumba | 5 | mar p5 |
+| Stephen Kimaguti Chumba | Alphina Chebotip Chumba | 9 | mar p5 |
+
+---
+
 # What is still missing
 
-Pages photographed so far: **2–3, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27,
-28, 29**.
+Photographed so far: **February 2–3, 8–15, 17–22, 24–29** and **March 1, 3–7, 9–12** — thirty photographs, thirty
+pages.
 
-Still not photographed: **1, 4–7, 16, 23, 30 onwards.** Page 1 may hold a title or dedication; pages 4–7
-probably carry the earlier generations — that is where Chesaniak Kogo's own parents and the family's arrival
-in Sogola would be, and it is the most valuable missing stretch.
+Not photographed:
 
-Pages with headings but no descendants written: **Tapnyolei (p14), Seroney (p14), Kobot Chebichir (p13)**,
-and the unnamed second wife of Kiboror.
+- **February 1, 4–7, 16, 23, 30 onwards.** Pages 4–7 are the valuable ones: that is where Chesaniak Kogo's own
+  parents and the family's arrival in Sogola would be.
+- **March 2 and 8.** March 8's heading is just visible at the foot of the mar p7 photograph, so the page exists.
+  Agatha Sum is the one daughter of Kiprugut with no household page in this batch — mar p8 is the likely home
+  of it.
+
+Pages with headings but nothing beneath them: **Tapnyolei (feb p14), Seroney (feb p14), Kobot Chebichir (feb
+p13), Arap Kogo (mar p1)**, and Kiboror's unnamed second wife.
 
 # Questions for the family (do not guess these)
 
@@ -608,4 +1019,12 @@ and the unnamed second wife of Kiboror.
 10. **The arithmetic.** Five named generations cannot reach the 17th century — that would average eighty years
     a generation. Either generations are missing between Chesaniak Kogo and Kiboror, or "17th century" is
     family tradition rather than a date. Which is it?
-11. Who **wrote this book**? That matters for how the tree should credit it.
+11. **The Chumba households** (mar p4–5): Nicholas Talam, Sylvester Kimugei Chemirmir Chumba, Pius Chumba,
+    Stephen Kimaguti Chumba. "Anthony Kipchumba (Jnr)" points at Anthony Kipchumba Maina (feb p21), so these may
+    be grandsons of Chemirmir. Whose sons are they?
+12. **Where is Kiberen arap Rugut's line?** He carries "arap Rugut" (feb p2–3) but none of his nine children
+    appear among the 46 on mar p12, so he is probably not one of Kiprugut's sons. Who was his father?
+13. **Georgina Chepkorir** is written "sister" on mar p9 with no husband. A sister of the house, or a religious
+    sister?
+14. **Agatha Sum** — her household is the missing March page 8. How many children, and with whom?
+15. Who **wrote this book**? That matters for how the tree should credit it.
