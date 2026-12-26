@@ -24,6 +24,19 @@ The id is the slug printed in the person panel's shareable link
 * Use `.jpg` (or `.png` for scanned documents). Keep the filename lowercase, no spaces.
 * Old photographs scan beautifully at 600 dpi, then downsize. Don't sharpen aggressively; grain is part of the record.
 
+## The importer
+
+Once files are in here:
+
+```bash
+node tools/import-photos.mjs            # dry run: who would each file land on?
+node tools/import-photos.mjs --write    # set the photo fields
+node tools/validate.mjs                 # confirm the tree still checks out
+```
+
+It matches on the id, on `name-year`, on a unique name, or on a prefixed id — and it will not guess between
+two people who share a name. Anything unmatched is listed with suggestions.
+
 ## Photos added inside the site
 
 Clicking a portrait in the person panel uploads a photo straight into that browser's copy of the record,

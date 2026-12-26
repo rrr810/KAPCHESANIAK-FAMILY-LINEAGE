@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Oret ab Kapchesaniak — an interactive family tree with Kalenjin kinship words",
+  "description": "Oret ab Kapchesaniak \u2014 an interactive family tree with Kalenjin kinship words",
   "scripts": {
     "start": "python3 -m http.server 8000",
     "validate": "node tools/validate.mjs",
-    "seed": "node tools/seed-demo.mjs"
+    "seed": "node tools/seed-demo.mjs",
+    "photos": "node tools/import-photos.mjs"
   }
 }

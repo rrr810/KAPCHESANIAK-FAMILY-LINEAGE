@@ -140,9 +140,23 @@ canvas: 10378 × 1352 px, 100 cards, 220 connectors
 
 ### Photos
 
-Drop portraits in `photos/` named after the person's id (`photos/kipsang-1852.jpg`) and set their `photo`
-field to that path. Square-ish images work best: the card crops to a circle, the drawer to a rounded square.
-Uploaded photos are embedded in the JSON instead, so they travel with an export.
+Two ways in.
+
+**One at a time, in the interface.** Click a portrait in the person panel. The image is shrunk to 460px and
+embedded in the record, so it travels with an export.
+
+**In bulk, from a folder.** Drop every portrait into `photos/`, then let the importer wire them up:
+
+```bash
+node tools/import-photos.mjs            # dry run — shows who each file would land on
+node tools/import-photos.mjs --write    # saves the photo fields
+```
+
+It matches `kipsang-1852.jpg` (the id), `kipkoech-1938.png` (name + year), a unique `kipkoech.jpg`, or a
+prefixed `kipsang-1852-portrait.jpg` — and it **refuses to guess**: an ambiguous `chepkoech.jpg` (there are ten
+Chepkoechs) is reported with the exact ids to rename it to instead of being attached to the wrong ancestor.
+
+Square-ish images work best: cards crop to a circle, the person panel to a rounded square.
 
 ### Already have a spreadsheet?
 
