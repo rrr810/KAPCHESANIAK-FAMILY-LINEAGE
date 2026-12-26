@@ -50,7 +50,8 @@
 
           <div class="tools">
             <div class="modes" role="group" aria-label="How to read the tree">
-              <button type="button" class="mode is-on" id="mode-houses" aria-pressed="true" title="One block per household — nothing to pan">Houses</button>
+              <button type="button" class="mode is-on" id="mode-tree" aria-pressed="true" title="The line, generation by generation">Tree</button>
+              <button type="button" class="mode" id="mode-houses" aria-pressed="false" title="One block per household">Houses</button>
               <button type="button" class="mode" id="mode-map" aria-pressed="false" title="The whole canvas — drag and zoom">Map</button>
             </div>
 
@@ -97,7 +98,18 @@
           <div class="stage" id="stage"></div>
         </div>
 
-        <section class="houses" id="houses" aria-label="Households, generation by generation">
+        <section class="tree" id="tree" aria-label="The line, generation by generation">
+          <div class="tree-inner">
+            <div class="tree-tools">
+              <button type="button" class="btn ghost small" id="tree-expand">Expand all</button>
+              <button type="button" class="btn ghost small" id="tree-fold">Fold to G4</button>
+              <span class="tree-hint">click a name for the panel · ▸ opens a house</span>
+            </div>
+            <div class="tree-body" id="tree-body"></div>
+          </div>
+        </section>
+
+        <section class="houses" id="houses" aria-label="Households, generation by generation" hidden>
           <div class="houses-inner" id="houses-inner"></div>
         </section>
 

@@ -1091,3 +1091,4 @@ Every change below was made by re-reading the photograph at 8× (crops taken 26 
 | p11 | Kobot Chebichir | **Kobot Chebichiny** | as on p10 |
 | p11 | Tabuleko / Tabusambu | **Tabwoko / Tabusombu** | the summary's own spellings |
 | p10 | "the 2nd wife is missing" | the **4th** wife's page is missing | first three are on pp. 8–10 |
+| mar p3 | Aron Kipngatiuk `[?]` Mutai | **Aron Kipngetich Mutai** | mar p12 No. 37 and the mar summary list both write "Kipngetich"; the family confirmed it. The p3 reading is kept in his panel. |
