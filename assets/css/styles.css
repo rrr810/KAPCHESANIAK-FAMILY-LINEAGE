@@ -1596,3 +1596,4 @@ dialog.about .prose {
     transition-duration: 0.001ms !important;
   }
 }
+[hidden] { display: none !important; }
