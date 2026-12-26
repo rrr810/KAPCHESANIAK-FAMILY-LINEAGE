@@ -29,6 +29,7 @@ const state = {
   dataSource: "",
   localCopyWaiting: false,
   localCopyIgnored: 0,
+  localExtras: [],
   fromCache: false,
   mode: "tree",
   treeFolded: new Set(),
@@ -193,7 +194,15 @@ async function loadData() {
     state.data = committed;
     state.dataSource = "the committed file";
     state.persisted = false;
-    if (storedCount) state.localCopyIgnored = storedCount;
+    if (storedCount) {
+      state.localCopyIgnored = storedCount;
+      /* name what is only in this browser — "which one?" is the first
+         question anyone asks when nothing is shown */
+      const liveIds = new Set(committed.people.map((p) => p.id));
+      state.localExtras = (stored.people || [])
+        .filter((p) => p && p.id && !liveIds.has(p.id))
+        .map((p) => `${p.given}${p.family ? " " + p.family : ""}`);
+    }
     try {
       localStorage.setItem(CACHE, JSON.stringify(committed));
     } catch {
@@ -313,6 +322,10 @@ function renderHeader() {
 /* v2: the keyboard changed shape, so a preference stored against the old
    two-view switch must not keep someone stuck on Houses */
 const MODE_STORE = "kapchesaniak.mode.v2";
+
+/* the build this script belongs to; compared against the meta tag in the page
+   so a half-cached deploy can say so instead of drawing nothing */
+const APP_VERSION = "20261226-1725";
 
 function genWord(g) {
   return `G${g + 1}`;
@@ -2058,7 +2071,19 @@ function renderLegend() {
 
 /* ─────────────────────────────────────────────────────────────── boot */
 
+/** A half-cached deploy is a blank page with no explanation. This says it. */
+function checkBuildMatch() {
+  const expected = $('meta[name="app-version"]')?.getAttribute("content");
+  if (!expected || expected === APP_VERSION) return;
+  toast(
+    `This page is from build ${expected} but the script running it is ${APP_VERSION} — your browser kept an old copy. ` +
+      `Hard-refresh (Ctrl/Cmd + Shift + R) to load the matching one.`,
+    12000,
+  );
+}
+
 async function boot() {
+  checkBuildMatch();
   renderLegend();
   const t0 = Date.now();
   const ticker = setInterval(() => {
@@ -2095,9 +2120,14 @@ async function boot() {
 
   /* the copy in this browser was left alone; say so rather than show it silently */
   if (state.localCopyIgnored) {
+    const extras = state.localExtras || [];
+    const named = extras.length
+      ? ` Only in this browser: ${extras.slice(0, 3).join(", ")}${extras.length > 3 ? ` +${extras.length - 3} more` : ""}.`
+      : "";
     toast(
-      `${state.localCopyIgnored} people were saved in this browser and are not being shown — the published tree is newer. More → “Use this browser's copy” to bring them back.`,
-      7000,
+      `${state.localCopyIgnored} people were saved in this browser and are not being shown — the published tree is newer.${named} ` +
+        `More → “Use this browser's copy” to bring them back.`,
+      11000,
     );
   }
 
