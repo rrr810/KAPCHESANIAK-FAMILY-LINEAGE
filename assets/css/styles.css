@@ -869,8 +869,11 @@ h3 {
 }
 
 .round {
+  position: relative;
   width: 30px;
   height: 30px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   display: grid;
   place-items: center;
   border-radius: 8px;
@@ -1000,6 +1003,7 @@ h3 {
   position: absolute;
   inset: 0;
   opacity: 0.28;
+  pointer-events: none;
 }
 
 .drawer-head .hero img {
@@ -1010,18 +1014,29 @@ h3 {
 
 .drawer-head .close {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
   color: #f8f2e3;
-  background: rgba(0, 0, 0, 0.18);
-  border-radius: 8px;
-  width: 28px;
-  height: 28px;
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border: 0;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 17px;
+  line-height: 1;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the visible glyph stays modest, but the tap target is a full 48px */
+.drawer-head .close::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
 }
 
 .drawer-id {
@@ -1598,3 +1613,10 @@ dialog.about .prose {
 }
 [hidden] { display: none !important; }
 .stage, .card, .card * { user-select: none; -webkit-user-select: none; }
+
+/* 30px is the right visual weight for a small dialog head — the finger needs 44px */
+.round::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
