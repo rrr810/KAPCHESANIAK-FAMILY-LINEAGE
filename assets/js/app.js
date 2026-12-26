@@ -363,6 +363,8 @@ function focusCard(id, minK = 0.9) {
 let drag = null;
 viewport.addEventListener("pointerdown", (e) => {
   if (e.button !== 0 && e.pointerType === "mouse") return;
+  /* a press on the canvas is a pan, not the start of a text selection */
+  if (e.pointerType === "mouse") e.preventDefault();
   drag = { x: e.clientX, y: e.clientY, vx: state.view.x, vy: state.view.y, moved: false, target: e.target };
   try {
     viewport.setPointerCapture?.(e.pointerId);
@@ -377,6 +379,8 @@ viewport.addEventListener("pointermove", (e) => {
   if (!drag.moved && Math.hypot(dx, dy) > 4) {
     drag.moved = true;
     viewport.classList.add("is-panning");
+    /* and drop anything the browser had already highlighted */
+    document.getSelection()?.removeAllRanges();
   }
   if (drag.moved) {
     state.view.x = drag.vx + dx;
