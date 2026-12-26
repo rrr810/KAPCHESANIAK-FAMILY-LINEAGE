@@ -8,6 +8,11 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const TOKEN_STORE = "kapchesaniak-edit-token";
 const STORE = "kapchesaniak.lineage.v2";
+/* the last tree that arrived over the network — used only to paint the second
+   and later visits instantly while the real one is re-checked. Kept apart from
+   STORE, which holds the family's own unsaved edits and must never be confused
+   with a cache. */
+const CACHE = "kapchesaniak.data-cache.v1";
 
 const GEN_INK = ["#1f3d33", "#2c5548", "#4c7561", "#71896f", "#a8762c", "#c08a5e", "#a3452e", "#7d5f45"];
 
@@ -24,6 +29,7 @@ const state = {
   dataSource: "",
   localCopyWaiting: false,
   localCopyIgnored: 0,
+  fromCache: false,
   published: false,
   collapsed: new Set(),
   editing: false,
@@ -109,23 +115,26 @@ function download(text, filename, type) {
  * wins; anything saved here is kept, but only offered back by hand
  * (More → "Use this browser's copy").
  */
-async function loadData() {
-  try {
-    const res = await fetch("api/family", { cache: "no-store" });
-    if (res.ok) {
-      const live = await res.json();
-      if (live && Array.isArray(live.people) && live.people.length) {
-        state.data = live;
-        state.dataSource = res.headers.get("x-data-source") || "database";
-        state.localCopyWaiting = Boolean(localStorage.getItem(STORE));
-        state.persisted = false;
-        return;
-      }
-    }
-  } catch {
-    /* no API on a plain static host — that is expected, not an error */
-  }
+const FILE_TIMEOUT = 15000;
 
+/* A stalled request used to leave the page sitting on an empty canvas with no
+   explanation. Every read is now time-boxed and the header says what is
+   happening, in seconds, so a slow line looks slow instead of looking broken. */
+function setBootStatus(text) {
+  const el = $("#boot-status");
+  if (el) el.textContent = text;
+}
+
+function fetchJSON(url, { ms = FILE_TIMEOUT, cache = "default" } = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  return fetch(url, { cache, signal: ctrl.signal })
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null)
+    .finally(() => clearTimeout(timer));
+}
+
+async function loadData() {
   let stored = null;
   try {
     stored = JSON.parse(localStorage.getItem(STORE) || "null");
@@ -134,23 +143,106 @@ async function loadData() {
   }
   const storedCount = stored && Array.isArray(stored.people) ? stored.people.length : 0;
 
-  try {
-    const res = await fetch("data/family.json", { cache: "no-store" });
-    if (!res.ok) throw new Error(`could not read data/family.json (${res.status})`);
-    state.data = await res.json();
+  /* One round trip, not two. The live API and the committed file are asked at
+     the same moment; on a static host (github.io, Pages, any plain http
+     server) there is simply no api/ to answer, and that 404 used to cost a
+     full round trip before the real file was even requested. The file is
+     fetched with the ordinary HTTP cache — "no-store" here forced every single
+     visit to re-download the whole 212 KB tree, which is the real reason the
+     second visit was as slow as the first. */
+  const api = fetchJSON("api/family", { ms: 8000, cache: "no-store" });
+  const file = fetchJSON("data/family.json", { cache: "default" });
+
+  setBootStatus("Reading the notebook …");
+
+  /* Pages serves assets with a ten-minute cache, so a visit ten minutes later
+     paid the full download again. With the last tree kept aside, the second
+     and later visits draw the whole tree immediately and only re-check it in
+     the background. Never used when this browser holds unsaved edits. */
+  if (!storedCount) {
+    try {
+      const cachedRaw = localStorage.getItem(CACHE);
+      const cached = cachedRaw ? JSON.parse(cachedRaw) : null;
+      if (cached && Array.isArray(cached.people) && cached.people.length) {
+        state.data = cached;
+        state.dataSource = "this browser (checking for a newer tree …)";
+        state.persisted = false;
+        state.fromCache = true;
+        return;
+      }
+    } catch {
+      /* a corrupt cache is simply ignored */
+    }
+  }
+
+  const live = await api;
+  if (live && Array.isArray(live.people) && live.people.length) {
+    state.data = live;
+    state.dataSource = "live/database";
+    state.localCopyWaiting = Boolean(localStorage.getItem(STORE));
+    state.persisted = false;
+    return;
+  }
+
+  const committed = await file;
+  if (committed && Array.isArray(committed.people) && committed.people.length) {
+    state.data = committed;
     state.dataSource = "the committed file";
     state.persisted = false;
     if (storedCount) state.localCopyIgnored = storedCount;
-    return;
-  } catch (err) {
-    if (storedCount) {
-      state.data = stored;
-      state.dataSource = "this browser (offline copy)";
-      state.persisted = true;
-      return;
+    try {
+      localStorage.setItem(CACHE, JSON.stringify(committed));
+    } catch {
+      /* over quota, private mode — the tree still works without a cache */
     }
-    throw err;
+    return;
   }
+
+  if (storedCount) {
+    state.data = stored;
+    state.dataSource = "this browser (offline copy)";
+    state.persisted = true;
+    return;
+  }
+  throw new Error("the notebook data did not arrive — the connection either timed out or was cut off");
+}
+
+/* Runs after a cached tree has been drawn. Compares the freshly fetched text
+   with what was painted and redraws only when the published tree really moved. */
+async function quietRefresh() {
+  if (localStorage.getItem(STORE)) return; /* someone has edits here — do not touch them */
+  const fresh = await fetchJSON("data/family.json", { cache: "default" });
+  if (!fresh || !Array.isArray(fresh.people) || !fresh.people.length) return;
+  const freshRaw = JSON.stringify(fresh);
+  let cachedRaw = null;
+  try {
+    cachedRaw = localStorage.getItem(CACHE);
+  } catch {
+    /* ignore */
+  }
+  if (freshRaw === cachedRaw) {
+    /* same tree — no redraw, but stop claiming we are still checking */
+    state.dataSource = "this browser and the committed file (identical)";
+    state.fromCache = false;
+    renderAbout();
+    return;
+  }
+  try {
+    localStorage.setItem(CACHE, freshRaw);
+  } catch {
+    /* ignore */
+  }
+  const keepId = state.selectedId;
+  const keepView = { ...state.view };
+  state.data = fresh;
+  state.dataSource = "the committed file";
+  state.fromCache = false;
+  build();
+  renderHeader();
+  if (keepId && state.model.byId.has(keepId)) select(keepId, { hash: false, spotlight: false });
+  state.view = keepView;
+  applyView();
+  toast("The published tree was refreshed in this browser.", 4000);
 }
 
 function persist() {
@@ -1509,17 +1601,30 @@ function renderLegend() {
 
 async function boot() {
   renderLegend();
+  const t0 = Date.now();
+  const ticker = setInterval(() => {
+    const s = Math.round((Date.now() - t0) / 1000);
+    if (s >= 2) setBootStatus(`Still reading the notebook … ${s}s`);
+  }, 1000);
+
   try {
     await loadData();
   } catch (err) {
+    clearInterval(ticker);
+    $("#bootbar").hidden = true;
     document.body.innerHTML = `<div style="padding:40px;font-family:system-ui;max-width:640px;margin:auto">
       <h1 style="font-family:Georgia,serif">The tree could not load</h1>
       <p>${esc(err.message)}</p>
-      <p style="color:#777">Serve the folder over http (for example <code>python3 -m http.server</code>) rather than
-      opening the file directly — browsers block local JSON reads from <code>file://</code>.</p>
+      <p><button onclick="location.reload()" style="font:inherit;padding:10px 16px;border:1px solid #ccc;border-radius:8px;background:#fff;cursor:pointer">Try again</button></p>
+      <p style="color:#777">If you opened this file straight from disk, serve the folder over http instead
+      (for example <code>python3 -m http.server</code>) — browsers block local JSON reads from <code>file://</code>.</p>
     </div>`;
     return;
   }
+  clearInterval(ticker);
+  $("#bootbar").hidden = true;
+  $("#banner-note").classList.remove("is-loading");
+  const fromCache = state.fromCache;
   fillDialects();
   $("#kal-toggle").checked = state.kal;
   build();
@@ -1558,6 +1663,9 @@ async function boot() {
 
   const ro = new ResizeObserver(() => applyView());
   ro.observe(viewport);
+
+  /* the cached tree is on screen; find out whether a newer one was published */
+  if (fromCache) quietRefresh();
 
   window.addEventListener("hashchange", () => {
     const id = decodeURIComponent(location.hash.replace(/^#/, ""));

@@ -151,6 +151,44 @@ h3 {
   gap: 8px;
 }
 
+.bootbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  overflow: hidden;
+  background: rgba(253, 248, 236, 0.12);
+}
+
+.bootbar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, var(--ochre-soft), transparent);
+  animation: bootslide 1.1s ease-in-out infinite;
+}
+
+@keyframes bootslide {
+  from {
+    transform: translateX(-105%);
+  }
+  to {
+    transform: translateX(245%);
+  }
+}
+
+/* the dot keeps ticking while the data is on its way, then holds still */
+.banner-note.is-loading .dot {
+  animation: bootpulse 1.3s ease-in-out infinite;
+}
+
+@keyframes bootpulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
 .banner-note .dot {
   width: 6px;
   height: 6px;
