@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Is the site being served? · Kapchesaniak Family Lineage</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #16281f;
+        --soft: #5b6b60;
+        --line: #dfe5e0;
+        --ok: #1c7a4c;
+        --bad: #a33324;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #e8eee9;
+          --soft: #9db0a4;
+          --line: #2a3a30;
+        }
+      }
+      body {
+        margin: 0 auto;
+        max-width: 640px;
+        padding: 40px 20px 60px;
+        font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: Canvas;
+      }
+      h1 {
+        font: 600 24px/1.2 Georgia, serif;
+        margin: 0 0 6px;
+      }
+      p.lede {
+        color: var(--soft);
+        margin: 0 0 26px;
+      }
+      ul {
+        list-style: none;
+        margin: 0 0 26px;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      li b {
+        flex: 0 0 auto;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      li span {
+        color: var(--soft);
+      }
+      .yes {
+        color: var(--ok);
+      }
+      .no {
+        color: var(--bad);
+      }
+      a {
+        color: inherit;
+      }
+      code {
+        font: 13px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>This page is deliberately plain</h1>
+    <p class="lede">
+      No JavaScript framework, no data file, nothing that can fail. If you can read this, Vercel is answering for
+      this project and the deployment is being served.
+    </p>
+
+    <ul>
+      <li>
+        <b class="yes">✓ served</b>
+        <span>this page — <code>/status.html</code></span>
+      </li>
+      <li>
+        <b id="api-badge">…</b>
+        <span id="api-note">asking <code>/api/family</code> how it is doing…</span>
+      </li>
+      <li>
+        <b id="data-badge">…</b>
+        <span id="data-note">reading <code>/data/family.json</code>…</span>
+      </li>
+    </ul>
+
+    <p>Then open the tree itself: <a href="/">the family tree</a>.</p>
+
+    <p>
+      <small
+        >If this page loads but the tree does not, the fault is in the page's script or its data — not the
+        connection. If this page times out as well, the connection to Vercel is the problem and no change to the
+        code can fix it.</small
+      >
+    </p>
+
+    <script>
+      const badge = (el, ok, text) => {
+        el.textContent = text;
+        el.className = ok ? 'yes' : 'no';
+      };
+
+      fetch('/api/family', { cache: 'no-store' })
+        .then(async (res) => {
+          const b = document.getElementById('api-badge');
+          const n = document.getElementById('api-note');
+          if (res.ok) {
+            const body = await res.json();
+            badge(b, true, '✓ ' + res.status);
+            n.textContent = `database answered with ${body.people ? body.people.length : '?'} people`;
+          } else {
+            const body = await res.json().catch(() => ({}));
+            badge(b, true, '✓ ' + res.status);
+            n.textContent = res.status === 503
+              ? 'no database configured — the page falls back to the committed file, exactly as designed'
+              : body.error || 'the function answered with an error';
+          }
+        })
+        .catch((err) => {
+          badge(document.getElementById('api-badge'), false, '✕ unreachable');
+          document.getElementById('api-note').textContent = String(err.message || err);
+        });
+
+      fetch('/data/family.json', { cache: 'no-store' })
+        .then(async (res) => {
+          const b = document.getElementById('data-badge');
+          const n = document.getElementById('data-note');
+          if (!res.ok) {
+            badge(b, false, '✕ ' + res.status);
+            n.textContent = 'the data file is missing from this deployment';
+            return;
+          }
+          const body = await res.json();
+          const people = Array.isArray(body.people) ? body.people.length : 0;
+          badge(b, people > 0, people > 0 ? '✓ ' + res.status : '✕ empty');
+          n.textContent = `${people} people, updated ${(body.meta && body.meta.updated) || 'unknown'}`;
+        })
+        .catch((err) => {
+          badge(document.getElementById('data-badge'), false, '✕ unreachable');
+          document.getElementById('data-note').textContent = String(err.message || err);
+        });
+    </script>
+  </body>
+</html>
