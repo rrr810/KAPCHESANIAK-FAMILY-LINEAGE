@@ -47,6 +47,14 @@ const yearsOf = (p) => {
   return `${p.born}–${p.died}`;
 };
 
+/** The photograph of a notebook page, for the "recorded on" link. */
+function pageImage(source) {
+  if (!source) return "";
+  if (source === "p8" || source === "p9") return "records/raw/p08-09.jpg";
+  if (/^p\d+$/.test(source)) return `records/raw/p${source.slice(1).padStart(2, "0")}.jpg`;
+  return `records/raw/${source}.jpg`;
+}
+
 const ageOf = (p) => (p.born && p.died ? p.died - p.born : p.born && !p.died ? new Date().getFullYear() - p.born : null);
 
 const byId = (id) => state.model?.byId.get(id);
@@ -130,11 +138,13 @@ function renderHeader() {
   /* a genealogy from a 2020 notebook cannot claim who is alive today, so the
      fourth slot counts what the book actually records instead */
   const pages = new Set(state.model.people.map((p) => p.source).filter(Boolean));
+  const pageCount = pages.size + (pages.has("p02-03") ? 1 : 0); // that spread holds two pages
+  const wordCount = GLOSSARY.length + Object.keys(KIN).length;
   const stats = [
     [s.people, "people"],
     [s.generations, "generations"],
-    [GLOSSARY.length, "Kalenjin terms"],
-    [pages.size, "notebook pages"],
+    [wordCount, "Kalenjin words"],
+    [pageCount, "notebook pages"],
   ];
   $("#banner-stats").innerHTML = stats
     .map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
@@ -569,7 +579,12 @@ function renderDrawer() {
           ${p.place ? `<dt>Home</dt><dd>${esc(p.place)}</dd>` : ""}
           ${p.clan ? `<dt>Oreet</dt><dd>${esc(p.clan)}</dd>` : ""}
           ${p.ipinda ? `<dt>Ibinda</dt><dd>${esc(p.ipinda)}</dd>` : ""}
-          ${p.source ? `<dt>Recorded</dt><dd>2020 notebook, ${esc(p.source)}</dd>` : ""}
+          ${
+            p.source
+              ? `<dt>Recorded</dt><dd><a href="${esc(pageImage(p.source))}" target="_blank" rel="noopener"
+                  title="Open the photograph of this page">2020 notebook, ${esc(p.source)} ↗</a></dd>`
+              : ""
+          }
         </dl>
         ${p.story ? `<p class="story" style="margin-top:12px">${esc(p.story)}</p>` : ""}
       </div>
