@@ -9,7 +9,7 @@
     "isSample": false,
     "homePerson": "felix-kipkorir-mutai",
     "source": "2020 notebook, pages 8–29 (see records/)",
-    "noteShort": "From Chesaniak Kogo (17th century) to the children of today — 482 people read out of one notebook.",
+    "noteShort": "From Chesaniak Kogo (17th century) to the children of today — 481 people read out of one notebook.",
     "unplaced": [
       {
         "name": "Nicholas Talam",
@@ -68,7 +68,34 @@
           "Anthony Kipchumba (Jnr)"
         ]
       }
-    ]
+    ],
+    "redirects": {
+      "kipkor-arap-rugut": "kiberen-arap-rugut",
+      "kobot-chebichir": "kobot-chebichy",
+      "kobot-cheburendi": "kobot-chebutindoi",
+      "petro-kipkebir-bett": "petro-kipleting-bett",
+      "julia-singh": "julia-simatei",
+      "philip-koting-1958": "philip-letting-1958",
+      "leah-tanui": "loah-tanui",
+      "dinah-koting": "dinah-letting",
+      "abel-koting": "abel-letting",
+      "emily-chepngetich": "emily-chepkwiyot",
+      "kiprugut-reuben-sang": "kiprugut-kebenei-sang",
+      "susank-cheruto-rutich": "susana-cheruto-rutich",
+      "hellen-sang": "hellena-sang",
+      "musa-chebet-sang": "milka-chebet-sang",
+      "sarah-kibi": "sarah-kilel",
+      "rose-chemwor": "rosy-chemwor",
+      "sepketer-bori": "jepketer-bore",
+      "samuel-too": "samwel-too",
+      "sosthene-cheruiyot": "sosthen-cheruiyot",
+      "eluid-chepkwony": "elud-chepkwony",
+      "lydia-chepkoreya": "lydia-chepkoiya",
+      "salome-chepchering-lagat": "salome-chepkerine-lagat",
+      "dorcas-chepkinyer": "dorcas-chepkinyor",
+      "taproroi": "tapsiroroi",
+      "georgina-chepkoir": "georgina-chepkorir"
+    }
   },
   "people": [
     {
@@ -2272,8 +2299,8 @@
       "source": "mar p1"
     },
     {
-      "id": "kobot-cheburendi",
-      "given": "Kobot Cheburendi",
+      "id": "kobot-chebutindoi",
+      "given": "Kobot Chebutindoi",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -2308,8 +2335,8 @@
       "source": "feb p13"
     },
     {
-      "id": "petro-kipkebir-bett",
-      "given": "Petro Kipkebir Bett",
+      "id": "petro-kipleting-bett",
+      "given": "Petro Kipleting Bett",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": null,
@@ -2324,7 +2351,7 @@
         "salome-cheruto"
       ],
       "photo": "",
-      "story": "Reading uncertain — marked [?] where the handwriting is unclear. Written 'Kipkebir' on p13 and 'Kipleting' on p27 — the same man. House at Kipkenyo.",
+      "story": "Written 'Petro Kipleting arap Bett' on both p13 and p27. House at Kipkenyo.",
       "source": "feb p27"
     },
     {
@@ -2341,15 +2368,15 @@
       "father": null,
       "mother": null,
       "spouses": [
-        "petro-kipkebir-bett"
+        "petro-kipleting-bett"
       ],
       "photo": "",
       "story": "",
       "source": "feb p27"
     },
     {
-      "id": "julia-singh",
-      "given": "Julia Singh",
+      "id": "julia-simatei",
+      "given": "Julia Simatei",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -2358,34 +2385,34 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "petro-kipkebir-bett",
+      "father": "petro-kipleting-bett",
       "mother": "salome-cheruto",
       "spouses": [],
       "photo": "",
-      "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
+      "story": "",
       "source": "feb p27"
     },
     {
-      "id": "philip-koting-1958",
-      "given": "Philip Koting",
+      "id": "philip-letting-1958",
+      "given": "Philip Letting",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": 1958,
-      "died": 2021,
-      "deceased": true,
+      "died": null,
+      "deceased": false,
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "petro-kipkebir-bett",
+      "father": "petro-kipleting-bett",
       "mother": "salome-cheruto",
       "spouses": [],
       "photo": "",
-      "story": "1958–2021. 2/8/1958 – 19/12/2021.",
+      "story": "2/8/1958 – 16/12/2024[?]. The death date sits in a crowded hand; it reads 16/12/2024 but may be 19/12/2021. Awaiting the family's word.",
       "source": "feb p27"
     },
     {
-      "id": "leah-tanui",
-      "given": "Leah Tanui",
+      "id": "loah-tanui",
+      "given": "Loah Tanui",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -2394,7 +2421,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "petro-kipkebir-bett",
+      "father": "petro-kipleting-bett",
       "mother": "salome-cheruto",
       "spouses": [],
       "photo": "",
@@ -2412,7 +2439,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "petro-kipkebir-bett",
+      "father": "petro-kipleting-bett",
       "mother": "salome-cheruto",
       "spouses": [],
       "photo": "",
@@ -2420,8 +2447,8 @@
       "source": "feb p27"
     },
     {
-      "id": "dinah-koting",
-      "given": "Dinah Koting",
+      "id": "dinah-letting",
+      "given": "Dinah Letting",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -2430,7 +2457,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "petro-kipkebir-bett",
+      "father": "petro-kipleting-bett",
       "mother": "salome-cheruto",
       "spouses": [],
       "photo": "",
@@ -2438,8 +2465,8 @@
       "source": "feb p27"
     },
     {
-      "id": "abel-koting",
-      "given": "Abel Koting",
+      "id": "abel-letting",
+      "given": "Abel Letting",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": null,
@@ -2448,7 +2475,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "petro-kipkebir-bett",
+      "father": "petro-kipleting-bett",
       "mother": "salome-cheruto",
       "spouses": [],
       "photo": "",
@@ -2456,8 +2483,8 @@
       "source": "feb p27"
     },
     {
-      "id": "emily-chepngetich",
-      "given": "Emily Chepngetich",
+      "id": "emily-chepkwiyot",
+      "given": "Emily Chepkwiyot",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -2466,7 +2493,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "petro-kipkebir-bett",
+      "father": "petro-kipleting-bett",
       "mother": "salome-cheruto",
       "spouses": [],
       "photo": "",
@@ -2484,7 +2511,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "petro-kipkebir-bett",
+      "father": "petro-kipleting-bett",
       "mother": "salome-cheruto",
       "spouses": [],
       "photo": "",
@@ -2502,7 +2529,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "petro-kipkebir-bett",
+      "father": "petro-kipleting-bett",
       "mother": "salome-cheruto",
       "spouses": [],
       "photo": "",
@@ -2545,7 +2572,7 @@
         "rebeca-singoei"
       ],
       "photo": "",
-      "story": "Reading uncertain — marked [?] where the handwriting is unclear. Written 'arap Sirgoei' on p13 and 'Singoei' on p28. Two wives; twenty-seven children between them.",
+      "story": "Written 'arap Singoei' on both p13 and p28. Two wives; twenty-seven children between them.",
       "source": "feb p28"
     },
     {
@@ -2584,7 +2611,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "christine-chebaskwony",
@@ -2602,11 +2629,11 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
-      "id": "sarah-kibi",
-      "given": "Sarah Kibi",
+      "id": "sarah-kilel",
+      "given": "Sarah Kilel",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -2620,7 +2647,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "joseph-cheruiyot",
@@ -2638,11 +2665,11 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
-      "id": "eluid-chepkwony",
-      "given": "Eluid Chepkwony",
+      "id": "elud-chepkwony",
+      "given": "Elud Chepkwony",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": null,
@@ -2656,11 +2683,11 @@
       "spouses": [],
       "photo": "",
       "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
-      "id": "rose-chemwor",
-      "given": "Rose Chemwor",
+      "id": "rosy-chemwor",
+      "given": "Rosy Chemwor",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -2674,7 +2701,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "shadrack-chepkwony",
@@ -2692,7 +2719,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "meshack-chepkwony",
@@ -2710,7 +2737,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "silah-bett",
@@ -2728,7 +2755,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "peter-kiprop",
@@ -2746,7 +2773,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "job-kimurgor",
@@ -2764,13 +2791,13 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
-      "id": "sepketer-bori",
-      "given": "Sepketer Bori",
+      "id": "jepketer-bore",
+      "given": "Jepketer Bore",
       "family": "Kapchesaniak",
-      "gender": "m",
+      "gender": "f",
       "born": null,
       "died": null,
       "deceased": false,
@@ -2782,7 +2809,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "jerotich",
@@ -2800,7 +2827,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "rebeca-singoei",
@@ -2838,7 +2865,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "daudi-kosgei",
@@ -2856,11 +2883,11 @@
       "spouses": [],
       "photo": "",
       "story": "Written 'Mwalimu' — teacher.",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
-      "id": "lydia-chepkoreya",
-      "given": "Lydia Chepkoreya",
+      "id": "lydia-chepkoiya",
+      "given": "Lydia Chepkoiya",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -2873,8 +2900,8 @@
       "mother": "rebeca-singoei",
       "spouses": [],
       "photo": "",
-      "story": "",
-      "source": "feb p29"
+      "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
+      "source": "feb p28"
     },
     {
       "id": "philemon-singoei",
@@ -2892,7 +2919,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "ben-kosgei",
@@ -2910,7 +2937,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "isaac-kosgei",
@@ -2928,7 +2955,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "henry-cheruiyot",
@@ -2946,7 +2973,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "selina-naibei",
@@ -2964,7 +2991,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "emily-singoei",
@@ -2982,11 +3009,11 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
-      "id": "samuel-too",
-      "given": "Samuel Too",
+      "id": "samwel-too",
+      "given": "Samwel Too",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": null,
@@ -3000,7 +3027,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "john-kosgei",
@@ -3018,11 +3045,11 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
-      "id": "sosthene-cheruiyot",
-      "given": "Sosthene Cheruiyot",
+      "id": "sosthen-cheruiyot",
+      "given": "Sosthen Cheruiyot",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": null,
@@ -3036,7 +3063,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "ezekiel-kanus",
@@ -3054,7 +3081,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "peres-bett",
@@ -3072,7 +3099,7 @@
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p29"
+      "source": "feb p28"
     },
     {
       "id": "dorcas-cherop-2",
@@ -3125,7 +3152,7 @@
       "mother": "tameresei-kogo",
       "spouses": [
         "lydia-sang",
-        "hellen-sang",
+        "hellena-sang",
         "eunice-sang"
       ],
       "photo": "",
@@ -3153,8 +3180,8 @@
       "source": "feb p27"
     },
     {
-      "id": "kiprugut-reuben-sang",
-      "given": "Kiprugut Reuben Sang",
+      "id": "kiprugut-kebenei-sang",
+      "given": "Kiprugut Kebenei Sang",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": null,
@@ -3171,8 +3198,8 @@
       "source": "feb p27"
     },
     {
-      "id": "susank-cheruto-rutich",
-      "given": "Susank Cheruto Rutich",
+      "id": "susana-cheruto-rutich",
+      "given": "Susana Cheruto Rutich",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -3189,8 +3216,8 @@
       "source": "feb p27"
     },
     {
-      "id": "hellen-sang",
-      "given": "Hellen Sang",
+      "id": "hellena-sang",
+      "given": "Hellena Sang",
       "family": "",
       "gender": "f",
       "born": null,
@@ -3220,7 +3247,7 @@
       "clan": "",
       "ipinda": "",
       "father": "gabi-arap-bett",
-      "mother": "hellen-sang",
+      "mother": "hellena-sang",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -3238,7 +3265,7 @@
       "clan": "",
       "ipinda": "",
       "father": "gabi-arap-bett",
-      "mother": "hellen-sang",
+      "mother": "hellena-sang",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -3301,10 +3328,10 @@
       "source": "feb p27"
     },
     {
-      "id": "musa-chebet-sang",
-      "given": "Musa Chebet Sang",
+      "id": "milka-chebet-sang",
+      "given": "Milka Chebet Sang",
       "family": "Kapchesaniak",
-      "gender": "m",
+      "gender": "f",
       "born": null,
       "died": null,
       "deceased": false,
@@ -3557,8 +3584,8 @@
       "source": "mar p1"
     },
     {
-      "id": "kipkor-arap-rugut",
-      "given": "Kipkor arap Rugut",
+      "id": "kiberen-arap-rugut",
+      "given": "Kiberen arap Rugut",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": null,
@@ -3569,10 +3596,194 @@
       "ipinda": "",
       "father": "arap-boror-agui-lelachkwo",
       "mother": null,
+      "spouses": [
+        "besilisa-rugut"
+      ],
+      "photo": "",
+      "story": "Recorded twice in the book: in the Rugut house list (feb p2–3) and among the children of Arap Boror (feb p13, reread at 8×). Treated as one man and hung from Arap Boror, who is a son of Kiboror — so Kiberen is a great-grandson of Kiboror's line, not a son of Kiprugut. If the family says he was Kiprugut's son, one line in the builder moves the whole household.",
+      "source": "feb p02-03"
+    },
+    {
+      "id": "besilisa-rugut",
+      "given": "Besilisa Rugut",
+      "family": "",
+      "gender": "f",
+      "born": null,
+      "died": null,
+      "deceased": false,
+      "place": "",
+      "clan": "",
+      "ipinda": "",
+      "father": null,
+      "mother": null,
+      "spouses": [
+        "kiberen-arap-rugut"
+      ],
+      "photo": "",
+      "story": "",
+      "source": "feb p02-03"
+    },
+    {
+      "id": "martind-cherobon",
+      "given": "Martind Cherobon",
+      "family": "Kapchesaniak",
+      "gender": "m",
+      "born": null,
+      "died": null,
+      "deceased": false,
+      "place": "",
+      "clan": "",
+      "ipinda": "",
+      "father": "kiberen-arap-rugut",
+      "mother": "besilisa-rugut",
+      "spouses": [],
+      "photo": "",
+      "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
+      "source": "feb p02-03"
+    },
+    {
+      "id": "simon-kibet",
+      "given": "Simon Kibet",
+      "family": "Kapchesaniak",
+      "gender": "m",
+      "born": null,
+      "died": null,
+      "deceased": false,
+      "place": "",
+      "clan": "",
+      "ipinda": "",
+      "father": "kiberen-arap-rugut",
+      "mother": "besilisa-rugut",
       "spouses": [],
       "photo": "",
       "story": "",
-      "source": "feb p13"
+      "source": "feb p02-03"
+    },
+    {
+      "id": "noel-kimanyo",
+      "given": "Noel Kimanyo",
+      "family": "Kapchesaniak",
+      "gender": "m",
+      "born": null,
+      "died": null,
+      "deceased": false,
+      "place": "",
+      "clan": "",
+      "ipinda": "",
+      "father": "kiberen-arap-rugut",
+      "mother": "besilisa-rugut",
+      "spouses": [],
+      "photo": "",
+      "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
+      "source": "feb p02-03"
+    },
+    {
+      "id": "ann-sigei",
+      "given": "Ann Sigei",
+      "family": "Kapchesaniak",
+      "gender": "f",
+      "born": null,
+      "died": null,
+      "deceased": false,
+      "place": "",
+      "clan": "",
+      "ipinda": "",
+      "father": "kiberen-arap-rugut",
+      "mother": "besilisa-rugut",
+      "spouses": [],
+      "photo": "",
+      "story": "",
+      "source": "feb p02-03"
+    },
+    {
+      "id": "rose-kiri",
+      "given": "Rose Kiri",
+      "family": "Kapchesaniak",
+      "gender": "f",
+      "born": null,
+      "died": null,
+      "deceased": false,
+      "place": "",
+      "clan": "",
+      "ipinda": "",
+      "father": "kiberen-arap-rugut",
+      "mother": "besilisa-rugut",
+      "spouses": [],
+      "photo": "",
+      "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
+      "source": "feb p02-03"
+    },
+    {
+      "id": "lillian-chelimo",
+      "given": "Lillian Chelimo",
+      "family": "Kapchesaniak",
+      "gender": "f",
+      "born": null,
+      "died": null,
+      "deceased": false,
+      "place": "",
+      "clan": "",
+      "ipinda": "",
+      "father": "kiberen-arap-rugut",
+      "mother": "besilisa-rugut",
+      "spouses": [],
+      "photo": "",
+      "story": "",
+      "source": "feb p02-03"
+    },
+    {
+      "id": "jane-chepkemei",
+      "given": "Jane Chepkemei",
+      "family": "Kapchesaniak",
+      "gender": "f",
+      "born": null,
+      "died": null,
+      "deceased": false,
+      "place": "",
+      "clan": "",
+      "ipinda": "",
+      "father": "kiberen-arap-rugut",
+      "mother": "besilisa-rugut",
+      "spouses": [],
+      "photo": "",
+      "story": "",
+      "source": "feb p02-03"
+    },
+    {
+      "id": "joan-chepkosgei",
+      "given": "Joan Chepkosgei",
+      "family": "Kapchesaniak",
+      "gender": "f",
+      "born": null,
+      "died": null,
+      "deceased": false,
+      "place": "",
+      "clan": "",
+      "ipinda": "",
+      "father": "kiberen-arap-rugut",
+      "mother": "besilisa-rugut",
+      "spouses": [],
+      "photo": "",
+      "story": "",
+      "source": "feb p02-03"
+    },
+    {
+      "id": "magret-cheburombor",
+      "given": "Magret Cheburombor",
+      "family": "Kapchesaniak",
+      "gender": "f",
+      "born": null,
+      "died": null,
+      "deceased": false,
+      "place": "",
+      "clan": "",
+      "ipinda": "",
+      "father": "kiberen-arap-rugut",
+      "mother": "besilisa-rugut",
+      "spouses": [],
+      "photo": "",
+      "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
+      "source": "feb p02-03"
     },
     {
       "id": "kimugun",
@@ -3593,8 +3804,8 @@
       "source": "feb p10"
     },
     {
-      "id": "kobot-chebichir",
-      "given": "Kobot Chebichir",
+      "id": "kobot-chebichy",
+      "given": "Kobot Chebichy",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -4396,7 +4607,7 @@
       "mother": "chebwako",
       "spouses": [
         "chebungei",
-        "taproroi",
+        "tapsiroroi",
         "taptumei-kogo",
         "cheptabut-kobot-chepkogen"
       ],
@@ -4425,8 +4636,8 @@
       "source": "feb p19"
     },
     {
-      "id": "salome-chepchering-lagat",
-      "given": "Salome Chepchering Lagat",
+      "id": "salome-chepkerine-lagat",
+      "given": "Salome Chepkerine Lagat",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -4458,7 +4669,7 @@
       "father": null,
       "mother": null,
       "spouses": [
-        "salome-chepchering-lagat"
+        "salome-chepkerine-lagat"
       ],
       "photo": "",
       "story": "Married in. The page writes her as 'Salome Chepkerine Lagat (Chebaskwony)' with residence at Chepkorgaiye.",
@@ -4476,7 +4687,7 @@
       "clan": "",
       "ipinda": "",
       "father": "lagat",
-      "mother": "salome-chepchering-lagat",
+      "mother": "salome-chepkerine-lagat",
       "spouses": [],
       "photo": "",
       "story": "Deceased — year not recorded.",
@@ -4494,7 +4705,7 @@
       "clan": "",
       "ipinda": "",
       "father": "lagat",
-      "mother": "salome-chepchering-lagat",
+      "mother": "salome-chepkerine-lagat",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -4512,7 +4723,7 @@
       "clan": "",
       "ipinda": "",
       "father": "lagat",
-      "mother": "salome-chepchering-lagat",
+      "mother": "salome-chepkerine-lagat",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -4530,7 +4741,7 @@
       "clan": "",
       "ipinda": "",
       "father": "lagat",
-      "mother": "salome-chepchering-lagat",
+      "mother": "salome-chepkerine-lagat",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -4815,8 +5026,8 @@
       "source": "mar p6"
     },
     {
-      "id": "dorcas-chepkinyer",
-      "given": "Dorcas Chepkinyer",
+      "id": "dorcas-chepkinyor",
+      "given": "Dorcas Chepkinyor",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -4848,7 +5059,7 @@
       "father": null,
       "mother": null,
       "spouses": [
-        "dorcas-chepkinyer"
+        "dorcas-chepkinyor"
       ],
       "photo": "",
       "story": "Recorded as 'married to Arap Misoi' — that is 'son of Misoi', so his own name is not written.",
@@ -4866,7 +5077,7 @@
       "clan": "",
       "ipinda": "",
       "father": "arap-misoi",
-      "mother": "dorcas-chepkinyer",
+      "mother": "dorcas-chepkinyor",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -4884,7 +5095,7 @@
       "clan": "",
       "ipinda": "",
       "father": "arap-misoi",
-      "mother": "dorcas-chepkinyer",
+      "mother": "dorcas-chepkinyor",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -4902,7 +5113,7 @@
       "clan": "",
       "ipinda": "",
       "father": "arap-misoi",
-      "mother": "dorcas-chepkinyer",
+      "mother": "dorcas-chepkinyor",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -4920,7 +5131,7 @@
       "clan": "",
       "ipinda": "",
       "father": "arap-misoi",
-      "mother": "dorcas-chepkinyer",
+      "mother": "dorcas-chepkinyor",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -4938,7 +5149,7 @@
       "clan": "",
       "ipinda": "",
       "father": "arap-misoi",
-      "mother": "dorcas-chepkinyer",
+      "mother": "dorcas-chepkinyor",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -4956,7 +5167,7 @@
       "clan": "",
       "ipinda": "",
       "father": "arap-misoi",
-      "mother": "dorcas-chepkinyer",
+      "mother": "dorcas-chepkinyor",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -4974,7 +5185,7 @@
       "clan": "",
       "ipinda": "",
       "father": "arap-misoi",
-      "mother": "dorcas-chepkinyer",
+      "mother": "dorcas-chepkinyor",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -4992,15 +5203,15 @@
       "clan": "",
       "ipinda": "",
       "father": "arap-misoi",
-      "mother": "dorcas-chepkinyer",
+      "mother": "dorcas-chepkinyor",
       "spouses": [],
       "photo": "",
       "story": "Reading uncertain — marked [?] where the handwriting is unclear. Written over the calendar strip; the last name is not certain.",
       "source": "mar p6"
     },
     {
-      "id": "taproroi",
-      "given": "Taproroi",
+      "id": "tapsiroroi",
+      "given": "Tapsiroroi",
       "family": "",
       "gender": "f",
       "born": null,
@@ -6103,8 +6314,8 @@
       "source": "mar p9"
     },
     {
-      "id": "georgina-chepkoir",
-      "given": "Georgina Chepkoir",
+      "id": "georgina-chepkorir",
+      "given": "Georgina Chepkorir",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -6118,7 +6329,7 @@
       "spouses": [],
       "photo": "",
       "story": "Written 'Georgina Chepkorir sister' on mar p9 — the word 'sister' is on the page and its meaning is not certain.",
-      "source": "feb p20"
+      "source": "feb p19"
     },
     {
       "id": "chebulei",
@@ -6132,7 +6343,7 @@
       "clan": "",
       "ipinda": "",
       "father": null,
-      "mother": "georgina-chepkoir",
+      "mother": "georgina-chepkorir",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -6150,7 +6361,7 @@
       "clan": "",
       "ipinda": "",
       "father": null,
-      "mother": "georgina-chepkoir",
+      "mother": "georgina-chepkorir",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -6168,7 +6379,7 @@
       "clan": "",
       "ipinda": "",
       "father": null,
-      "mother": "georgina-chepkoir",
+      "mother": "georgina-chepkorir",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -8001,208 +8212,6 @@
       "photo": "",
       "story": "",
       "source": "mar p11"
-    },
-    {
-      "id": "kiberen-arap-rugut",
-      "given": "Kiberen arap Rugut",
-      "family": "Kapchesaniak",
-      "gender": "m",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": "kiprugut-boror-petro-arap-tuga",
-      "mother": null,
-      "spouses": [
-        "besilisa-rugut"
-      ],
-      "photo": "",
-      "story": "Not among the fifteen children listed for Kiprugut (p19–20), but recorded as 'arap Rugut' on a page that continues that family. Placed here by the patronymic — needs confirming.",
-      "source": "feb p02-03"
-    },
-    {
-      "id": "besilisa-rugut",
-      "given": "Besilisa Rugut",
-      "family": "",
-      "gender": "f",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": null,
-      "mother": null,
-      "spouses": [
-        "kiberen-arap-rugut"
-      ],
-      "photo": "",
-      "story": "",
-      "source": "feb p02-03"
-    },
-    {
-      "id": "martind-cherobon",
-      "given": "Martind Cherobon",
-      "family": "Kapchesaniak",
-      "gender": "m",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": "kiberen-arap-rugut",
-      "mother": "besilisa-rugut",
-      "spouses": [],
-      "photo": "",
-      "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
-      "source": "feb p02-03"
-    },
-    {
-      "id": "simon-kibet",
-      "given": "Simon Kibet",
-      "family": "Kapchesaniak",
-      "gender": "m",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": "kiberen-arap-rugut",
-      "mother": "besilisa-rugut",
-      "spouses": [],
-      "photo": "",
-      "story": "",
-      "source": "feb p02-03"
-    },
-    {
-      "id": "noel-kimanyo",
-      "given": "Noel Kimanyo",
-      "family": "Kapchesaniak",
-      "gender": "m",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": "kiberen-arap-rugut",
-      "mother": "besilisa-rugut",
-      "spouses": [],
-      "photo": "",
-      "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
-      "source": "feb p02-03"
-    },
-    {
-      "id": "ann-sigei",
-      "given": "Ann Sigei",
-      "family": "Kapchesaniak",
-      "gender": "f",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": "kiberen-arap-rugut",
-      "mother": "besilisa-rugut",
-      "spouses": [],
-      "photo": "",
-      "story": "",
-      "source": "feb p02-03"
-    },
-    {
-      "id": "rose-kiri",
-      "given": "Rose Kiri",
-      "family": "Kapchesaniak",
-      "gender": "f",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": "kiberen-arap-rugut",
-      "mother": "besilisa-rugut",
-      "spouses": [],
-      "photo": "",
-      "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
-      "source": "feb p02-03"
-    },
-    {
-      "id": "lillian-chelimo",
-      "given": "Lillian Chelimo",
-      "family": "Kapchesaniak",
-      "gender": "f",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": "kiberen-arap-rugut",
-      "mother": "besilisa-rugut",
-      "spouses": [],
-      "photo": "",
-      "story": "",
-      "source": "feb p02-03"
-    },
-    {
-      "id": "jane-chepkemei",
-      "given": "Jane Chepkemei",
-      "family": "Kapchesaniak",
-      "gender": "f",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": "kiberen-arap-rugut",
-      "mother": "besilisa-rugut",
-      "spouses": [],
-      "photo": "",
-      "story": "",
-      "source": "feb p02-03"
-    },
-    {
-      "id": "joan-chepkosgei",
-      "given": "Joan Chepkosgei",
-      "family": "Kapchesaniak",
-      "gender": "f",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": "kiberen-arap-rugut",
-      "mother": "besilisa-rugut",
-      "spouses": [],
-      "photo": "",
-      "story": "",
-      "source": "feb p02-03"
-    },
-    {
-      "id": "magret-cheburombor",
-      "given": "Magret Cheburombor",
-      "family": "Kapchesaniak",
-      "gender": "f",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": "kiberen-arap-rugut",
-      "mother": "besilisa-rugut",
-      "spouses": [],
-      "photo": "",
-      "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
-      "source": "feb p02-03"
     },
     {
       "id": "nicholas-talam",

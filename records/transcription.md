@@ -156,14 +156,14 @@ photographed page.
 
 ### DESCENDANTS OF KIBET BOROR
 
-Wife: Tameresei Kogo[?] — siblings:
+Wife: Tameresei Kogo[?] — siblings: *(the hand makes K and G alike; read as Gogo here)*
 1. Kiptoo Barkudel[?] Bett
 2. Kipkorit[?] arap Mugun[?]
-3. Kobot Cheburendi[?]
+3. Kobot Chebutindoi[?]
 4. Sani[?] arap Sang
-5. Petro Kipkebir[?] arap Bett
+5. Petro Kipleting arap Bett
 6. Kobot Chepsiror[?]
-7. Malakwen[?] arap Sirgoei[?]
+7. Malakwen arap Singoei
 8. Dorcas Cherop
 9. Arap Kogo `late` `[i.e. deceased]`
 
@@ -186,9 +186,9 @@ Wife: Tapkurgot[?] Kogo — siblings:
 1. Kobot Chematig[?]
 2. Chelel
 3. Kiptanui arap Maritim[?]
-4. Kipkor[?] arap Rugut
+4. **Kiberen arap Rugut** — a son of *Arap Boror*, not of Kiprugut
 
-### DESCENDANTS OF KOBOT CHEBICHI[R?]
+### DESCENDANTS OF KOBOT CHEBICHY[?]
 
 > 1) —
 > 2) —
@@ -316,29 +316,30 @@ Siblings:
 `[note]` Read from the second ten photographs. These pages carry the deepest detail in the book: the four
 houses of Kiprugut, the arap Manyo families, and the three residence pages (Kipkenyo, Kiboror, Nandi Hills).
 
-## p19 · Sunday 19 February 2020
+## p19 · Wednesday 19 February 2020
 
 ### DESCENDANTS OF KIPRUGUT ARAP TUGA — 4 WIVES
 
-Header on the page records that he died **before February 1998** (`… Feb 1998`).
+Header reads **KIPRUGUT BOROR ARAP TUGA: UPTO FEB 1998**. The book does not say what happened in February
+1998. An earlier note here read this as "died before February 1998" — that was inference, not the page.
 
 **1st wife: Chebungei** — children:
-1. Salome Chepchering Lagat
+1. Salome Chepkerine Lagat
 2. Alice `[surname not written]`
 3. Emily Chesang
-4. Dorcas Chepkinyer
+4. Dorcas Chepkinyor
 
-**2nd wife: Taproroi[?]** —
+**2nd wife: Tapsiroroi[?]** —
 
 > 10 yrs no issues
 
-**3rd wife: Taptumei Kogo** — `married 1?/12/88` — children:
+**3rd wife: Taptumei Kogo** — `17th/12/88` — children:
 1. Clara Tanui `late`
 2. Mary Rop
 3. John Mokoros Rugut
 4. Simon Kipkemei Kosut
 5. Jacinta Choge
-6. Georgina Chepkoir
+6. Georgina Chepkorir
 7. Peter Kimutai Rugut
 8. Dinah Chebosukul
 
@@ -467,81 +468,83 @@ photographs, which stay in the family.
 5. Pauline
 6. Patrice
 
-## p27 · Monday 27 February 2020 — **KIPKENYO RESIDENT**
+## p27 · Thursday 27 February 2020 — **KIPKENYO RESIDENT**
 
 ### PETRO KIPLETING ARAP BETT — wife: Salome Cheruto
 
-`[note]` Written *Kipkebir* on p13.
+`[note]` Written the same way — *PETRO KIPLETING ARAP BETT* — on p13.
 
-1. Julia Singh[?]
-2. Philip Koting — `2/8/1958 – 19/12/2021`
-3. Leah Tanui
+1. Julia Simatei
+2. Philip Letting — `2/8/1958 – 16/12/2024` `[?]`
+3. Loah Tanui
 4. Daniel Rotich
-5. Dinah Koting
-6. Abel Koting `late`
-7. Emily Chepngetich
+5. Dinah Letting
+6. Abel Letting `late`
+7. Emily Chepkwiyot
 8. Martha Chelimo
 9. Helen Serem
 
 ### GABI ARAP BETT — 3 WIVES
 
-**1st wife: Lydia Sang** — children:
-1. Kiprugut Reuben Sang
-2. Susank Cheruto Rutich[?]
+`[note]` The first letter is ambiguous: *Gari* and *Gabi* both fit the hand.
 
-**2nd wife: Hellen Sang** — children:
+**1st wife: Lydia Sang** — children:
+1. Kiprugut Kebenei Sang
+2. Susana Cheruto Rutich[?]
+
+**2nd wife: Hellena Sang** — children:
 1. Chebet Sang
 2. Kibungei Sang
 
 **3rd wife: Eunice Sang** — children:
 1. Kipchumba Sang Nicholas
 2. Kipkoech Sang Cornelius
-3. Musa Chebet Sang
+3. Milka Chebet Sang
 
 `[note]` Gabi is not among the nine children of Kibet Boror listed on p13, but he carries the same patronymic
 and the same residence page. He is most likely a younger son; the family will know.
 
-## p28 · Tuesday 28 February 2020 — **KIBOROR RESIDENT**
+## p28 · Friday 28 February 2020 — **KIBENES[?] RESIDENT**
 
 ### MALAKWEN SINGOEI ARAP BETT — 2 WIVES
 
-`[note]` Written *Malakwen arap Sirgoei* on p13.
+`[note]` Also written *MALAKWEN ARAP SINGOEI* on p13 — the same spelling on both pages.
 
-**1st wife: Jane Singoei** `(Esilings?)` — children:
+**1st wife: Jane Singoei** `(Esilinga?)` — children:
 1. Esther Temutai
 2. Christine Chebaskwony
-3. Sarah Kibi
+3. Sarah Kilel
 4. Joseph Cheruiyot
-5. Eluid[?] Chepkwony
-6. Rose Chemwor
+5. Elud[?] Chepkwony
+6. Rosy Chemwor
 7. Shadrack Chepkwony
 8. Meshack Chepkwony
 9. Silah Bett
 10. Peter Kiprop
 11. Job Kimurgor
-12. Sepketer Bori
+12. Jepketer Bore
 13. Jerotich
 
 **2nd wife: Rebeca Singoei** — children:
 1. Elizabeth Mitei
 2. Daudi Kosgei — `Mwalimu` `[teacher]`
-3. Lydia Chepkoreya
+3. Lydia Chepkoiya[?]
 4. Philemon Singoei
 5. Ben Kosgei
 6. Isaac Kosgei
 7. Henry Cheruiyot
 8. Selina Naibei
 9. Emily Singoei
-10. Samuel Too
+10. Samwel Too
 11. John Kosgei
-12. Sosthene Cheruiyot
+12. Sosthen Cheruiyot
 13. Ezekiel Kanus
 14. Peres Bett
 
-## p29 · Wednesday 29 February 2020
+## p29 · Saturday 29 February 2020
 
 Summary list of the twenty-seven children of Malakwen Singoei arap Bett — the same names as p28, written out
-in one column. No new people.
+in one column. No new people. Their records cite **p28**, where each name is first written in full.
 
 ## p2–3 · Nandi Hills — the Rugut house
 
@@ -1014,13 +1017,13 @@ p13), Arap Kogo (mar p1)**, and Kiboror's unnamed second wife.
    before a woman's name.)
 4. **Kogo** — does it mark descent from Chesaniak Kogo, or is it a separate family name?
 5. Two wives are both written "3rd". Which is 2nd, and who was she? Her page seems to be missing.
-6. **Kiberen arap Rugut** and **Gabi arap Bett** — sons of Kiprugut and Kibet Boror respectively, or a
-   generation further down? Only the patronymic connects them.
+6. **Kiberen arap Rugut** — p13 puts him among the children of *Arap Boror*, i.e. a grandson of Kiboror, not a
+   son of Kiprugut. Only the name "arap Rugut" connects him to the Rugut line. Who was his father?
 7. **Kimugun** appears twice: a son of Kiboror (p10) and *Kimugun arap Kirwa* (p12). Two men, or one?
 8. Spelling variants to settle: `Kipet` / `Kibet`, `Kimanyo` / `Kamanyo` / `Manyo`, `Barkudel` /
-   `Barkewei`, `Kipkebir` / `Kipleting`, `Sirgoei` / `Singoei`, `Kimugun` / `Kimusun`, `Kiprugut` /
-   `Kipchering`.
-9. The dates — `1940–2020`, `1947–2022`, `19?4–2025`, `1952–202?`, `2/8/1958 – 19/12/2021`. Are these
+   `Barkewei`, `Kimugun` / `Kimusun`, `Kiprugut` / `Kipchering`, `Gari` / `Gabi`, `Chepkeriny` / `Chepkerine`.
+   *(Kipkebir / Kipleting and Sirgoei / Singoei are settled — both pages write Kipleting and Singoei.)*
+9. The dates — `1940–2020`, `1947–2022`, `19?4–2025`, `1952–202?`, `2/8/1958 – 16/12/2024[?]`. Are these
    birth and death years, and are they in the family's own record or added later?
 10. **The arithmetic.** Five named generations cannot reach the 17th century — that would average eighty years
     a generation. Either generations are missing between Chesaniak Kogo and Kiboror, or "17th century" is
@@ -1034,3 +1037,45 @@ p13), Arap Kogo (mar p1)**, and Kiboror's unnamed second wife.
     sister?
 14. **Agatha Sum** — her household is the missing March page 8. How many children, and with whom?
 15. Who **wrote this book**? That matters for how the tree should credit it.
+
+16. **Philip Letting's death date.** The page reads `16/12/2024` at 8×, but `19/12/2021` cannot be ruled out.
+    It is left flagged `[?]` until the family says which.
+17. The page 28 caption: `KIBENES` or `KIBOROR`? Marked `[?]`; it names a place, not a person.
+18. **Julia Simatei** (p27) — the earlier reading "Julia Singh" is now withdrawn. Is *Simatei* a family name the
+    family recognises?
+19. Would the family like a **corrections page** on the site, listing every name changed against the book?
+
+## Corrections log
+
+Every change below was made by re-reading the photograph at 8× (crops taken 26 December 2026). Nothing was
+"tidied": where the hand is genuinely ambiguous the `[?]` stays.
+
+| Page | Was | Now | Why |
+|---|---|---|---|
+| p13 | Kipkor arap Rugut | **Kiberen arap Rugut** | the letters are Kiberen; this also fits the mar p12 finding |
+| p13 | Kobot Cheburendi | Kobot Chebutindoi | clearer at 8× |
+| p13 | Petro Kipkebir arap Bett | **Petro Kipleting arap Bett** | p13 and p27 agree on Kipleting |
+| p13 | Malakwen arap Sirgoei | Malakwen arap Singoei | p13 and p28 agree on Singoei |
+| p13 | Kobot Chebichir | Kobot Chebichy | page ends in -y |
+| p19 | Salome Chepchering Lagat | Salome Chepkerine Lagat | -kerine, not -chering |
+| p19 | Dorcas Chepkinyer | Dorcas Chepkinyor | -yor |
+| p19 | Taproroi | Tapsiroroi | the second wife's name, in full |
+| p19 | married 1?/12/88 | 17th/12/88 | written as an ordinal |
+| p19 | Georgina Chepkoir (p20) | Georgina Chepkorir (p19) | she is 3rd wife's sixth child, on p19 |
+| p27 | Julia Singh | Julia Simatei | the surname is written in full |
+| p27 | Philip / Dinah / Abel Koting | **Philip / Dinah / Abel Letting** | three clear "Letting" |
+| p27 | Leah Tanui | Loah Tanui | L-o-a-h |
+| p27 | Emily Chepngetich | Emily Chepkwiyot | -kwiyot |
+| p27 | Musa Chebet Sang | Milka Chebet Sang | M-i-l-k-a |
+| p27 | Kiprugut Reuben Sang | Kiprugut Kebenei Sang | Kebenei |
+| p27 | Susank Cheruto | Susana Cheruto | -a, not -k |
+| p27 | Hellen Sang | Hellena Sang | as written |
+| p28 | Sarah Kibi | **Sarah Kilel** | K-i-l-e-l |
+| p28 | Rose Chemwor | Rosy Chemwor | Rosy |
+| p28 | Sepketer Bori | Jepketer Bore | J, and Bore |
+| p28 | Samuel Too | Samwel Too | Samwel |
+| p28 | Sosthene Cheruiyot | Sosthen Cheruiyot | no final e |
+| p28 | Eluid Chepkwony | Elud Chepkwony `[?]` | one syllable on the page |
+| p28 | KIBOROR RESIDENT | KIBENES[?] RESIDENT | caption, not a person |
+| p28/p29 | children of Malakwen cited to p29 | cited to **p28** | p28 is where each name is first written |
+| p19 | "died before February 1998" | "upto Feb 1998" | the earlier gloss was inference |

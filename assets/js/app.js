@@ -23,6 +23,7 @@ const state = {
   spotlight: false,
   dataSource: "",
   localCopyWaiting: false,
+  localCopyIgnored: 0,
   published: false,
   collapsed: new Set(),
   editing: false,
@@ -99,9 +100,14 @@ function download(text, filename, type) {
 /**
  * Where the tree comes from, in order of authority:
  *   1. the database  (/api/family → Turso)   — what the family published
- *   2. this browser  (localStorage)          — edits that were never published
- *   3. the file      (data/family.json)      — what is committed to the repo
- * A static host (or a deployment with no Turso keys) simply skips step 1.
+ *   2. the file      (data/family.json)      — what is committed to the repo
+ *   3. this browser  (localStorage)          — only as an offline rescue copy
+ *
+ * The browser copy used to be tried before the file. One stray "Add the first
+ * ancestor" click was then saved, re-loaded on every visit, and veiled the real
+ * 482-person tree behind an "empty tree" panel. The published tree now always
+ * wins; anything saved here is kept, but only offered back by hand
+ * (More → "Use this browser's copy").
  */
 async function loadData() {
   try {
@@ -120,23 +126,31 @@ async function loadData() {
     /* no API on a plain static host — that is expected, not an error */
   }
 
+  let stored = null;
   try {
-    const stored = JSON.parse(localStorage.getItem(STORE) || "null");
-    if (stored && Array.isArray(stored.people) && stored.people.length) {
-      state.data = stored;
-      state.dataSource = "this browser";
-      state.persisted = true;
-      return;
-    }
+    stored = JSON.parse(localStorage.getItem(STORE) || "null");
   } catch {
     /* ignore a corrupt local copy */
   }
+  const storedCount = stored && Array.isArray(stored.people) ? stored.people.length : 0;
 
-  const res = await fetch("data/family.json", { cache: "no-store" });
-  if (!res.ok) throw new Error(`could not read data/family.json (${res.status})`);
-  state.data = await res.json();
-  state.dataSource = "the committed file";
-  state.persisted = false;
+  try {
+    const res = await fetch("data/family.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`could not read data/family.json (${res.status})`);
+    state.data = await res.json();
+    state.dataSource = "the committed file";
+    state.persisted = false;
+    if (storedCount) state.localCopyIgnored = storedCount;
+    return;
+  } catch (err) {
+    if (storedCount) {
+      state.data = stored;
+      state.dataSource = "this browser (offline copy)";
+      state.persisted = true;
+      return;
+    }
+    throw err;
+  }
 }
 
 function persist() {
@@ -188,7 +202,6 @@ function renderHeader() {
     .map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
     .join("");
 
-  $("#sample-ribbon").hidden = !meta.isSample;
   $("#empty-state").hidden = state.model.people.length > 0;
   document.title = `${meta.title || "Family Lineage"}${meta.surname ? " · " + meta.surname : ""}`;
 }
@@ -1105,8 +1118,6 @@ $("#zoom-readout").addEventListener("click", () => {
   state.view.k = 1;
   applyView();
 });
-$("#ribbon-close").addEventListener("click", () => ($("#sample-ribbon").hidden = true));
-
 $("#btn-more").addEventListener("click", (e) => {
   const menu = $("#more-menu");
   menu.hidden = !menu.hidden;
@@ -1337,6 +1348,14 @@ function renderAbout() {
       <li>Phone numbers written in the book are deliberately left out: they belong to living people.</li>
     </ul>
 
+    <h3>Names re-read against the ink</h3>
+    <p>On 26 December 2026 every name on pages <b>13, 19, 27 and 28</b> was re-read from the photographs at
+    <b>eight times magnification</b>, and ${Object.keys(state.data.meta?.redirects || {}).length} corrections were made:
+    <i>Abel Koting</i> was <i>Abel Letting</i>; <i>Kipkor arap Rugut</i> was <i>Kiberen arap Rugut</i>; <i>Musa</i> was
+    <i>Milka</i>; <i>Sarah Kibi</i> was <i>Sarah Kilel</i>. The full list, page by page, is in
+    <code>records/transcription.md</code> under <b>Corrections log</b>. Nothing was changed without that re-read, and
+    every old link still resolves.</p>
+
     ${
       (state.data.meta?.unplaced || []).length
         ? `<h3>Recorded, but not yet placed</h3>
@@ -1505,6 +1524,14 @@ async function boot() {
   build();
   renderAbout();
 
+  /* the copy in this browser was left alone; say so rather than show it silently */
+  if (state.localCopyIgnored) {
+    toast(
+      `${state.localCopyIgnored} people were saved in this browser and are not being shown — the published tree is newer. More → “Use this browser's copy” to bring them back.`,
+      7000,
+    );
+  }
+
   /* the ancestress, not an arbitrary leaf: this is where the line starts */
   const rootId =
     state.model.forest.find((n) => n.cards?.length)?.cards[0]?.person?.id ||
@@ -1512,8 +1539,10 @@ async function boot() {
     state.homeId;
 
   const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
-  if (hash && state.model.byId.has(hash)) {
-    select(hash, { focus: true, hash: false });
+  const redirects = (state.data && state.data.meta && state.data.meta.redirects) || {};
+  const wanted = state.model.byId.has(hash) ? hash : redirects[hash];
+  if (wanted && state.model.byId.has(wanted)) {
+    select(wanted, { focus: true, hash: false });
   } else {
     select(rootId, { hash: false, spotlight: false });
   }
