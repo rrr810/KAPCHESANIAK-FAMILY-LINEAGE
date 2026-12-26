@@ -1,0 +1,1535 @@
+/**
+ * app.js — the interface around the lineage engine.
+ */
+import { buildModel, layout, relationTo, defaultHome, GEOM } from "./lineage.js";
+import { DIALECTS, KIN, GLOSSARY, NAME_ROOTS, term, explainName, namePattern } from "./lexicon.js";
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const TOKEN_STORE = "kapchesaniak-edit-token";
+const STORE = "kapchesaniak.lineage.v2";
+
+const GEN_INK = ["#1f3d33", "#2c5548", "#4c7561", "#71896f", "#a8762c", "#c08a5e", "#a3452e", "#7d5f45"];
+
+const state = {
+  data: null,
+  model: null,
+  out: null,
+  relations: new Map(),
+  dialect: "Nandi",
+  kal: true,
+  homeId: null,
+  selectedId: null,
+  spotlight: false,
+  dataSource: "",
+  localCopyWaiting: false,
+  published: false,
+  collapsed: new Set(),
+  editing: false,
+  view: { x: 0, y: 0, k: 1 },
+  glossaryTab: "kin",
+  photoTarget: null,
+};
+
+/* ─────────────────────────────────────────────────────────── utilities */
+
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+const initials = (p) =>
+  String(p.given || "?")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join("");
+
+const yearsOf = (p) => {
+  if (!p.born && !p.died) return "";
+  if (!p.died) return `b. ${p.born || "?"}`;
+  if (!p.born) return `d. ${p.died}`;
+  return `${p.born}–${p.died}`;
+};
+
+/** "feb p13" / "mar p1" -> the photograph of that page in records/raw. */
+function pageImage(source) {
+  if (!source) return "";
+  const [month, page] = source.split(/\s+/);
+  const prefix = month === "mar" ? "mar" : "feb";
+  if (prefix === "feb" && (page === "p8" || page === "p9")) return "records/raw/feb-p08-09.jpg";
+  if (/^p[\d-]+$/.test(page)) {
+    const num = page.slice(1).split("-").map((n) => n.padStart(2, "0")).join("-");
+    return `records/raw/${prefix}-p${num}.jpg`;
+  }
+  return "";
+}
+
+/** "feb p13" -> "Feb p13", for reading. */
+const pageLabel = (source) => source.replace(/^(feb|mar)\b/i, (m) => (m.toLowerCase() === "feb" ? "Feb" : "Mar"));
+
+const ageOf = (p) => (p.born && p.died ? p.died - p.born : p.born && !p.died ? new Date().getFullYear() - p.born : null);
+
+const byId = (id) => state.model?.byId.get(id);
+
+const avatarHTML = (p, cls = "avatar") =>
+  p.photo
+    ? `<span class="${cls}"><img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()" /></span>`
+    : `<span class="${cls}">${esc(initials(p))}</span>`;
+
+function toast(msg, ms = 2600) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("is-on");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("is-on"), ms);
+}
+
+function download(text, filename, type) {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/* ──────────────────────────────────────────────────────── data loading */
+
+/**
+ * Where the tree comes from, in order of authority:
+ *   1. the database  (/api/family → Turso)   — what the family published
+ *   2. this browser  (localStorage)          — edits that were never published
+ *   3. the file      (data/family.json)      — what is committed to the repo
+ * A static host (or a deployment with no Turso keys) simply skips step 1.
+ */
+async function loadData() {
+  try {
+    const res = await fetch("api/family", { cache: "no-store" });
+    if (res.ok) {
+      const live = await res.json();
+      if (live && Array.isArray(live.people) && live.people.length) {
+        state.data = live;
+        state.dataSource = res.headers.get("x-data-source") || "database";
+        state.localCopyWaiting = Boolean(localStorage.getItem(STORE));
+        state.persisted = false;
+        return;
+      }
+    }
+  } catch {
+    /* no API on a plain static host — that is expected, not an error */
+  }
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORE) || "null");
+    if (stored && Array.isArray(stored.people) && stored.people.length) {
+      state.data = stored;
+      state.dataSource = "this browser";
+      state.persisted = true;
+      return;
+    }
+  } catch {
+    /* ignore a corrupt local copy */
+  }
+
+  const res = await fetch("data/family.json", { cache: "no-store" });
+  if (!res.ok) throw new Error(`could not read data/family.json (${res.status})`);
+  state.data = await res.json();
+  state.dataSource = "the committed file";
+  state.persisted = false;
+}
+
+function persist() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(state.data));
+    state.persisted = true;
+  } catch {
+    toast("Could not save locally — the browser storage is full. Export your JSON to keep the work.", 5200);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────── building */
+
+function build({ keepView = false } = {}) {
+  state.model = buildModel(state.data, { collapsed: state.collapsed });
+  state.out = layout(state.model);
+  if (!state.homeId || !state.model.byId.has(state.homeId)) state.homeId = defaultHome(state.model);
+  state.relations = new Map();
+  for (const p of state.model.people) state.relations.set(p.id, relationTo(p.id, state.homeId, state.model));
+  renderStage();
+  renderHeader();
+  applySelection();
+  if (!keepView) fitView();
+  if (state.selectedId && state.model.byId.has(state.selectedId)) renderDrawer();
+  else closeDrawer();
+}
+
+function renderHeader() {
+  const meta = state.data.meta || {};
+  const s = state.model.stats;
+  $("#meta-title").textContent = meta.title || "Family Lineage";
+  $("#meta-subtitle").textContent = meta.subtitle || (meta.surname ? `Oret ab ${meta.surname}` : "Kalenjin lineage");
+  $("#banner-note").innerHTML = meta.noteShort
+    ? `<span class="dot"></span>${esc(meta.noteShort)}`
+    : `<span class="dot"></span>${s.generations} generations${s.firstBorn ? ` · ${s.firstBorn}–${s.lastBorn}` : ""}`;
+
+  /* a genealogy from a 2020 notebook cannot claim who is alive today, so the
+     fourth slot counts what the book actually records instead */
+  const pages = new Set(state.model.people.map((p) => p.source).filter(Boolean));
+  const pageCount = pages.size + (pages.has("p02-03") ? 1 : 0); // that spread holds two pages
+  const wordCount = GLOSSARY.length + Object.keys(KIN).length;
+  const stats = [
+    [s.people, "people"],
+    [s.generations, "generations"],
+    [wordCount, "Kalenjin words"],
+    [pageCount, "notebook pages"],
+  ];
+  $("#banner-stats").innerHTML = stats
+    .map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+    .join("");
+
+  $("#sample-ribbon").hidden = !meta.isSample;
+  $("#empty-state").hidden = state.model.people.length > 0;
+  document.title = `${meta.title || "Family Lineage"}${meta.surname ? " · " + meta.surname : ""}`;
+}
+
+/* ────────────────────────────────────────────────────────────── canvas */
+
+function renderStage() {
+  const stage = $("#stage");
+  const { cards, edges, width, height, nodes } = state.out;
+  stage.style.width = width + "px";
+  stage.style.height = height + "px";
+
+  const paths = edges
+    .map((e) => {
+      const cls = ["edge", e.kind].filter(Boolean).join(" ");
+      return `<path class="${cls}" d="${e.d}" data-a="${esc(e.a || "")}" data-b="${esc(e.b || "")}" />`;
+    })
+    .join("");
+
+  const depths = [...new Set(nodes.map((n) => n.depth))].sort((a, b) => a - b);
+  const labels = depths
+    .map((d) => {
+      const row = cards.filter((c) => c.depth === d);
+      const born = row.map((c) => c.person.born).filter(Number.isFinite);
+      const span = born.length ? `${Math.min(...born)}–${Math.max(...born)}` : "";
+      return `<div class="gen-label" style="top:${GEOM.pad + d * GEOM.rowPitch + GEOM.cardH / 2}px">
+        <b>G${d + 1}</b><span>${esc(span)}</span>
+      </div>`;
+    })
+    .join("");
+
+  stage.innerHTML = `<svg class="links" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">${paths}</svg>${labels}${cards
+    .map(cardHTML)
+    .join("")}`;
+}
+
+function cardHTML(c) {
+  const p = c.person;
+  const rel = state.relations.get(p.id);
+  const chip = state.kal ? kinChip(p, rel) : null;
+  const accent = GEN_INK[c.depth % GEN_INK.length];
+  const sub = p.place || "";
+  const dead = p.died || p.deceased;
+  const cls = [
+    "card",
+    dead ? "is-dead" : "",
+    p.placeholder ? "is-placeholder" : "",
+    p.provisional ? "is-provisional" : "",
+    p.id === state.homeId ? "is-home" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const branch = state.model.collapsedInfo.get(p.id);
+  const toggle = branch?.collapsed
+    ? `<button class="card-toggle" type="button" data-toggle="${esc(p.id)}" data-open="true" title="Show this branch (${branch.hidden} people)">+${branch.hidden}</button>`
+    : branch?.children
+      ? `<button class="card-toggle" type="button" data-toggle="${esc(p.id)}" data-open="false" title="Fold this branch away">−</button>`
+      : "";
+  return `<div role="button" tabindex="0" class="${cls}" data-id="${esc(p.id)}" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;--accent:${accent}"
+      aria-label="${esc(p.given)} ${esc(p.family || "")}, ${esc(yearsOf(p) || "dates unknown")}">
+    <span class="card-body">
+      ${avatarHTML(p)}
+      <span class="c-lines">
+        <span class="c-name">${esc(p.given)}</span>
+        ${sub ? `<span class="c-sub">${esc(sub)}</span>` : ""}
+      </span>
+    </span>
+    <span class="c-foot">
+      <span class="years">${esc(yearsOf(p))}</span>
+      ${p.provisional ? `<span class="tag-provisional" title="Placed by inference — the notebook does not state this link">?</span>` : ""}
+      ${
+        chip
+          ? `<span class="kin-chip" title="${esc(chip.en)} — ${esc(chip.literal || "")}">${esc(chip.word)}</span>`
+          : p.clan
+            ? `<span class="tag-clan">${esc(p.clan)}</span>`
+            : ""
+      }
+    </span>
+    ${toggle}
+  </div>`;
+}
+
+/* ─────────────────────────────────────────── Kalenjin relationship chip */
+
+function isSiblingOf(a, otherId) {
+  const b = byId(otherId);
+  if (!a || !b) return false;
+  return (a.father && a.father === b.father) || (a.mother && a.mother === b.mother);
+}
+
+function kinChip(person, rel) {
+  if (!rel) return null;
+  const home = byId(state.homeId);
+  let key = rel.key;
+
+  if (key === "self") return null;
+  if (key === "uncleAunt") {
+    if (person.gender === "m" && home && isSiblingOf(person, home.mother)) key = "uncleMotherBrother";
+    else if (person.gender === "f" && home && isSiblingOf(person, home.father)) key = "auntFatherSister";
+    else return null;
+  }
+  if (key === "sibling") {
+    if (person.gender === "f") key = "sisterToBrother";
+    else return null;
+  }
+  if (key === "wife" || key === "husband") {
+    if (person.id !== home?.id) return null; // only the home person's own spouse
+  }
+  const k = KIN[key];
+  if (!k) return null;
+  const full = term(key, state.dialect);
+  if (!full) return null;
+  return { word: full.split("/")[0].trim(), full, en: k.en, literal: k.literal };
+}
+
+/* ──────────────────────────────────────────────────── viewport / zoom */
+
+const viewport = $("#viewport");
+
+function applyView() {
+  const { x, y, k } = state.view;
+  $("#stage").style.transform = `translate3d(${x}px, ${y}px, 0) scale(${k})`;
+  $("#zoom-readout").textContent = Math.round(k * 100) + "%";
+}
+
+function fitView(padding = 56) {
+  if (!state.out) return;
+  const r = viewport.getBoundingClientRect();
+  if (!r.width) return;
+  const k = Math.min((r.width - padding) / state.out.width, (r.height - padding) / state.out.height, 1);
+  state.view.k = Math.max(0.06, k);
+  state.view.x = (r.width - state.out.width * state.view.k) / 2;
+  state.view.y = (r.height - state.out.height * state.view.k) / 2;
+  applyView();
+}
+
+function zoomAt(clientX, clientY, factor) {
+  const r = viewport.getBoundingClientRect();
+  const px = clientX - r.left;
+  const py = clientY - r.top;
+  const k2 = Math.min(2.6, Math.max(0.06, state.view.k * factor));
+  const ratio = k2 / state.view.k;
+  state.view.x = px - (px - state.view.x) * ratio;
+  state.view.y = py - (py - state.view.y) * ratio;
+  state.view.k = k2;
+  applyView();
+}
+
+function focusCard(id, minK = 0.9) {
+  const card = state.out.cards.find((c) => c.id === id);
+  if (!card) return;
+  const r = viewport.getBoundingClientRect();
+  state.view.k = Math.max(state.view.k, minK);
+  state.view.x = r.width / 2 - (card.x + card.w / 2) * state.view.k;
+  state.view.y = r.height / 2 - (card.y + card.h / 2) * state.view.k;
+  applyView();
+}
+
+let drag = null;
+viewport.addEventListener("pointerdown", (e) => {
+  if (e.button !== 0 && e.pointerType === "mouse") return;
+  drag = { x: e.clientX, y: e.clientY, vx: state.view.x, vy: state.view.y, moved: false, target: e.target };
+  try {
+    viewport.setPointerCapture?.(e.pointerId);
+  } catch {
+    /* a synthetic or already-released pointer — safe to ignore */
+  }
+});
+viewport.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  const dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) > 4) {
+    drag.moved = true;
+    viewport.classList.add("is-panning");
+  }
+  if (drag.moved) {
+    state.view.x = drag.vx + dx;
+    state.view.y = drag.vy + dy;
+    applyView();
+  }
+});
+viewport.addEventListener("pointerup", (e) => {
+  if (!drag) return;
+  const d = drag;
+  drag = null;
+  viewport.classList.remove("is-panning");
+  if (d.moved) return;
+  const toggle = d.target.closest?.(".card-toggle");
+  if (toggle) return toggleBranch(toggle.dataset.toggle, toggle);
+  const card = d.target.closest?.(".card");
+  if (card) select(card.dataset.id);
+  else select(null);
+});
+viewport.addEventListener("pointercancel", () => {
+  drag = null;
+  viewport.classList.remove("is-panning");
+});
+viewport.addEventListener(
+  "wheel",
+  (e) => {
+    e.preventDefault();
+    const factor = Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0016));
+    zoomAt(e.clientX, e.clientY, factor);
+  },
+  { passive: false },
+);
+
+viewport.addEventListener("keydown", (e) => {
+  const step = 90;
+  const k = e.key;
+  if (k === "ArrowLeft") state.view.x += step;
+  else if (k === "ArrowRight") state.view.x -= step;
+  else if (k === "ArrowUp") state.view.y += step;
+  else if (k === "ArrowDown") state.view.y -= step;
+  else if (k === "+" || k === "=") return zoomAt(viewport.getBoundingClientRect().left + viewport.clientWidth / 2, viewport.getBoundingClientRect().top + viewport.clientHeight / 2, 1.2);
+  else if (k === "-" || k === "_") return zoomAt(viewport.getBoundingClientRect().left + viewport.clientWidth / 2, viewport.getBoundingClientRect().top + viewport.clientHeight / 2, 1 / 1.2);
+  else if (k === "0") return fitView();
+  else return;
+  e.preventDefault();
+  applyView();
+});
+
+/* ─────────────────────────────────────────────────────── publishing */
+
+/** Send the whole tree to /api/publish, which needs EDIT_TOKEN to match. */
+async function publishToDatabase() {
+  let token = sessionStorage.getItem(TOKEN_STORE);
+  if (!token) {
+    token = window.prompt(
+      "Family passphrase for publishing.\n\nThis is the EDIT_TOKEN you set in Vercel — not your Vercel password.",
+      "",
+    );
+    if (!token) return;
+  }
+  toast("Publishing to the database…", 2600);
+  try {
+    const res = await fetch("api/publish", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-edit-token": token },
+      body: JSON.stringify({ data: state.data }),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      sessionStorage.removeItem(TOKEN_STORE);
+      toast(out.error ? `${out.error}. ${out.hint || ""}` : `Publishing failed (${res.status}).`, 6500);
+      return;
+    }
+    sessionStorage.setItem(TOKEN_STORE, token);
+    state.dataSource = "database";
+    state.persisted = false;
+    toast(`Published ${out.people} people and ${out.spouses} marriages to the database.`, 5200);
+    renderAbout();
+  } catch (error) {
+    toast(`Could not reach the database: ${error.message}`, 6000);
+  }
+}
+
+/* ──────────────────────────────────────────────────────── branches */
+
+function toggleBranch(id, el) {
+  if (!id) return;
+  const open = el?.dataset.open === "true";
+  if (open) state.collapsed.delete(id);
+  else state.collapsed.add(id);
+  build({ keepView: true });
+  applySelection();
+}
+
+/** Fold every branch except the ones on the direct line down to the home person. */
+function collapseDefault(generations = 3) {
+  state.collapsed = new Set();
+  for (const [id, info] of state.model.collapsedInfo) {
+    if (!info.children && !info.collapsed) continue;
+    const depth = state.model.generationOf.get(id) ?? 0;
+    if (depth >= generations - 1) state.collapsed.add(id);
+  }
+}
+
+function openLine(homeId) {
+  let cur = homeId;
+  for (let i = 0; i < 24 && cur; i++) {
+    state.collapsed.delete(cur);
+    const p = state.model.byId.get(cur);
+    cur = p?.father || p?.mother || null;
+  }
+}
+
+function collapseAll() {
+  state.collapsed = new Set();
+  for (const p of state.model.people) if ((state.model.childrenOf.get(p.id) || []).length) state.collapsed.add(p.id);
+}
+
+$("#stage").addEventListener("keydown", (e) => {
+  const card = e.target.closest?.(".card");
+  if (!card) return;
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    select(card.dataset.id);
+  }
+  if (e.key === "ArrowRight" && e.shiftKey) toggleBranch(card.dataset.id, card.querySelector(".card-toggle"));
+});
+
+/* ───────────────────────────────────────────────────── selection state */
+
+function select(id, { focus = false, hash = true, spotlight = true } = {}) {
+  state.selectedId = id || null;
+  state.editing = false;
+  state.spotlight = !!id && spotlight;
+  applySelection();
+  if (id) {
+    renderDrawer();
+    if (focus) focusCard(id);
+    if (hash) history.replaceState(null, "", "#" + encodeURIComponent(id));
+  } else {
+    closeDrawer();
+    if (hash) history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+
+function closeDrawer() {
+  const d = $("#drawer");
+  d.hidden = true;
+  d.innerHTML = "";
+  $("#stage").classList.remove("dimmed");
+}
+
+function lineagePath(id) {
+  const set = new Set();
+  let cur = id;
+  let guard = 0;
+  while (cur && guard++ < 40) {
+    set.add(cur);
+    const p = byId(cur);
+    if (!p) break;
+    cur = p.father && byId(p.father) ? p.father : p.mother && byId(p.mother) ? p.mother : null;
+  }
+  return set;
+}
+
+function applySelection() {
+  const stage = $("#stage");
+  const sel = state.selectedId;
+  const spot = !!sel && state.spotlight;
+  stage.classList.toggle("dimmed", spot);
+  const path = sel ? lineagePath(sel) : new Set();
+
+  $$(".card", stage).forEach((el) => {
+    const id = el.dataset.id;
+    el.classList.toggle("is-selected", id === sel);
+    el.classList.toggle("is-home", id === state.homeId);
+    el.classList.toggle("is-line", spot && path.has(id) && id !== sel);
+    el.classList.toggle("is-dim", spot && !path.has(id) && id !== state.homeId);
+  });
+  $$(".links path", stage).forEach((p) => {
+    const a = p.dataset.a;
+    const b = p.dataset.b;
+    p.classList.toggle("on-path", spot && path.has(a) && (!b || path.has(b)));
+  });
+}
+
+/* ───────────────────────────────────────────────────────────── drawer */
+
+function relationSentence(person, rel) {
+  if (!rel) return "";
+  const home = byId(state.homeId);
+  const kin = KIN[rel.key];
+  const word = kin ? term(rel.key, state.dialect) : "";
+  const english = kin ? kin.en : rel.en;
+  const shared = rel.sharedAncestor ? byId(rel.sharedAncestor) : null;
+  const direct = !shared && (rel.chain || []).length > 2;
+  const names = (rel.chain || []).map((id) => byId(id)?.given).filter(Boolean);
+  const chainNames = direct
+    ? names.length > 4
+      ? [names[0], "…", ...names.slice(-2)].join(" › ")
+      : names.join(" › ")
+    : "";
+  return `<div class="rel">
+      <div>
+        <div class="english">${esc(english)}${home && person.id !== state.homeId && !shared ? " of " + esc(home.given) : ""}</div>
+        ${word ? `<div class="word">${esc(word)}</div>` : ""}
+        ${kin?.note ? `<div class="chain" style="margin-top:6px;display:block">${esc(kin.note)}</div>` : ""}
+        ${shared ? `<div class="chain">Both descend from <b>${esc(shared.given)}${shared.born ? ` (${shared.born})` : ""}</b></div>` : ""}
+        ${chainNames ? `<div class="chain"><b>${esc(chainNames)}</b></div>` : ""}
+      </div>
+    </div>`;
+}
+
+function chipList(people, roleOf) {
+  if (!people.length) return `<span class="empty-line">not recorded</span>`;
+  return `<div class="chips">${people
+    .map(
+      (p) => `<button type="button" class="chip" data-goto="${esc(p.id)}">
+        ${avatarHTML(p, "mini-av")}
+        <span>${esc(p.given)}</span>
+        <span class="role">${esc(roleOf(p))}</span>
+      </button>`,
+    )
+    .join("")}</div>`;
+}
+
+function renderDrawer() {
+  const drawer = $("#drawer");
+  const p = byId(state.selectedId);
+  if (!p) return closeDrawer();
+
+  const rel = state.relations.get(p.id);
+  const read = explainName(p.given);
+  const father = p.father ? byId(p.father) : null;
+  const mother = p.mother ? byId(p.mother) : null;
+  const spouses = (p.spouses || []).map(byId).filter(Boolean);
+  const children = (state.model.childrenOf.get(p.id) || []).filter((c, i, a) => a.indexOf(c) === i);
+  const siblings = state.model.people.filter(
+    (q) => q.id !== p.id && ((p.father && q.father === p.father) || (p.mother && q.mother === p.mother)),
+  );
+  const gen = state.model.generationOf.get(p.id);
+  const age = ageOf(p);
+
+  const patronym = father
+    ? `<p class="patronym">${esc(p.given)} ${p.gender === "f" ? "chepto ap" : "arap"} ${esc(father.given)}</p>`
+    : `<p class="patronym">${esc(p.given)}${p.family ? " · " + esc(p.family) : ""}</p>`;
+
+  const clans = [p.clan, p.ipinda].filter(Boolean);
+
+  drawer.innerHTML = `
+    <div class="drawer-head">
+      <div class="hero"><img src="assets/img/hero.jpg" alt="" /></div>
+      <button class="close" type="button" data-act="close" aria-label="Close">✕</button>
+      <div class="drawer-id">
+        <div class="portrait" data-act="photo" role="button" tabindex="0" title="Add or change photo">
+          ${p.photo ? `<img src="${esc(p.photo)}" alt="" onerror="this.remove()" />` : esc(initials(p))}
+          <span class="add-photo">${p.photo ? "change" : "add photo"}</span>
+        </div>
+        <div class="drawer-title">
+          <h2>${esc(p.given)}${p.family ? ` <span style="opacity:.62;font-size:.62em">${esc(p.family)}</span>` : ""}</h2>
+          ${patronym}
+          <div class="clanline">
+            ${clans.length ? `<span class="pill">oreet · ${esc(clans[0])}</span>` : ""}
+            ${gen !== undefined ? `<span class="pill">G${gen + 1}</span>` : ""}
+            ${p.id === state.homeId ? `<span class="pill gold">home person</span>` : ""}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      ${p.id === state.homeId ? "" : relationSentence(p, rel)}
+
+      <div class="block">
+        <h3>The name</h3>
+        <div class="namecard">
+          ${
+            read
+              ? `<p class="meaning">${esc(read.prefix ? read.prefix + " " + read.stem : read.stem)}</p>
+                 <p class="rule">${esc(read.meaning)}.</p>`
+              : `<p class="meaning">${esc(p.given)}</p>
+                 <p class="rule">No Kalenjin birth-circumstance reading on file for this name yet.</p>`
+          }
+          <p class="rule">${esc(namePattern(p.gender))}</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Life</h3>
+        <dl class="facts">
+          ${p.born ? `<dt>Born</dt><dd>${esc(p.born)}</dd>` : ""}
+          ${p.died ? `<dt>Died</dt><dd>${esc(p.died)}</dd>` : p.born ? `<dt>Age</dt><dd>${age} (living)</dd>` : ""}
+          ${p.place ? `<dt>Home</dt><dd>${esc(p.place)}</dd>` : ""}
+          ${p.clan ? `<dt>Oreet</dt><dd>${esc(p.clan)}</dd>` : ""}
+          ${p.ipinda ? `<dt>Ibinda</dt><dd>${esc(p.ipinda)}</dd>` : ""}
+          ${
+            p.source
+              ? `<dt>Recorded</dt><dd>${
+                  pageImage(p.source)
+                    ? `<a href="${esc(pageImage(p.source))}" target="_blank" rel="noopener"
+                        title="Open the photograph of this page">2020 notebook, ${esc(pageLabel(p.source))} ↗</a>`
+                    : `2020 notebook, ${esc(pageLabel(p.source))}`
+                }</dd>`
+              : ""
+          }
+        </dl>
+        ${p.story ? `<p class="story" style="margin-top:12px">${esc(p.story)}</p>` : ""}
+      </div>
+
+      <div class="block">
+        <h3>Parents</h3>
+        ${chipList([father, mother].filter(Boolean), (q) => (q.id === p.father ? "father" : "mother"))}
+      </div>
+
+      <div class="block">
+        <h3>${!spouses.length ? "Married to" : spouses.every((q) => q.gender === "f") ? "Wives" : spouses.every((q) => q.gender === "m") ? "Husbands" : "Wives / husbands"}</h3>
+        ${chipList(spouses, (q) => (q.gender === "f" ? "wife" : "husband"))}
+      </div>
+
+      <div class="block">
+        <h3>Children</h3>
+        ${chipList(children, (q) => (q.gender === "f" ? "daughter" : "son"))}
+      </div>
+
+      <div class="block">
+        <h3>Siblings</h3>
+        ${chipList(siblings, (q) => (q.gender === "f" ? "sister" : "brother"))}
+      </div>
+
+      ${
+        state.editing
+          ? editFormHTML(p)
+          : `<div class="drawer-actions">
+              <button class="btn" type="button" data-act="edit">Edit this person</button>
+              ${
+                p.id === state.homeId
+                  ? ""
+                  : `<button class="btn ghost" type="button" data-act="home">Set as home person</button>`
+              }
+              <button class="btn ghost" type="button" data-act="add-child">+ Child</button>
+              <button class="btn ghost" type="button" data-act="add-spouse">+ Spouse</button>
+              <button class="btn ghost" type="button" data-act="add-parent">+ Parent</button>
+              <button class="btn ghost" type="button" data-act="link">Copy link</button>
+            </div>`
+      }
+    </div>`;
+  drawer.hidden = false;
+  drawer.scrollTop = 0;
+}
+
+function editFormHTML(p) {
+  const options = (selected) =>
+    [`<option value="">— none —</option>`]
+      .concat(
+        state.model.people
+          .filter((q) => q.id !== p.id && !(q.born && p.born && q.born > p.born))
+          .sort((a, b) => (a.born || 9999) - (b.born || 9999))
+          .map(
+            (q) =>
+              `<option value="${esc(q.id)}" ${q.id === selected ? "selected" : ""}>${esc(q.given)} ${esc(
+                q.born ? "(" + q.born + ")" : "",
+              )}</option>`,
+          ),
+      )
+      .join("");
+
+  return `<form class="edit-form" id="edit-form">
+      <label>Given name<input name="given" value="${esc(p.given)}" required /></label>
+      <div class="row2">
+        <label>Family name<input name="family" value="${esc(p.family || "")}" /></label>
+        <label>Gender
+          <select name="gender">
+            <option value="m" ${p.gender !== "f" ? "selected" : ""}>male</option>
+            <option value="f" ${p.gender === "f" ? "selected" : ""}>female</option>
+          </select>
+        </label>
+      </div>
+      <div class="row3">
+        <label>Born<input name="born" type="number" min="1700" max="2100" value="${p.born ?? ""}" /></label>
+        <label>Died<input name="died" type="number" min="1700" max="2100" value="${p.died ?? ""}" /></label>
+        <label>Ibinda<input name="ipinda" value="${esc(p.ipinda || "")}" /></label>
+      </div>
+      <div class="row2">
+        <label>Place<input name="place" value="${esc(p.place || "")}" /></label>
+        <label>Oreet (clan)<input name="clan" value="${esc(p.clan || "")}" /></label>
+      </div>
+      <div class="row2">
+        <label>Father<select name="father">${options(p.father)}</select></label>
+        <label>Mother<select name="mother">${options(p.mother)}</select></label>
+      </div>
+      <label>Story / notes<textarea name="story" rows="3">${esc(p.story || "")}</textarea></label>
+      <div class="drawer-actions" style="border:0;padding:4px 0 0">
+        <button class="btn" type="submit">Save</button>
+        <button class="btn ghost" type="button" data-act="cancel-edit">Cancel</button>
+        <button class="btn ghost" type="button" data-act="photo">Photo…</button>
+        <button class="btn danger" type="button" data-act="delete">Remove from tree</button>
+      </div>
+    </form>`;
+}
+
+/* drawer interactions (delegated) */
+$("#drawer").addEventListener("click", (e) => {
+  const target = e.target.closest("[data-act], [data-goto]");
+  if (!target) return;
+  if (target.dataset.goto) return select(target.dataset.goto, { focus: true });
+
+  const p = byId(state.selectedId);
+  switch (target.dataset.act) {
+    case "close":
+      return select(null);
+    case "edit":
+      state.editing = true;
+      renderDrawer();
+      return $("#edit-form input")?.focus();
+    case "cancel-edit":
+      state.editing = false;
+      return renderDrawer();
+    case "home":
+      state.homeId = p.id;
+      state.relations = new Map(state.model.people.map((q) => [q.id, relationTo(q.id, state.homeId, state.model)]));
+      persistHome();
+      build({ keepView: true });
+      return toast(`${p.given} is now the home person — every Kalenjin term is measured from them.`, 3600);
+    case "photo":
+      return pickPhoto(p.id);
+    case "add-child":
+      return addRelative("child", p);
+    case "add-spouse":
+      return addRelative("spouse", p);
+    case "add-parent":
+      return addRelative("parent", p);
+    case "link":
+      return navigator.clipboard
+        ?.writeText(location.href)
+        .then(() => toast("Link copied — it opens straight on this person."))
+        .catch(() => toast(location.href));
+    case "delete": {
+      if (!confirm(`Remove ${p.given} from the tree? Their children will be kept and re-attached as roots.`)) return;
+      state.data.people = state.data.people.filter((q) => q.id !== p.id);
+      for (const q of state.data.people) {
+        if (q.father === p.id) q.father = null;
+        if (q.mother === p.id) q.mother = null;
+        q.spouses = (q.spouses || []).filter((id) => id !== p.id);
+      }
+      persist();
+      state.selectedId = null;
+      state.editing = false;
+      build({ keepView: true });
+      return toast(`${p.given} removed.`);
+    }
+  }
+});
+
+$("#drawer").addEventListener("submit", (e) => {
+  if (e.target.id !== "edit-form") return;
+  e.preventDefault();
+  const p = byId(state.selectedId);
+  const f = new FormData(e.target);
+  const num = (v) => (v === "" || v === null ? null : Number(v));
+  Object.assign(p, {
+    given: String(f.get("given") || "").trim() || "Unnamed",
+    family: String(f.get("family") || "").trim(),
+    gender: f.get("gender") === "f" ? "f" : "m",
+    born: num(f.get("born")),
+    died: num(f.get("died")),
+    place: String(f.get("place") || "").trim(),
+    clan: String(f.get("clan") || "").trim(),
+    ipinda: String(f.get("ipinda") || "").trim(),
+    father: f.get("father") || null,
+    mother: f.get("mother") || null,
+    story: String(f.get("story") || "").trim(),
+  });
+  persist();
+  state.editing = false;
+  build({ keepView: true });
+  toast("Saved.");
+});
+
+/* ──────────────────────────────────────────────────── editing helpers */
+
+function slug(s) {
+  return String(s || "person")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function newId(given) {
+  const base = slug(given);
+  let id = base;
+  let n = 2;
+  while (state.model.byId.has(id)) id = `${base}-${n++}`;
+  return id;
+}
+
+function addRelative(kind, p) {
+  const surname = state.data.meta?.surname || "";
+  if (kind === "child") {
+    const other = (p.spouses || []).map(byId).find(Boolean);
+    const father = p.gender === "m" ? p.id : other?.id || null;
+    const mother = p.gender === "f" ? p.id : other?.id || null;
+    const person = {
+      id: newId("new-child"),
+      given: "New child",
+      family: surname,
+      gender: "m",
+      born: null,
+      died: null,
+      place: p.place || "",
+      clan: p.clan || "",
+      father,
+      mother,
+      spouses: [],
+      photo: "",
+      story: "",
+    };
+    state.data.people.push(person);
+    persist();
+    build({ keepView: true });
+    state.selectedId = person.id;
+    state.editing = true;
+    renderDrawer();
+    return toast("Child added — fill in the details and press Save.");
+  }
+
+  if (kind === "spouse") {
+    const gender = p.gender === "f" ? "m" : "f";
+    const person = {
+      id: newId("new-spouse"),
+      given: "New spouse",
+      family: "",
+      gender,
+      born: p.born ? p.born + 2 : null,
+      died: null,
+      place: p.place || "",
+      clan: "",
+      father: null,
+      mother: null,
+      spouses: [p.id],
+      photo: "",
+      story: "",
+    };
+    state.data.people.push(person);
+    p.spouses = [...(p.spouses || []), person.id];
+    persist();
+    build({ keepView: true });
+    state.selectedId = person.id;
+    state.editing = true;
+    renderDrawer();
+    return toast("Spouse added — give them a name and press Save.");
+  }
+
+  if (kind === "parent") {
+    const needFather = !p.father;
+    const person = {
+      id: newId(needFather ? "new-father" : "new-mother"),
+      given: needFather ? "New father" : "New mother",
+      family: surname,
+      gender: needFather ? "m" : "f",
+      born: p.born ? p.born - 28 : null,
+      died: null,
+      place: p.place || "",
+      clan: p.clan || "",
+      father: null,
+      mother: null,
+      spouses: [],
+      photo: "",
+      story: "",
+    };
+    state.data.people.push(person);
+    if (needFather) p.father = person.id;
+    else p.mother = person.id;
+    persist();
+    build({ keepView: true });
+    state.selectedId = person.id;
+    state.editing = true;
+    renderDrawer();
+    return toast("Parent added — fill in the details and press Save.");
+  }
+}
+
+function patchPerson(id, patch) {
+  const p = byId(id);
+  if (!p) return;
+  Object.assign(p, patch);
+  persist();
+  build({ keepView: true });
+}
+
+function pickPhoto(id) {
+  state.photoTarget = id;
+  const input = $("#file-photo");
+  input.value = "";
+  input.click();
+}
+
+$("#file-photo").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file || !state.photoTarget) return;
+  try {
+    const dataUrl = await shrinkImage(file, 460);
+    patchPerson(state.photoTarget, { photo: dataUrl });
+    toast("Photo saved to this browser. Remember to Export JSON to keep it with your records.");
+  } catch {
+    toast("That image could not be read.");
+  }
+});
+
+function shrinkImage(file, max) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      const cv = document.createElement("canvas");
+      cv.width = w;
+      cv.height = h;
+      cv.getContext("2d").drawImage(img, 0, 0, w, h);
+      resolve(cv.toDataURL("image/jpeg", 0.86));
+      URL.revokeObjectURL(img.src);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(img.src);
+      reject(new Error("bad image"));
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+function persistHome() {
+  state.data.meta = state.data.meta || {};
+  state.data.meta.homePerson = state.homeId;
+  persist();
+}
+
+/* ────────────────────────────────────────────────────────────── search */
+
+const searchInput = $("#search");
+const results = $("#results");
+
+function runSearch(q) {
+  const query = q.trim().toLowerCase();
+  if (!query) {
+    results.hidden = true;
+    results.innerHTML = "";
+    return;
+  }
+  const scored = [];
+  for (const p of state.model.people) {
+    const hay = [p.given, p.family, p.place, p.clan, p.story, p.ipinda].filter(Boolean).join(" ").toLowerCase();
+    if (!hay.includes(query)) continue;
+    const nameHit = [p.given, p.family].filter(Boolean).join(" ").toLowerCase();
+    scored.push({ p, score: nameHit.startsWith(query) ? 0 : nameHit.includes(query) ? 1 : 2 });
+  }
+  scored.sort((a, b) => a.score - b.score || (a.p.born || 9999) - (b.p.born || 9999));
+  const top = scored.slice(0, 9);
+
+  results.innerHTML = top.length
+    ? top
+        .map(
+          ({ p }) => `<li><button type="button" data-id="${esc(p.id)}">
+            ${avatarHTML(p, "mini-av")}
+            <span class="r-name">${esc(p.given)}${p.family ? " " + esc(p.family) : ""}</span>
+            <span class="r-meta">${esc(yearsOf(p) || p.clan || "")}</span>
+          </button></li>`,
+        )
+        .join("")
+    : `<li class="empty">Nobody by that name. Try a place or a clan.</li>`;
+  results.hidden = false;
+}
+
+searchInput.addEventListener("input", (e) => runSearch(e.target.value));
+searchInput.addEventListener("focus", (e) => e.target.value && runSearch(e.target.value));
+searchInput.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    results.hidden = true;
+    searchInput.blur();
+  }
+  if (e.key === "Enter") {
+    const first = results.querySelector("button[data-id]");
+    if (first) first.click();
+  }
+});
+results.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-id]");
+  if (!btn) return;
+  results.hidden = true;
+  searchInput.value = "";
+  const id = btn.dataset.id;
+  const card = state.out.cards.find((c) => c.id === id);
+  if (card) {
+    state.view.k = Math.max(state.view.k, 0.75);
+    const r = viewport.getBoundingClientRect();
+    state.view.x = r.width / 2 - (card.x + card.w / 2) * state.view.k;
+    state.view.y = r.height / 2 - (card.y + card.h / 2) * state.view.k;
+    applyView();
+  }
+  select(id);
+});
+document.addEventListener("pointerdown", (e) => {
+  if (!results.hidden && !e.target.closest(".search")) results.hidden = true;
+});
+
+/* ────────────────────────────────────────────────────────────── toolbar */
+
+function fillDialects() {
+  const sel = $("#dialect");
+  sel.innerHTML = DIALECTS.map((d) => `<option value="${d}">${d}</option>`).join("");
+  const preferred = state.data?.meta?.dialect;
+  sel.value = DIALECTS.includes(preferred) ? preferred : "Nandi";
+  state.dialect = sel.value;
+  sel.onchange = () => {
+    state.dialect = sel.value;
+    state.data.meta = state.data.meta || {};
+    state.data.meta.dialect = state.dialect;
+    persist();
+    build({ keepView: true });
+    if (state.selectedId) renderDrawer();
+  };
+}
+
+$("#kal-toggle").addEventListener("change", (e) => {
+  state.kal = e.target.checked;
+  renderStage();
+  applySelection();
+});
+
+$("#zoom-in").addEventListener("click", () => {
+  const r = viewport.getBoundingClientRect();
+  zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.25);
+});
+$("#zoom-out").addEventListener("click", () => {
+  const r = viewport.getBoundingClientRect();
+  zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.25);
+});
+$("#zoom-fit").addEventListener("click", () => fitView());
+$("#zoom-readout").addEventListener("click", () => {
+  state.view.k = 1;
+  applyView();
+});
+$("#ribbon-close").addEventListener("click", () => ($("#sample-ribbon").hidden = true));
+
+$("#btn-more").addEventListener("click", (e) => {
+  const menu = $("#more-menu");
+  menu.hidden = !menu.hidden;
+  e.currentTarget.setAttribute("aria-expanded", String(!menu.hidden));
+});
+document.addEventListener("pointerdown", (e) => {
+  if (!e.target.closest(".menu")) {
+    $("#more-menu").hidden = true;
+    $("#btn-more").setAttribute("aria-expanded", "false");
+  }
+});
+
+$("#more-menu").addEventListener("click", async (e) => {
+  const act = e.target.closest("button")?.dataset.act;
+  if (!act) return;
+  $("#more-menu").hidden = true;
+  $("#btn-more").setAttribute("aria-expanded", "false");
+
+  if (act === "publish") return publishToDatabase();
+  if (act === "restore-local") {
+    try {
+      const stored = JSON.parse(localStorage.getItem(STORE) || "null");
+      if (stored?.people?.length) {
+        state.data = stored;
+        state.dataSource = "this browser";
+        state.collapsed = new Set();
+        build();
+        toast(`Showing this browser's copy — ${stored.people.length} people, not published.`, 5000);
+      }
+    } catch {
+      toast("No usable copy in this browser.", 3600);
+    }
+    return;
+  }
+  if (act === "root") {
+    const root = state.model.forest.find((n) => n.head)?.cards?.[0]?.person
+      || state.model.people.find((p) => !p.father && !p.mother);
+    if (root) {
+      select(root.id);
+      focusCard(root.id, 0.95);
+    }
+  }
+  if (act === "three-gens") {
+    collapseDefault(3);
+    openLine(state.homeId);
+    build({ keepView: true });
+    toast("Showing the first three generations — every +N opens a house.", 3400);
+  }
+  if (act === "expand-all") {
+    state.collapsed = new Set();
+    build({ keepView: true });
+    toast("Every branch open — this is the whole lineage: " + state.model.stats.people + " people.");
+  }
+  if (act === "collapse-all") {
+    collapseAll();
+    build({ keepView: true });
+    toast("Every branch folded. The +N on a card says how many are hidden behind it.");
+  }
+  if (act === "export") {
+    const name = slug(state.data.meta?.surname || "family") + "-lineage.json";
+    download(JSON.stringify(state.data, null, 2), name, "application/json");
+    toast("Exported. Drop this over data/family.json to publish it.");
+  }
+  if (act === "import") $("#file-json").click();
+  if (act === "svg") exportSVG();
+  if (act === "reset") {
+    if (!confirm("Throw away local edits and reload the published family.json file?")) return;
+    localStorage.removeItem(STORE);
+    location.reload();
+  }
+  if (act === "about") $("#about").showModal();
+});
+
+$("#file-json").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!Array.isArray(parsed.people)) throw new Error("no people array");
+    state.data = parsed;
+    state.homeId = null;
+    state.selectedId = null;
+    persist();
+    build();
+    fillDialects();
+    toast(`Imported ${parsed.people.length} people.`);
+  } catch (err) {
+    toast("That file is not a lineage export — it needs a people array.");
+  }
+});
+
+/* ────────────────────────────────────────────────────────── SVG poster */
+
+/** Split a name into at most two SVG lines that fit a poster card. */
+function wrapName(name, budget = 18) {
+  const words = String(name).split(/\s+/);
+  const lines = [""];
+  for (const word of words) {
+    const line = lines[lines.length - 1];
+    if (!line.length) lines[lines.length - 1] = word;
+    else if ((line + " " + word).length <= budget) lines[lines.length - 1] = line + " " + word;
+    else lines.push(word);
+  }
+  if (lines.length <= 2) return lines;
+  return [lines[0], lines.slice(1).join(" ").slice(0, budget - 1) + "…"];
+}
+
+function exportSVG() {
+  const { cards, edges, width, height } = state.out;
+  const surname = state.data.meta?.surname || "";
+  const head = 96;
+  const W = width;
+  const H = height + head;
+
+  const truncate = (s, n) => (String(s).length > n ? String(s).slice(0, n - 1) + "…" : String(s));
+
+  const paths = edges
+    .map((e) => `<path d="${e.d}" fill="none" stroke="${e.kind === "union" ? "#b9a685" : "#cbbba0"}" stroke-width="${e.kind === "union" ? 2 : 1.5}" stroke-linecap="round"/>`)
+    .join("");
+
+  const nodes = cards
+    .map((c) => {
+      const p = c.person;
+      const y = c.y + head;
+      const rel = state.relations.get(p.id);
+      const chip = state.kal ? kinChip(p, rel) : null;
+      const accent = GEN_INK[c.depth % GEN_INK.length];
+      const photo = p.photo && p.photo.startsWith("data:") ? `<image href="${p.photo}" x="${c.x + 12}" y="${y + 12}" width="40" height="40" clip-path="circle(20px at 20px 20px)" preserveAspectRatio="xMidYMid slice"/>` : "";
+      return `<g>
+        <rect x="${c.x}" y="${y}" width="${c.w}" height="${c.h}" rx="12" fill="#fffdf8" stroke="#dfd3ba"/>
+        <rect x="${c.x}" y="${y}" width="4" height="${c.h}" rx="2" fill="${accent}"/>
+        ${photo || `<circle cx="${c.x + 32}" cy="${y + 32}" r="20" fill="#efe7d6" stroke="#dfd3ba"/>`}
+        ${photo ? "" : `<text x="${c.x + 32}" y="${y + 37}" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#7a6b52">${esc(initials(p))}</text>`}
+        <text x="${c.x + 62}" y="${y + 30}" font-family="Georgia,serif" font-size="15" fill="#23201a">${wrapName(p.given)
+          .map((line, i) => `<tspan x="${c.x + 62}" dy="${i ? 17 : 0}">${esc(line)}</tspan>`)
+          .join("")}${p.died || p.deceased ? " †" : ""}</text>
+        <text x="${c.x + 62}" y="${y + 66}" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#7c7362">${esc(truncate(p.place || p.family || "", 22))}</text>
+        <text x="${c.x + 16}" y="${y + 96}" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#4c463a">${esc(yearsOf(p))}</text>
+        ${chip ? `<rect x="${c.x + c.w - 78}" y="${y + 82}" width="64" height="17" rx="8.5" fill="#fdf2d6" stroke="#ecd49c"/><text x="${c.x + c.w - 46}" y="${y + 94}" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#6b4d13">${esc(truncate(chip.word, 11))}</text>` : ""}
+      </g>`;
+    })
+    .join("");
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    <rect width="${W}" height="${H}" fill="#f7f2e7"/>
+    <rect width="${W}" height="${head - 28}" fill="#1f3d33"/>
+    <text x="44" y="46" font-family="Georgia,serif" font-size="26" fill="#fdf8ec">${esc(state.data.meta?.title || "Family lineage")}</text>
+    <text x="44" y="66" font-family="Helvetica,Arial,sans-serif" font-size="11" letter-spacing="3" fill="#e7c88f">${esc((state.data.meta?.subtitle || "Oret ab " + surname).toUpperCase())}</text>
+    <text x="${W - 44}" y="60" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#cfe0d4">${state.model.stats.people} people · ${state.model.stats.generations} generations · printed ${new Date().toISOString().slice(0, 10)}</text>
+    ${paths}
+    ${nodes}
+  </svg>`;
+
+  download(svg, slug(surname || "family") + "-lineage.svg", "image/svg+xml");
+  toast("Tree downloaded as SVG — open it, or send it to a printer for a wall copy.");
+}
+
+/* ────────────────────────────────────────────────────────── glossary */
+
+function renderGlossary() {
+  const q = $("#glossary-search").value.trim().toLowerCase();
+  const body = $("#glossary-body");
+
+  if (state.glossaryTab === "kin") {
+    const kin = Object.entries(KIN).map(([key, v]) => ({
+      term: term(key, state.dialect),
+      gloss: v.en,
+      cat: "Kinship",
+      note: v.note,
+      dialects: Object.entries(v.terms).map(([d, w]) => (d === state.dialect ? `<span><b>${esc(d)}</b>: ${esc(w)}</span>` : `<span>${esc(d)}: ${esc(w)}</span>`)),
+    }));
+    const custom = GLOSSARY.map((g) => ({ ...g, dialects: [] }));
+    const rows = [...kin, ...custom].filter((r) => !q || (r.term + " " + r.gloss + " " + (r.note || "")).toLowerCase().includes(q));
+    body.innerHTML = rows
+      .map(
+        (r) => `<div class="term">
+          <div><b>${esc(r.term)}</b><span class="gloss">${esc(r.gloss)}</span><span class="cat">${esc(r.cat)}</span></div>
+          <div><p class="note">${esc(r.note || "")}</p>${r.dialects.length ? `<div class="dialects">${r.dialects.join("")}</div>` : ""}</div>
+        </div>`,
+      )
+      .join("");
+    $("#glossary-foot").textContent =
+      "Kalenjin is a family of dialects and every homestead uses these words a little differently. The dialect column shows the forms recorded for each section — Nandi, Kipsigis, Keiyo, Marakwet, Sabaot. Correct anything that does not match how your family speaks.";
+  } else {
+    const rows = NAME_ROOTS.filter((r) => !q || (r.root + " " + r.en).toLowerCase().includes(q));
+    body.innerHTML = rows
+      .map(
+        (r) => `<div class="term">
+          <div><b>…${esc(r.root)}</b><span class="cat">birth name</span></div>
+          <div><p class="note">${esc(r.en)}.</p></div>
+        </div>`,
+      )
+      .join("");
+    $("#glossary-foot").textContent =
+      "A Kalenjin name is a small record of the morning someone was born: Kiplotgot for a boy born at sunset, Chelagat for a girl. Strip the prefix — Kip-, Ki-, Chep-, Che- — and the root tells the story.";
+  }
+}
+
+$("#btn-glossary").addEventListener("click", () => {
+  renderGlossary();
+  $("#glossary").showModal();
+});
+$("#glossary-tabs").addEventListener("click", (e) => {
+  const tab = e.target.closest(".tab");
+  if (!tab) return;
+  state.glossaryTab = tab.dataset.tab;
+  $$(".tab").forEach((t) => t.classList.toggle("is-on", t === tab));
+  renderGlossary();
+});
+$("#glossary-search").addEventListener("input", renderGlossary);
+$("#btn-poster").addEventListener("click", exportSVG);
+
+/* ───────────────────────────────────────────────────────────── about */
+
+function renderAbout() {
+  $("#about-body").innerHTML = `
+    <h3>Where these names come from</h3>
+    <p>Every person here was read out of <b>a handwritten 2020 diary</b> kept by the family. Twenty pages have
+    been photographed and transcribed so far — from the opening paragraph about Chesaniak Kogo to the
+    households of today. Nothing is invented, and nothing has been tidied up: where the handwriting is doubtful
+    the name keeps its <b>[?]</b> and the person's panel says so.</p>
+    <ul>
+      <li>Each person's panel ends with <b>Recorded — 2020 notebook, p13</b>. That page is a photograph in
+      <code>records/raw/</code>, so any name can be checked against the ink.</li>
+      <li>The diary restarts its page numbers every month, so a page is cited as <b>Feb p13</b> or <b>Mar p3</b>.</li>
+      <li>Pages still missing: February <b>1, 4–7, 16, 23</b> and after 29; March <b>2</b> and <b>8</b>. The early
+      February pages matter most — that is where Chesaniak Kogo's own parents would be.</li>
+      <li>Phone numbers written in the book are deliberately left out: they belong to living people.</li>
+    </ul>
+
+    ${
+      (state.data.meta?.unplaced || []).length
+        ? `<h3>Recorded, but not yet placed</h3>
+    <p>These households are written in the notebook, but the page never says whose children they are — so they are
+    held out of the tree rather than guessed into it.</p>
+    <ul>
+      ${(state.data.meta.unplaced || [])
+        .map(
+          (u) =>
+            `<li><b>${esc(u.name)}</b> — wife ${esc(u.wife)}; ${u.children.length} children. Notebook ${esc(
+              pageLabel(u.page),
+            )}. <span style="opacity:.75">${esc(u.note || "")}</span></li>`,
+        )
+        .join("")}
+    </ul>`
+        : ""
+    }
+
+    <h3>Whose eyes the tree is read through</h3>
+    <p>Every Kalenjin word on a card — <i>apa</i>, <i>ama</i>, <i>kugu</i>, <i>kogo</i>, <i>makigat</i> — is the word
+    <b>that person would use for the one they point at</b>, measured from a single “home person”: currently
+    <b>${esc(state.model.byId.get(state.homeId)?.given || "—")}</b>. Open anyone and press
+    <b>Set as home person</b> to measure the whole tree from them instead. The choice is saved with the tree.</p>
+
+    <h3>Where this page is reading from</h3>
+    <p id="storage-line"></p>
+
+    <p>This is a single-page family archive: no accounts, no server. The tree is drawn from one JSON file —
+    <code>data/family.json</code> — by a small layout engine that keeps parents centred over their children and
+    never lets cousins overlap.</p>
+
+    <h3>Putting your own family in</h3>
+    <ul>
+      <li>Click any person → <b>Edit this person</b> to rewrite their record. <b>+ Child</b>, <b>+ Spouse</b> and
+      <b>+ Parent</b> grow the tree.</li>
+      <li>Edits live in this browser. <b>More → Export JSON</b> gives you the file to keep, share, or drop back into
+      <code>data/family.json</code> to publish it for everyone.</li>
+      <li>Already have records in a spreadsheet? Save them as JSON with the same fields and use <b>Import JSON</b>.</li>
+    </ul>
+
+    <h3>Photos</h3>
+    <ul>
+      <li>Open a person and click their portrait to upload a picture. Images are shrunk to 460&nbsp;px and stored with
+      the record.</li>
+      <li>For the published tree, drop files into <code>photos/</code> named after the person's id —
+      <code>photos/kipsang-1852.jpg</code> — and set <code>"photo": "photos/kipsang-1852.jpg"</code>.</li>
+    </ul>
+
+    <h3>The Kalenjin layer</h3>
+    <ul>
+      <li><b>Kalenjin words</b> on each card is that person's kinship term, measured from the home person: apa,
+      ama, kugo, kogo, makigat, mochogoret.</li>
+      <li>The <b>dialect</b> menu switches between the recorded forms — Nandi, Kipsigis, Keiyo, Marakwet, Sabaot.
+      They genuinely differ: a grandmother is <i>kogo</i> in Nandi, <i>patiem</i> in Kipsigis, <i>kooko</i> in Sabaot.</li>
+      <li>Every birth name is read through its root: Kipkoech was born at daybreak; Chepkorir just before dawn.</li>
+    </ul>
+
+    <h3>Reading the words honestly</h3>
+    <p>The vocabulary here is drawn from published work on Kalenjin kinship and naming (the 2018 comparative study of
+    the Kalenjin dialects; Everyculture; Cheison on Nandi clans; Daniels' Kipsigis field notes; World Athletics on
+    birth names). It is a starting point, not an authority — a family's own usage always wins. Everything is in
+    <code>assets/js/lexicon.js</code> if you want to correct it.</p>
+
+    <h3>A note on the name</h3>
+    <p>The old prefix <i>kaap-</i> means <i>the place of</i> — Kaapkuugoo, grandfather's home, is still what Kalenjin
+    speakers call Mount Elgon. A name beginning Kap- reads as a homestead: the home of the Kapchesaniak.</p>
+  `;
+  storageLine();
+}
+
+function storageLine() {
+  const el = $("#storage-line");
+  if (!el) return;
+  const source = state.dataSource || "the committed file";
+  const map = {
+    turso: "Live database (Turso). Everything you see was read from the family's database, so every device sees the same tree.",
+    database:
+      "Live database (Turso). Everything you see was read from the family's database, so every device sees the same tree.",
+    "this browser":
+      "This browser only. These are edits that were never published — other devices cannot see them. Use <b>More → Publish to the database</b> to send them.",
+    "the committed file":
+      "The committed file, <code>data/family.json</code>. Either this deployment has no database configured yet, or the page is being served as a plain static site.",
+  };
+  el.innerHTML = `${map[source] || `Source: ${esc(source)}.`}
+    ${
+      state.localCopyWaiting
+        ? `<br /><br /><b>There is also an unpublished copy in this browser.</b> Reach it with <b>More → Use this browser's copy</b>, or export it to keep the work.`
+        : ""
+    }`;
+}
+
+/* ───────────────────────────────────────────────────────── keyboard */
+
+document.addEventListener("keydown", (e) => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  if (e.key === "/" && !typing) {
+    e.preventDefault();
+    searchInput.focus();
+  }
+  if (e.key === "Escape") {
+    if ($("#drawer").hidden === false) select(null);
+    results.hidden = true;
+  }
+});
+
+/* ─────────────────────────────────────────────────────── empty state */
+
+$("#btn-first").addEventListener("click", () => {
+  const person = {
+    id: newId("first-ancestor"),
+    given: "First ancestor",
+    family: state.data.meta?.surname || "",
+    gender: "m",
+    born: null,
+    died: null,
+    place: state.data.meta?.home || "",
+    clan: "",
+    father: null,
+    mother: null,
+    spouses: [],
+    photo: "",
+    story: "",
+  };
+  state.data.people.push(person);
+  state.data.meta = { ...(state.data.meta || {}), isSample: false };
+  persist();
+  state.homeId = person.id;
+  build();
+  select(person.id, { spotlight: false, focus: true });
+  state.editing = true;
+  renderDrawer();
+  setTimeout(() => $("#edit-form input")?.focus(), 60);
+});
+
+/* ──────────────────────────────────────────────────────────── legend */
+
+function renderLegend() {
+  $("#legend").innerHTML = [
+    `<span class="key"><span class="swatch" style="background:#c99a2e"></span>home person</span>`,
+    `<span class="key"><span class="swatch" style="background:#e7c88f"></span>direct line</span>`,
+    `<span class="key"><span class="swatch" style="background:#1f3d33"></span>older generation</span>`,
+    `<span class="key"><span class="swatch" style="background:#a3452e"></span>younger generation</span>`,
+  ].join("");
+}
+
+/* ─────────────────────────────────────────────────────────────── boot */
+
+async function boot() {
+  renderLegend();
+  try {
+    await loadData();
+  } catch (err) {
+    document.body.innerHTML = `<div style="padding:40px;font-family:system-ui;max-width:640px;margin:auto">
+      <h1 style="font-family:Georgia,serif">The tree could not load</h1>
+      <p>${esc(err.message)}</p>
+      <p style="color:#777">Serve the folder over http (for example <code>python3 -m http.server</code>) rather than
+      opening the file directly — browsers block local JSON reads from <code>file://</code>.</p>
+    </div>`;
+    return;
+  }
+  fillDialects();
+  $("#kal-toggle").checked = state.kal;
+  build();
+  collapseDefault(3);
+  openLine(state.homeId);
+  build();
+  renderAbout();
+
+  /* the ancestress, not an arbitrary leaf: this is where the line starts */
+  const rootId =
+    state.model.forest.find((n) => n.cards?.length)?.cards[0]?.person?.id ||
+    state.model.people.find((p) => !p.father && !p.mother)?.id ||
+    state.homeId;
+
+  const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if (hash && state.model.byId.has(hash)) {
+    select(hash, { focus: true, hash: false });
+  } else {
+    select(rootId, { hash: false, spotlight: false });
+  }
+
+  const r = viewport.getBoundingClientRect();
+  const fitK = Math.min((r.width - 56) / state.out.width, (r.height - 56) / state.out.height, 1);
+  if (fitK > 0.55) fitView();
+  else focusCard(rootId, 0.95);
+
+  const ro = new ResizeObserver(() => applyView());
+  ro.observe(viewport);
+
+  window.addEventListener("hashchange", () => {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (id && state.model.byId.has(id) && id !== state.selectedId) select(id, { focus: true, hash: false });
+  });
+}
+
+boot();

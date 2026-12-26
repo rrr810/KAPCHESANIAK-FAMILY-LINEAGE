@@ -1,0 +1,9 @@
+# Things Vercel does not need to upload
+.git
+.arena
+.cache
+.local
+node_modules
+tools
+__pycache__
+*.log
