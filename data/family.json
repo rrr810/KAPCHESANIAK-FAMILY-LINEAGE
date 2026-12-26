@@ -71,7 +71,8 @@
     ],
     "redirects": {
       "kipkor-arap-rugut": "kiberen-arap-rugut",
-      "kobot-chebichir": "kobot-chebichy",
+      "kobot-chebichir": "kobot-chebichiny",
+      "kobot-chebichy": "kobot-chebichiny",
       "kobot-cheburendi": "kobot-chebutindoi",
       "petro-kipkebir-bett": "petro-kipleting-bett",
       "julia-singh": "julia-simatei",
@@ -94,7 +95,13 @@
       "salome-chepchering-lagat": "salome-chepkerine-lagat",
       "dorcas-chepkinyer": "dorcas-chepkinyor",
       "taproroi": "tapsiroroi",
-      "georgina-chepkoir": "georgina-chepkorir"
+      "georgina-chepkoir": "georgina-chepkorir",
+      "kipet-boror": "kibot-boror",
+      "arap-boror-agui-lelachkwo": "arap-boror-agui-lelmokwo",
+      "chebwako": "chebutindoi",
+      "tabuleko": "tabwoko",
+      "tapkumdu": "tabusombu-2",
+      "tabusambu": "tabusombu"
     }
   },
   "people": [
@@ -131,9 +138,9 @@
       "mother": "chesaniak-kogo",
       "spouses": [
         "cheptoloe",
-        "second-wife-page-missing",
         "tapkeron",
-        "chebwako"
+        "chebutindoi",
+        "fourth-wife-page-missing"
       ],
       "photo": "",
       "story": "Eldest son of Chesaniak Kogo. Had four wives; the page for the second wife is missing from the photographed book.",
@@ -538,27 +545,6 @@
       "source": "feb p11"
     },
     {
-      "id": "second-wife-page-missing",
-      "given": "[second wife — page missing]",
-      "family": "",
-      "gender": "f",
-      "born": null,
-      "died": null,
-      "deceased": false,
-      "place": "",
-      "clan": "",
-      "ipinda": "",
-      "father": null,
-      "mother": null,
-      "spouses": [
-        "kiboror"
-      ],
-      "photo": "",
-      "story": "Kiboror is recorded as having four wives. The page naming the second wife was not among the photographs, so her house is empty here rather than invented.",
-      "source": "",
-      "placeholder": true
-    },
-    {
       "id": "tapkeron",
       "given": "Tapkeron",
       "family": "",
@@ -575,7 +561,7 @@
         "kiboror"
       ],
       "photo": "",
-      "story": "Third wife of Kiboror.",
+      "story": "Second wife of Kiboror. The page is headed “2nd wife: Tapkeron: siblings” (p10, reread at 8×).",
       "source": "feb p10"
     },
     {
@@ -1780,8 +1766,8 @@
       "source": "feb p13"
     },
     {
-      "id": "kipet-boror",
-      "given": "Kipet Boror",
+      "id": "kibot-boror",
+      "given": "Kibot Boror",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": null,
@@ -1796,7 +1782,7 @@
         "tameresei-kogo"
       ],
       "photo": "",
-      "story": "Written 'Kipet Boror' here and 'Kibet Boror' on page 13, where his descendants are listed. His children are the 'arap Bett'.",
+      "story": "Written 'Kibot Boror' here and 'Kibet Boror' on page 13, where his descendants are listed — hence the many 'arap Bett'.",
       "source": "feb p10"
     },
     {
@@ -1813,7 +1799,7 @@
       "father": null,
       "mother": null,
       "spouses": [
-        "kipet-boror"
+        "kibot-boror"
       ],
       "photo": "",
       "story": "Reading uncertain — marked [?] where the handwriting is unclear.",
@@ -1830,7 +1816,7 @@
       "place": "Kipkenyo",
       "clan": "",
       "ipinda": "",
-      "father": "kipet-boror",
+      "father": "kibot-boror",
       "mother": "tameresei-kogo",
       "spouses": [
         "kobot-nyaliel",
@@ -2125,7 +2111,7 @@
       "place": "Mukundoi",
       "clan": "",
       "ipinda": "",
-      "father": "kipet-boror",
+      "father": "kibot-boror",
       "mother": "tameresei-kogo",
       "spouses": [
         "rebecca-mugun"
@@ -2309,7 +2295,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "kipet-boror",
+      "father": "kibot-boror",
       "mother": "tameresei-kogo",
       "spouses": [],
       "photo": "",
@@ -2327,7 +2313,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "kipet-boror",
+      "father": "kibot-boror",
       "mother": "tameresei-kogo",
       "spouses": [],
       "photo": "",
@@ -2345,7 +2331,7 @@
       "place": "Kipkenyo",
       "clan": "",
       "ipinda": "",
-      "father": "kipet-boror",
+      "father": "kibot-boror",
       "mother": "tameresei-kogo",
       "spouses": [
         "salome-cheruto"
@@ -2547,7 +2533,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "kipet-boror",
+      "father": "kibot-boror",
       "mother": "tameresei-kogo",
       "spouses": [],
       "photo": "",
@@ -2565,7 +2551,7 @@
       "place": "Kiboror",
       "clan": "",
       "ipinda": "",
-      "father": "kipet-boror",
+      "father": "kibot-boror",
       "mother": "tameresei-kogo",
       "spouses": [
         "jane-singoei",
@@ -3112,7 +3098,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "kipet-boror",
+      "father": "kibot-boror",
       "mother": "tameresei-kogo",
       "spouses": [],
       "photo": "",
@@ -3130,7 +3116,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "kipet-boror",
+      "father": "kibot-boror",
       "mother": "tameresei-kogo",
       "spouses": [],
       "photo": "",
@@ -3148,7 +3134,7 @@
       "place": "Kipkenyo",
       "clan": "",
       "ipinda": "",
-      "father": "kipet-boror",
+      "father": "kibot-boror",
       "mother": "tameresei-kogo",
       "spouses": [
         "lydia-sang",
@@ -3346,8 +3332,8 @@
       "source": "feb p27"
     },
     {
-      "id": "arap-boror-agui-lelachkwo",
-      "given": "Arap Boror Agui LelachKwo",
+      "id": "arap-boror-agui-lelmokwo",
+      "given": "Arap Boror Agui Lelmokwo",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": null,
@@ -3374,7 +3360,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "arap-boror-agui-lelachkwo",
+      "father": "arap-boror-agui-lelmokwo",
       "mother": null,
       "spouses": [],
       "photo": "",
@@ -3392,7 +3378,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "arap-boror-agui-lelachkwo",
+      "father": "arap-boror-agui-lelmokwo",
       "mother": null,
       "spouses": [],
       "photo": "",
@@ -3410,7 +3396,7 @@
       "place": "Lelwak",
       "clan": "",
       "ipinda": "",
-      "father": "arap-boror-agui-lelachkwo",
+      "father": "arap-boror-agui-lelmokwo",
       "mother": null,
       "spouses": [
         "anna-cheptabut"
@@ -3594,7 +3580,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "arap-boror-agui-lelachkwo",
+      "father": "arap-boror-agui-lelmokwo",
       "mother": null,
       "spouses": [
         "besilisa-rugut"
@@ -3804,8 +3790,8 @@
       "source": "feb p10"
     },
     {
-      "id": "kobot-chebichy",
-      "given": "Kobot Chebichy",
+      "id": "kobot-chebichiny",
+      "given": "Kobot Chebichiny",
       "family": "Kapchesaniak",
       "gender": "f",
       "born": null,
@@ -3858,8 +3844,8 @@
       "source": "feb p14"
     },
     {
-      "id": "chebwako",
-      "given": "Chebwako",
+      "id": "chebutindoi",
+      "given": "Chebutindoi",
       "family": "",
       "gender": "f",
       "born": null,
@@ -3874,12 +3860,12 @@
         "kiboror"
       ],
       "photo": "",
-      "story": "Reading uncertain — marked [?] where the handwriting is unclear. Written as a third wife, but Kiboror's four wives are already recorded — so this is probably the fourth. Needs confirming.",
+      "story": "Reading uncertain — marked [?] where the handwriting is unclear. Third wife. Her name is written twice on the same line, “chebutindoi / chebotoituk” — two spellings of one name, not two women.",
       "source": "feb p10"
     },
     {
-      "id": "tabuleko",
-      "given": "Tabuleko",
+      "id": "tabwoko",
+      "given": "Tabwoko",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": null,
@@ -3889,10 +3875,10 @@
       "clan": "",
       "ipinda": "",
       "father": "kiboror",
-      "mother": "chebwako",
+      "mother": "chebutindoi",
       "spouses": [],
       "photo": "",
-      "story": "Reading uncertain — marked [?] where the handwriting is unclear. Wife: Kapkoget[?].",
+      "story": "Wife: Kapkoget[?]. Written *Tabwoko* on both p10 and the p11 summary.",
       "source": "feb p14"
     },
     {
@@ -3906,7 +3892,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "tabuleko",
+      "father": "tabwoko",
       "mother": null,
       "spouses": [],
       "photo": "",
@@ -3924,7 +3910,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "tabuleko",
+      "father": "tabwoko",
       "mother": null,
       "spouses": [],
       "photo": "",
@@ -3942,7 +3928,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "tabuleko",
+      "father": "tabwoko",
       "mother": null,
       "spouses": [],
       "photo": "",
@@ -3960,7 +3946,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "tabuleko",
+      "father": "tabwoko",
       "mother": null,
       "spouses": [],
       "photo": "",
@@ -3978,7 +3964,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "tabuleko",
+      "father": "tabwoko",
       "mother": null,
       "spouses": [],
       "photo": "",
@@ -3986,8 +3972,8 @@
       "source": "feb p14"
     },
     {
-      "id": "tabusambu",
-      "given": "Tabusambu",
+      "id": "tabusombu",
+      "given": "Tabusombu",
       "family": "Kapchesaniak",
       "gender": "m",
       "born": null,
@@ -3997,10 +3983,10 @@
       "clan": "",
       "ipinda": "",
       "father": "kiboror",
-      "mother": "chebwako",
+      "mother": "chebutindoi",
       "spouses": [],
       "photo": "",
-      "story": "Appears in the summary on page 11 but not in the wife-lists on page 10, so her house is placed here only by elimination. Wife (or husband?): Kapchemotari[?].",
+      "story": "Written *Tabusombu* on p10 and in the p11 summary. Wife (or husband?): Kapchemotari[?]. Her house is placed here by the page order, not by an explicit statement.",
       "source": "feb p14"
     },
     {
@@ -4014,7 +4000,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "tabusambu",
+      "father": "tabusombu",
       "mother": null,
       "spouses": [],
       "photo": "",
@@ -4032,7 +4018,7 @@
       "place": "",
       "clan": "",
       "ipinda": "",
-      "father": "tabusambu",
+      "father": "tabusombu",
       "mother": null,
       "spouses": [],
       "photo": "",
@@ -4040,10 +4026,10 @@
       "source": "feb p14"
     },
     {
-      "id": "tapkumdu",
-      "given": "Tapkumdu",
+      "id": "tabusombu-2",
+      "given": "Tabusombu",
       "family": "Kapchesaniak",
-      "gender": "f",
+      "gender": "m",
       "born": null,
       "died": null,
       "deceased": false,
@@ -4051,10 +4037,10 @@
       "clan": "",
       "ipinda": "",
       "father": "kiboror",
-      "mother": "chebwako",
+      "mother": "chebutindoi",
       "spouses": [],
       "photo": "",
-      "story": "Reading uncertain — marked [?] where the handwriting is unclear. Read with difficulty; no descendants recorded.",
+      "story": "Reading uncertain — marked [?] where the handwriting is unclear. Second reading of the same name — the p10 list and the p11 summary each write Tabusombu once, so this may be the woman above rather than a second one. Kept separate until the family says; no descendants recorded.",
       "source": "feb p10"
     },
     {
@@ -4069,7 +4055,7 @@
       "clan": "",
       "ipinda": "",
       "father": "kiboror",
-      "mother": "chebwako",
+      "mother": "chebutindoi",
       "spouses": [],
       "photo": "",
       "story": "Two wives. His children are the 'Cheluguy'.",
@@ -4604,7 +4590,7 @@
       "clan": "",
       "ipinda": "",
       "father": "kiboror",
-      "mother": "chebwako",
+      "mother": "chebutindoi",
       "spouses": [
         "chebungei",
         "tapsiroroi",
@@ -6476,7 +6462,7 @@
       "mother": "rosebella-rugut",
       "spouses": [],
       "photo": "",
-      "story": "Reading uncertain — marked [?] where the handwriting is unclear. Written 'Aron Kipngatiuk Mutai' on mar p3 and 'Aron Kipngetich' in the mar p12 summary.",
+      "story": "Reading uncertain — marked [?] where the handwriting is unclear. Written 'Aron Kipngatiuk Mutai' on mar p3 and 'Aron Kipngetich' — No. 37 — in the mar p12 summary. Aron on both pages, not Aaron; the middle name is the Kalenjin Kip- prefix plus ngatiuk.",
       "source": "mar p3"
     },
     {
@@ -8843,11 +8829,32 @@
       "clan": "",
       "ipinda": "",
       "father": "kiboror",
-      "mother": "chebwako",
+      "mother": "chebutindoi",
       "spouses": [],
       "photo": "",
       "story": "Nothing further recorded.",
       "source": "feb p13"
+    },
+    {
+      "id": "fourth-wife-page-missing",
+      "given": "[fourth wife — page missing]",
+      "family": "",
+      "gender": "f",
+      "born": null,
+      "died": null,
+      "deceased": false,
+      "place": "",
+      "clan": "",
+      "ipinda": "",
+      "father": null,
+      "mother": null,
+      "spouses": [
+        "kiboror"
+      ],
+      "photo": "",
+      "story": "Kiboror is recorded as having four wives. Pages 8–10 give the first three; the page naming the fourth was not among the photographs, so her house is empty here rather than invented.",
+      "source": "",
+      "placeholder": true
     },
     {
       "id": "kipsarmai",
