@@ -4,27 +4,27 @@
    ───────────────────────────────────────────────────────────── */
 
 :root {
-  --paper: #f7f2e7;
-  --paper-2: #fbf8f1;
-  --paper-3: #efe7d6;
-  --ink: #23201a;
-  --ink-2: #4c463a;
-  --ink-3: #7c7362;
-  --line: #dfd3ba;
-  --line-soft: #e9dfc9;
-  --green: #1f3d33;
-  --green-2: #2c5548;
-  --green-3: #6f8d7d;
-  --ochre: #b5762a;
-  --ochre-soft: #e7c88f;
-  --rust: #a3452e;
-  --sage: #7d8f6d;
-  --clay: #c98a63;
-  --gold: #c99a2e;
+  --paper: #f4f1e6;
+  --paper-2: #ffffff;
+  --paper-3: #eceadf;
+  --ink: #14241d;
+  --ink-2: #3f564b;
+  --ink-3: #63756b;
+  --line: #c9d3c6;
+  --line-soft: #dbe2d6;
+  --green: #12362a;
+  --green-2: #1f4d3a;
+  --green-3: #6f8f7c;
+  --ochre: #8c5a1e;
+  --ochre-soft: #e3cf9e;
+  --rust: #8c3d24;
+  --sage: #6f8266;
+  --clay: #b8794f;
+  --gold: #c08a2e;
 
-  --shadow-sm: 0 1px 2px rgba(35, 32, 26, 0.06), 0 1px 3px rgba(35, 32, 26, 0.04);
-  --shadow-md: 0 4px 12px rgba(35, 32, 26, 0.09), 0 1px 3px rgba(35, 32, 26, 0.06);
-  --shadow-lg: 0 18px 50px rgba(35, 32, 26, 0.18), 0 4px 12px rgba(35, 32, 26, 0.1);
+  --shadow-sm: 0 1px 2px rgba(20, 36, 29, 0.06), 0 1px 3px rgba(20, 36, 29, 0.04);
+  --shadow-md: 0 4px 12px rgba(20, 36, 29, 0.09), 0 1px 3px rgba(20, 36, 29, 0.06);
+  --shadow-lg: 0 18px 50px rgba(20, 36, 29, 0.18), 0 4px 12px rgba(20, 36, 29, 0.1);
 
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -145,7 +145,7 @@ h3 {
 .banner-note {
   margin: 5px 0 0;
   font-size: 12.5px;
-  color: rgba(253, 248, 236, 0.78);
+  color: rgba(242, 239, 223, 0.78);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -158,7 +158,7 @@ h3 {
   bottom: 0;
   height: 3px;
   overflow: hidden;
-  background: rgba(253, 248, 236, 0.12);
+  background: rgba(242, 239, 223, 0.12);
 }
 
 .bootbar span {
@@ -194,7 +194,7 @@ h3 {
   height: 6px;
   border-radius: 50%;
   background: var(--ochre-soft);
-  box-shadow: 0 0 0 3px rgba(231, 200, 143, 0.22);
+  box-shadow: 0 0 0 3px rgba(227, 207, 158, 0.22);
 }
 
 .banner-stats {
@@ -215,7 +215,7 @@ h3 {
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(253, 248, 236, 0.62);
+  color: rgba(242, 239, 223, 0.62);
 }
 
 .banner-stats dd {
@@ -268,7 +268,7 @@ h3 {
 
 .search input:focus {
   border-color: var(--green-3);
-  box-shadow: 0 0 0 3px rgba(111, 141, 125, 0.16);
+  box-shadow: 0 0 0 3px rgba(111, 143, 124, 0.16);
 }
 
 .search kbd {
@@ -476,7 +476,7 @@ h3 {
 }
 
 .switch input:focus-visible + .track {
-  box-shadow: 0 0 0 3px rgba(111, 141, 125, 0.28);
+  box-shadow: 0 0 0 3px rgba(111, 143, 124, 0.28);
 }
 
 .menu {
@@ -551,9 +551,9 @@ h3 {
   overflow: hidden;
   background-color: var(--paper);
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(35, 32, 26, 0.055) 1px, transparent 0),
-    radial-gradient(1200px 600px at 12% -10%, rgba(201, 138, 99, 0.12), transparent 70%),
-    radial-gradient(900px 500px at 92% 108%, rgba(47, 85, 72, 0.1), transparent 70%);
+    radial-gradient(circle at 1px 1px, rgba(20, 36, 29, 0.055) 1px, transparent 0),
+    radial-gradient(1200px 600px at 12% -10%, rgba(184, 121, 79, 0.12), transparent 70%),
+    radial-gradient(900px 500px at 92% 108%, rgba(31, 77, 58, 0.1), transparent 70%);
   background-size: 22px 22px, auto, auto;
 }
 
@@ -725,7 +725,7 @@ h3 {
 
 .card.is-home {
   border-color: var(--gold);
-  box-shadow: 0 0 0 2px rgba(201, 154, 46, 0.85), var(--shadow-sm);
+  box-shadow: 0 0 0 2px rgba(192, 138, 46, 0.85), var(--shadow-sm);
 }
 
 .card.is-dead .c-name::after {
@@ -898,7 +898,7 @@ h3 {
   align-items: center;
   gap: 6px;
   padding: 5px;
-  background: rgba(255, 253, 248, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(6px);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -964,7 +964,7 @@ h3 {
   gap: 6px;
   font-size: 11px;
   color: var(--ink-3);
-  background: rgba(255, 253, 248, 0.8);
+  background: rgba(255, 255, 255, 0.8);
   border: 1px solid var(--line-soft);
   border-radius: 99px;
   padding: 3px 9px;
@@ -986,7 +986,7 @@ h3 {
   text-align: center;
   gap: 8px;
   padding: 24px;
-  background: rgba(247, 242, 231, 0.86);
+  background: rgba(244, 241, 230, 0.86);
   backdrop-filter: blur(2px);
   z-index: 12;
 }
@@ -1033,7 +1033,7 @@ h3 {
   position: relative;
   padding: 16px 18px 14px;
   background: var(--green);
-  color: #f8f2e3;
+  color: #f2efdf;
   overflow: hidden;
 }
 
@@ -1055,7 +1055,7 @@ h3 {
   top: 8px;
   right: 8px;
   z-index: 3;
-  color: #f8f2e3;
+  color: #f2efdf;
   background: rgba(0, 0, 0, 0.22);
   border-radius: 10px;
   width: 40px;
@@ -1133,7 +1133,7 @@ h3 {
 
 .drawer-title .patronym {
   font-size: 12.5px;
-  color: rgba(253, 248, 236, 0.72);
+  color: rgba(242, 239, 223, 0.72);
   font-style: italic;
   margin: 2px 0 0;
 }
@@ -1141,7 +1141,7 @@ h3 {
 .drawer-title .clanline {
   margin: 7px 0 0;
   font-size: 12px;
-  color: rgba(253, 248, 236, 0.9);
+  color: rgba(242, 239, 223, 0.9);
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -1160,8 +1160,8 @@ h3 {
 }
 
 .pill.gold {
-  background: rgba(231, 200, 143, 0.24);
-  border-color: rgba(231, 200, 143, 0.45);
+  background: rgba(227, 207, 158, 0.24);
+  border-color: rgba(227, 207, 158, 0.45);
   color: #fbeecb;
 }
 
@@ -1587,7 +1587,7 @@ dialog.about .prose {
   transform: translate(-50%, 20px);
   z-index: 200;
   background: var(--ink);
-  color: #f8f2e3;
+  color: #f2efdf;
   font-size: 13px;
   padding: 9px 16px;
   border-radius: 99px;
@@ -1657,4 +1657,245 @@ dialog.about .prose {
   content: "";
   position: absolute;
   inset: -8px;
+}
+
+/* ─────────────────────────────────────────────── houses view
+   A wall of names is 94,000px wide; a grid of households is not. This is the
+   view for a big screen and for a cheap phone: nothing to pan, scroll down
+   like a book. */
+
+.modes {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+}
+
+.mode {
+  border: 0;
+  background: none;
+  padding: 6px 13px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.mode.is-on {
+  background: var(--green);
+  color: #f2efdf;
+}
+
+.app.is-houses .hud,
+.app.is-houses .legend {
+  display: none;
+}
+
+.app.is-houses #viewport {
+  display: none;
+}
+
+.houses {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+
+.houses-inner {
+  max-width: 1580px;
+  margin: 0 auto;
+  padding: 18px 22px 90px;
+}
+
+.gen-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.gen-jump button {
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.gen-jump button:hover {
+  border-color: var(--green-3);
+  color: var(--ink);
+}
+
+.gen-band {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 22px 0 12px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line-soft);
+}
+
+.gen-band b {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--green);
+}
+
+.gen-band span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.house-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.house {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.house.is-line {
+  border-color: var(--gold);
+}
+
+.house-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.house-name {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+}
+
+.house-name b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.house-name small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+
+.house-name:hover b {
+  color: var(--green-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.house-count {
+  flex: none;
+  min-width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ochre) 14%, transparent);
+  color: var(--ochre);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.house-spouses {
+  margin: 7px 0 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.house-kids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--line);
+}
+
+.kid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 12.5px;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.kid:hover {
+  border-color: var(--green-3);
+  background: var(--paper-2);
+}
+
+.kid .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex: none;
+}
+
+.kid.is-dead .dot {
+  background: var(--ink-3);
+}
+
+.kid.is-placeholder {
+  border-style: dashed;
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+.houses [data-id].is-selected {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.houses .is-home {
+  background: color-mix(in srgb, var(--gold) 12%, var(--paper));
+}
+
+@media (max-width: 640px) {
+  .houses-inner {
+    padding: 12px 12px 90px;
+  }
+  .house-grid {
+    grid-template-columns: 1fr;
+  }
 }
