@@ -325,7 +325,7 @@ const MODE_STORE = "kapchesaniak.mode.v3";
 
 /* the build this script belongs to; compared against the meta tag in the page
    so a half-cached deploy can say so instead of drawing nothing */
-const APP_VERSION = "20261226-1756";
+const APP_VERSION = "20261226-1759";
 
 function genWord(g) {
   return `G${g + 1}`;
@@ -693,6 +693,31 @@ function renderStage() {
     })
     .join("");
 
+  /* brass knuckles where a line turns, and a knot at the middle of a marriage.
+     Printed family charts have always had these; they are what stops a web of
+     1.5px lines from looking like a wireframe. */
+  const seg = (d) => {
+    const m = /^M\s*(-?[\d.]+)\s+(-?[\d.]+)\s*L\s*(-?[\d.]+)\s+(-?[\d.]+)/.exec(d || "");
+    return m ? [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])] : null;
+  };
+  const knuckles = new Map();
+  const knots = [];
+  for (const e of edges) {
+    const g = seg(e.d);
+    if (!g) continue;
+    const [x1, y1, x2, y2] = g;
+    if (e.kind === "drop") knuckles.set(`${x2 | 0},${y2 | 0}`, [x2, y2]);
+    else if (e.kind === "sib") knuckles.set(`${x1 | 0},${y1 | 0}`, [x1, y1]);
+    else if (e.kind === "union" && Math.abs(y1 - y2) < 0.5 && Math.abs(x1 - x2) > 24) {
+      knots.push([(x1 + x2) / 2, y1]);
+    }
+  }
+  const ornaments = `${[...knuckles.values()]
+    .map(([x, y]) => `<circle class="joint" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.3" />`)
+    .join("")}${knots
+    .map(([x, y]) => `<circle class="knot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" />`)
+    .join("")}`;
+
   const depths = [...new Set(nodes.map((n) => n.depth))].sort((a, b) => a - b);
   const labels = depths
     .map((d) => {
@@ -716,7 +741,7 @@ function renderStage() {
     )
     .join("");
 
-  stage.innerHTML = `${bands}<svg class="links" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">${paths}</svg>${labels}${cards
+  stage.innerHTML = `${bands}<svg class="links" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">${paths}${ornaments}</svg>${labels}${cards
     .map(cardHTML)
     .join("")}`;
 }
@@ -806,8 +831,12 @@ const viewport = $("#viewport");
 
 function applyView() {
   const { x, y, k } = state.view;
-  $("#stage").style.transform = `translate3d(${x}px, ${y}px, 0) scale(${k})`;
+  const stage = $("#stage");
+  stage.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${k})`;
   $("#zoom-readout").textContent = Math.round(k * 100) + "%";
+  /* read from the far side: a face and a place are noise at 50%, a name is not */
+  stage.classList.toggle("is-far", k < 0.62);
+  stage.classList.toggle("is-huge", k >= 1.35);
 }
 
 function fitView(padding = 56) {
