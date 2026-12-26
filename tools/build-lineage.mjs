@@ -200,7 +200,6 @@ ROOT.kids[0].wives = [
           p("Kobot Chematig[?]", { g: "f", page: "p13" }),
           p("Chelel", { page: "p13" }),
           p("Kiptanui arap Maritim[?]", { page: "p13" }),
-          p("Kipkor arap Rugut", { page: "p13" }),
         ],
       ),
       p("Kimugun", {
@@ -208,7 +207,7 @@ ROOT.kids[0].wives = [
         note:
           "Listed here as a son of Kiboror. A different man, 'Kimugun arap Kirwa', appears on page 12 as a son of Kimanyo — kept separate rather than merged.",
       }),
-      p("Kobot Chebichir[?]", {
+      p("Kobot Chebichy[?]", {
         g: "f",
         page: "p13",
         note: "Her page is headed but left blank: “1) — 2) —”. A known unknown.",
@@ -350,18 +349,18 @@ kipet.wives = [
           "Written 'Barkudel' on p13 and 'Barkewei' on p26 — the same man. Two wives. His house is at Kipkenyo.",
       }, []),
       p("Kipkorit[?] arap Mugun[?]", { page: "p13" }),
-      p("Kobot Cheburendi[?]", { g: "f", page: "p13" }),
+      p("Kobot Chebutindoi[?]", { g: "f", page: "p13" }),
       p("Sani[?] arap Sang", { page: "p13" }),
-      p("Petro Kipkebir[?] Bett", {
+      p("Petro Kipleting Bett", {
         page: "p27",
         place: "Kipkenyo",
-        note: "Written 'Kipkebir' on p13 and 'Kipleting' on p27 — the same man. House at Kipkenyo.",
+        note: "Written 'Petro Kipleting arap Bett' on both p13 and p27. House at Kipkenyo.",
       }, []),
       p("Kobot Chepsiror[?]", { g: "f", page: "p13" }),
-      p("Malakwen Singoei[?] Bett", {
+      p("Malakwen Singoei Bett", {
         page: "p28",
         place: "Kiboror",
-        note: "Written 'arap Sirgoei' on p13 and 'Singoei' on p28. Two wives; twenty-seven children between them.",
+        note: "Written 'arap Singoei' on both p13 and p28. Two wives; twenty-seven children between them.",
       }, []),
       p("Dorcas Cherop", { g: "f", page: "p13" }),
       p("Arap Kogo", { page: "p13", late: true }),
@@ -382,13 +381,13 @@ kiprugut.wives = [
     "Chebungei",
     { page: "p19", note: "First wife of Kiprugut (Petro)." },
     [
-      p("Salome Chepchering Lagat", { g: "f", page: "p19" }),
+      p("Salome Chepkerine Lagat", { g: "f", page: "p19" }),
       p("Alice", { g: "f", page: "p19", note: "Surname not recorded." }),
       p("Emily Chesang", { g: "f", page: "p19" }),
-      p("Dorcas Chepkinyer", { g: "f", page: "p19" }),
+      p("Dorcas Chepkinyor", { g: "f", page: "p19" }),
     ],
   ),
-  w("Taproroi[?]", {
+  w("Tapsiroroi[?]", {
     page: "p19",
     note: "Second wife. Written: “10 yrs no issues” — ten years, no children.",
   }),
@@ -409,7 +408,7 @@ kiprugut.wives = [
         note: "Wife: Pauline Kosut (1952–202?).",
       }, []),
       p("Jacinta Choge", { g: "f", page: "p20" }),
-      p("Georgina Chepkoir", { g: "f", page: "p20" }),
+      p("Georgina Chepkorir", { g: "f", page: "p19" }),
       p("Peter Kimutai Rugut", { page: "p20" }),
       p("Dinah Chebosukul", { g: "f", page: "p20" }),
     ],
@@ -546,13 +545,13 @@ kiptooBett.wives = [
 const petroBett = ROOT.kids[0].wives[2].kids[3].wives[0].kids[4];
 petroBett.wives = [
   w("Salome Cheruto", { page: "p27" }, [
-    p("Julia Singh[?]", { g: "f", page: "p27" }),
-    p("Philip Koting", { page: "p27", born: 1958, died: 2021, note: "2/8/1958 – 19/12/2021." }),
-    p("Leah Tanui", { g: "f", page: "p27" }),
+    p("Julia Simatei", { g: "f", page: "p27" }),
+    p("Philip Letting", { page: "p27", born: 1958, note: "2/8/1958 – 16/12/2024[?]. The death date sits in a crowded hand; it reads 16/12/2024 but may be 19/12/2021. Awaiting the family's word." }),
+    p("Loah Tanui", { g: "f", page: "p27" }),
     p("Daniel Rotich", { page: "p27" }),
-    p("Dinah Koting", { g: "f", page: "p27" }),
-    p("Abel Koting", { page: "p27", late: true }),
-    p("Emily Chepngetich", { g: "f", page: "p27" }),
+    p("Dinah Letting", { g: "f", page: "p27" }),
+    p("Abel Letting", { page: "p27", late: true }),
+    p("Emily Chepkwiyot", { g: "f", page: "p27" }),
     p("Martha Chelimo", { g: "f", page: "p27" }),
     p("Helen Serem", { g: "f", page: "p27" }),
   ]),
@@ -562,35 +561,35 @@ petroBett.wives = [
 const malakwen = ROOT.kids[0].wives[2].kids[3].wives[0].kids[6];
 malakwen.wives = [
   w("Jane Singoei", { page: "p28", note: "Written '(Esilings?)' after her name." }, [
-    p("Esther Temutai", { g: "f", page: "p29" }),
-    p("Christine Chebaskwony", { g: "f", page: "p29" }),
-    p("Sarah Kibi", { g: "f", page: "p29" }),
-    p("Joseph Cheruiyot", { page: "p29" }),
-    p("Eluid[?] Chepkwony", { page: "p29" }),
-    p("Rose Chemwor", { g: "f", page: "p29" }),
-    p("Shadrack Chepkwony", { page: "p29" }),
-    p("Meshack Chepkwony", { page: "p29" }),
-    p("Silah Bett", { page: "p29" }),
-    p("Peter Kiprop", { page: "p29" }),
-    p("Job Kimurgor", { page: "p29" }),
-    p("Sepketer Bori", { page: "p29" }),
-    p("Jerotich", { g: "f", page: "p29" }),
+    p("Esther Temutai", { g: "f", page: "p28" }),
+    p("Christine Chebaskwony", { g: "f", page: "p28" }),
+    p("Sarah Kilel", { g: "f", page: "p28" }),
+    p("Joseph Cheruiyot", { page: "p28" }),
+    p("Elud[?] Chepkwony", { page: "p28" }),
+    p("Rosy Chemwor", { g: "f", page: "p28" }),
+    p("Shadrack Chepkwony", { page: "p28" }),
+    p("Meshack Chepkwony", { page: "p28" }),
+    p("Silah Bett", { page: "p28" }),
+    p("Peter Kiprop", { page: "p28" }),
+    p("Job Kimurgor", { page: "p28" }),
+    p("Jepketer Bore", { page: "p28" }),
+    p("Jerotich", { g: "f", page: "p28" }),
   ]),
   w("Rebeca Singoei", { page: "p28" }, [
-    p("Elizabeth Mitei", { g: "f", page: "p29" }),
-    p("Daudi Kosgei", { page: "p29", note: "Written 'Mwalimu' — teacher." }),
-    p("Lydia Chepkoreya", { g: "f", page: "p29" }),
-    p("Philemon Singoei", { page: "p29" }),
-    p("Ben Kosgei", { page: "p29" }),
-    p("Isaac Kosgei", { page: "p29" }),
-    p("Henry Cheruiyot", { page: "p29" }),
-    p("Selina Naibei", { g: "f", page: "p29" }),
-    p("Emily Singoei", { g: "f", page: "p29" }),
-    p("Samuel Too", { page: "p29" }),
-    p("John Kosgei", { page: "p29" }),
-    p("Sosthene Cheruiyot", { page: "p29" }),
-    p("Ezekiel Kanus", { page: "p29" }),
-    p("Peres Bett", { page: "p29" }),
+    p("Elizabeth Mitei", { g: "f", page: "p28" }),
+    p("Daudi Kosgei", { page: "p28", note: "Written 'Mwalimu' — teacher." }),
+    p("Lydia Chepkoiya[?]", { g: "f", page: "p28" }),
+    p("Philemon Singoei", { page: "p28" }),
+    p("Ben Kosgei", { page: "p28" }),
+    p("Isaac Kosgei", { page: "p28" }),
+    p("Henry Cheruiyot", { page: "p28" }),
+    p("Selina Naibei", { g: "f", page: "p28" }),
+    p("Emily Singoei", { g: "f", page: "p28" }),
+    p("Samwel Too", { page: "p28" }),
+    p("John Kosgei", { page: "p28" }),
+    p("Sosthen Cheruiyot", { page: "p28" }),
+    p("Ezekiel Kanus", { page: "p28" }),
+    p("Peres Bett", { page: "p28" }),
   ]),
 ];
 
@@ -598,17 +597,17 @@ malakwen.wives = [
 const gabi = ROOT.kids[0].wives[2].kids[3].wives[0].kids[9];
 gabi.wives = [
   w("Lydia Sang", { page: "p27" }, [
-    p("Kiprugut Reuben Sang", { page: "p27" }),
-    p("Susank Cheruto Rutich[?]", { g: "f", page: "p27" }),
+    p("Kiprugut Kebenei Sang", { page: "p27" }),
+    p("Susana Cheruto Rutich[?]", { g: "f", page: "p27" }),
   ]),
-  w("Hellen Sang", { page: "p27" }, [
+  w("Hellena Sang", { page: "p27" }, [
     p("Chebet Sang", { g: "f", page: "p27" }),
     p("Kibungei Sang", { page: "p27" }),
   ]),
   w("Eunice Sang", { page: "p27" }, [
     p("Kipchumba Sang Nicholas", { page: "p27" }),
     p("Kipkoech Sang Cornelius", { page: "p27" }),
-    p("Musa Chebet Sang", { page: "p27" }),
+    p("Milka Chebet Sang", { page: "p27" }),
   ]),
 ];
 
@@ -645,7 +644,7 @@ const kiberen = p(
   {
     page: "p02-03",
     note:
-      "Not among the fifteen children listed for Kiprugut (p19–20), but recorded as 'arap Rugut' on a page that continues that family. Placed here by the patronymic — needs confirming.",
+      "Recorded twice in the book: in the Rugut house list (feb p2–3) and among the children of Arap Boror (feb p13, reread at 8×). Treated as one man and hung from Arap Boror, who is a son of Kiboror — so Kiberen is a great-grandson of Kiboror's line, not a son of Kiprugut. If the family says he was Kiprugut's son, one line in the builder moves the whole household.",
   },
   [],
 );
@@ -662,7 +661,6 @@ kiberen.wives = [
     p("Magret Cheburombor[?]", { g: "f", page: "p02-03" }),
   ]),
 ];
-kiprugut.kids.push(kiberen);
 
 
 /* ══════════════════════════════════════════════════════════════════════════════
@@ -684,6 +682,9 @@ const at = (name) => {
   if (!node) throw new Error(`build-lineage: no such person in the tree — "${name}"`);
   return node;
 };
+
+/* Kiberen arap Rugut belongs to Arap Boror's household, not Kiprugut's (feb p13). */
+index.get(cleanName("Arap Boror Agui LelachKwo[?]")).kids.push(kiberen);
 
 /* mar p1 · MUKUNDOI RESIDENTS — Kibet Boror's second son, written in full at last */
 at("Kipkorit arap Mugun").place = "Mukundoi";
@@ -793,11 +794,11 @@ at("Jonathan Malakwen Rugut").wives = [
    Each daughter is already a child of Kiprugut; here she gets her husband (named
    only as "married to X" on the page) and her own children. */
 
-at("Salome Chepchering Lagat").place = "Chepkorgaiye";
-at("Salome Chepchering Lagat").partner = "Lagat";
-at("Salome Chepchering Lagat").partnerNote =
+at("Salome Chepkerine Lagat").place = "Chepkorgaiye";
+at("Salome Chepkerine Lagat").partner = "Lagat";
+at("Salome Chepkerine Lagat").partnerNote =
   "Married in. The page writes her as 'Salome Chepkerine Lagat (Chebaskwony)' with residence at Chepkorgaiye.";
-at("Salome Chepchering Lagat").kids = [
+at("Salome Chepkerine Lagat").kids = [
   p("Kiprotich", { page: "mar p6", late: true }),
   p("Priscillah Chesimo", { g: "f", page: "mar p6" }),
   p("Philimon Kiplimo", { page: "mar p6" }),
@@ -826,10 +827,10 @@ at("Emily Chesang").kids = [
   p("Kiptoo", { page: "mar p6" }),
 ];
 
-at("Dorcas Chepkinyer").partner = "Arap Misoi";
-at("Dorcas Chepkinyer").partnerNote =
+at("Dorcas Chepkinyor").partner = "Arap Misoi";
+at("Dorcas Chepkinyor").partnerNote =
   "Recorded as 'married to Arap Misoi' — that is 'son of Misoi', so his own name is not written.";
-at("Dorcas Chepkinyer").kids = [
+at("Dorcas Chepkinyor").kids = [
   p("Kiprotich", { page: "mar p6" }),
   p("Nulah", { g: "f", page: "mar p6" }),
   p("Chepkemboi", { g: "f", page: "mar p6" }),
@@ -889,9 +890,9 @@ at("Jacinta Choge").kids = [
   p("Susan Surian[?]", { g: "f", page: "mar p9" }),
 ];
 
-at("Georgina Chepkoir").note =
+at("Georgina Chepkorir").note =
   "Written 'Georgina Chepkorir sister' on mar p9 — the word 'sister' is on the page and its meaning is not certain.";
-at("Georgina Chepkoir").kids = [
+at("Georgina Chepkorir").kids = [
   p("Chebulei", { g: "f", page: "mar p9" }),
   p("Kibet", { page: "mar p9" }),
   p("Kilele", { page: "mar p9" }),
@@ -1164,6 +1165,46 @@ for (const m of marriedOut) {
 }
 
 /* ─────────────────────────────────────────────────────────────────── meta */
+/* ── names corrected on 26 Dec 2026, re-reading the photographs at 8× ─────────
+   A link shared before the correction must still resolve, so every old id is kept
+   here as a redirect. The build refuses to run if a target is missing or a source
+   still exists — a silent typo in this table would be worse than no table. */
+const RENAMED = {
+  "kipkor-arap-rugut": "kiberen-arap-rugut",
+  "kobot-chebichir": "kobot-chebichy",
+  "kobot-cheburendi": "kobot-chebutindoi",
+  "petro-kipkebir-bett": "petro-kipleting-bett",
+  "julia-singh": "julia-simatei",
+  "philip-koting-1958": "philip-letting-1958",
+  "leah-tanui": "loah-tanui",
+  "dinah-koting": "dinah-letting",
+  "abel-koting": "abel-letting",
+  "emily-chepngetich": "emily-chepkwiyot",
+  "kiprugut-reuben-sang": "kiprugut-kebenei-sang",
+  "susank-cheruto-rutich": "susana-cheruto-rutich",
+  "hellen-sang": "hellena-sang",
+  "musa-chebet-sang": "milka-chebet-sang",
+  "sarah-kibi": "sarah-kilel",
+  "rose-chemwor": "rosy-chemwor",
+  "sepketer-bori": "jepketer-bore",
+  "samuel-too": "samwel-too",
+  "sosthene-cheruiyot": "sosthen-cheruiyot",
+  "eluid-chepkwony": "elud-chepkwony",
+  "lydia-chepkoreya": "lydia-chepkoiya",
+  "salome-chepchering-lagat": "salome-chepkerine-lagat",
+  "dorcas-chepkinyer": "dorcas-chepkinyor",
+  "taproroi": "tapsiroroi",
+  "georgina-chepkoir": "georgina-chepkorir",
+};
+
+{
+  const ids = new Set(people.map((x) => x.id));
+  for (const [from, to] of Object.entries(RENAMED)) {
+    if (!ids.has(to)) throw new Error(`redirect target not found: ${from} -> ${to}`);
+    if (ids.has(from)) throw new Error(`redirect source still exists: ${from}`);
+  }
+}
+
 const data = {
   meta: {
     title: "Kapchesaniak Family Lineage",
@@ -1182,6 +1223,8 @@ const data = {
     source: "2020 notebook, pages 8–29 (see records/)",
     noteShort: `From Chesaniak Kogo (17th century) to the children of today — ${people.length} people read out of one notebook.`,
     unplaced: UNPLACED,
+    /* old ids of renamed people — the site answers to them so shared links keep working */
+    redirects: RENAMED,
   },
   people,
 };
