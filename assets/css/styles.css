@@ -1698,33 +1698,33 @@ dialog.about .prose {
   display: none;
 }
 
-/* ── the tree view: an indented descendant chart ──────────────────────────
-   Nested boxes with a left rule are the honest way to draw a descendant
-   tree: the trunk is the rule, every house folds, and 481 names read as one
-   long page instead of an 85,000px row. */
+/* ── the tree view: a bracket chart ───────────────────────────────────────
+   Boxes for people, generations as columns, elbow connectors between them —
+   the shape everyone recognises as a family tree. Columns stack vertically,
+   so 481 people is a tall page you scroll, never an 85,000px row. */
 
 .tree {
   position: absolute;
   inset: 0;
-  overflow-y: auto;
+  overflow: auto;
   overscroll-behavior: contain;
   background: var(--paper);
 }
 
 .tree-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 22px 100px;
+  padding: 0 0 100px;
+  min-width: max-content;
 }
 
 .tree-tools {
   position: sticky;
+  left: 0;
   top: 0;
-  z-index: 4;
+  z-index: 6;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 0 10px;
+  padding: 12px 22px 10px;
   background: color-mix(in srgb, var(--paper) 92%, transparent);
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--line-soft);
@@ -1736,127 +1736,151 @@ dialog.about .prose {
   color: var(--ink-3);
 }
 
-.tree-body {
-  padding-top: 8px;
+.chart {
+  position: relative;
+  margin: 0 auto;
 }
 
-.tkids {
-  margin-left: 11px;
-  padding-left: 15px;
-  border-left: 1px solid var(--line);
+.chart-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  pointer-events: none;
 }
 
-.trow {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 3px 8px 3px 2px;
-  border-radius: 8px;
-}
-
-.trow:hover {
-  background: color-mix(in srgb, var(--green) 5%, transparent);
-}
-
-.trow.is-selected {
-  background: color-mix(in srgb, var(--gold) 18%, transparent);
-}
-
-.tfold {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: none;
+.chart-head span {
+  position: absolute;
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--ink-3);
-  font-size: 11px;
-  cursor: pointer;
-  border-radius: 5px;
-  transform: translateY(2px);
+  white-space: nowrap;
 }
 
-.tfold:hover {
-  background: color-mix(in srgb, var(--green) 10%, transparent);
+.chart-head span b {
   color: var(--green);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
 }
 
-.tfold.is-empty {
-  cursor: default;
-  opacity: 0;
+.chart-links {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
 }
 
-.tname {
-  border: 0;
-  background: none;
-  padding: 0;
-  font-family: var(--serif);
-  font-size: 15.5px;
-  color: var(--ink);
+.chart-links path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.4;
+}
+
+.chart-links path.on-line {
+  stroke: var(--gold);
+  stroke-width: 2;
+}
+
+.cbox {
+  position: absolute;
+  width: 176px;
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green-3);
+  border-radius: 9px;
+  background: var(--paper-2);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
   text-align: left;
-}
-
-.tname:hover {
-  color: var(--green-2);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.trow.is-dead .tname {
-  color: var(--ink-2);
-}
-
-.tdesc {
-  font-size: 11.5px;
-  color: var(--ink-3);
-}
-
-.tdesc .gpill {
-  display: inline-block;
-  padding: 1px 6px;
-  margin-right: 4px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--green) 9%, transparent);
-  color: var(--green-2);
-  font-size: 10.5px;
-  letter-spacing: 0.02em;
-}
-
-.trow.is-home .tname::after {
-  content: "home";
-  margin-left: 7px;
-  padding: 1px 6px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--gold) 22%, transparent);
-  color: #6d4a10;
-  font-family: var(--sans);
-  font-size: 9.5px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  vertical-align: 1px;
-}
-
-.tsp {
-  font-size: 11.5px;
-  color: var(--ink-2);
-}
-
-.tsp button {
-  border: 1px solid var(--line);
-  background: var(--paper-2);
-  border-radius: 6px;
-  padding: 0 6px;
   font: inherit;
-  font-size: 11px;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.cbox:hover {
+  border-color: var(--green-3);
+  background: #fff;
+}
+
+/* Kalenjin names run to three words: let them wrap to two lines rather
+   than truncate the part that tells people apart */
+.cbox .nm {
+  font-family: var(--serif);
+  font-size: 12.5px;
+  line-height: 1.13;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+
+.cbox .mt {
+  font-size: 9.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cbox.is-dead {
+  border-left-color: var(--ink-3);
+}
+
+.cbox.is-provisional .nm::after {
+  content: " ?";
+  color: var(--ochre);
+}
+
+.cbox.is-home {
+  border-left-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 10%, var(--paper-2));
+}
+
+.cbox.is-selected {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  z-index: 2;
+}
+
+.cbox.is-on-line {
+  border-left-color: var(--gold);
+}
+
+.cbox .fold {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
   color: var(--ink-2);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
 
-.tsp button:hover {
+.cbox .fold:hover {
   border-color: var(--green-3);
-  color: var(--ink);
+  color: var(--green);
+  background: #fff;
+}
+
+.cbox .fold.is-open {
+  background: var(--green);
+  border-color: var(--green);
+  color: #f2efdf;
 }
 
 @media (max-width: 640px) {
