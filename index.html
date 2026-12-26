@@ -49,6 +49,11 @@
           </div>
 
           <div class="tools">
+            <div class="modes" role="group" aria-label="How to read the tree">
+              <button type="button" class="mode is-on" id="mode-houses" aria-pressed="true" title="One block per household — nothing to pan">Houses</button>
+              <button type="button" class="mode" id="mode-map" aria-pressed="false" title="The whole canvas — drag and zoom">Map</button>
+            </div>
+
             <label class="field">
               <span>Dialect</span>
               <select id="dialect" aria-label="Kalenjin dialect"></select>
@@ -91,6 +96,10 @@
         <div class="viewport" id="viewport" tabindex="0" aria-label="Family tree canvas. Drag to pan, scroll to zoom.">
           <div class="stage" id="stage"></div>
         </div>
+
+        <section class="houses" id="houses" aria-label="Households, generation by generation">
+          <div class="houses-inner" id="houses-inner"></div>
+        </section>
 
         <div class="hud" id="hud">
           <div class="hud-group">
