@@ -31,7 +31,7 @@ const state = {
   localCopyIgnored: 0,
   localExtras: [],
   fromCache: false,
-  mode: "tree",
+  mode: "map",
   treeFolded: new Set(),
   treeDefaultDone: false,
   chartScrolled: false,
@@ -321,11 +321,11 @@ function renderHeader() {
 
 /* v2: the keyboard changed shape, so a preference stored against the old
    two-view switch must not keep someone stuck on Houses */
-const MODE_STORE = "kapchesaniak.mode.v2";
+const MODE_STORE = "kapchesaniak.mode.v3";
 
 /* the build this script belongs to; compared against the meta tag in the page
    so a half-cached deploy can say so instead of drawing nothing */
-const APP_VERSION = "20261226-1725";
+const APP_VERSION = "20261226-1756";
 
 function genWord(g) {
   return `G${g + 1}`;
@@ -464,7 +464,7 @@ const MODES = ["tree", "houses", "map"];
 const TREE_FOLD_DEPTH = 3; /* fold from G4 down, open a house to read it */
 
 function setMode(mode, { persist = true } = {}) {
-  state.mode = MODES.includes(mode) ? mode : "tree";
+  state.mode = MODES.includes(mode) ? mode : "map";
   const isTree = state.mode === "tree";
   const isHouses = state.mode === "houses";
   $("#app").classList.toggle("is-tree", isTree);
@@ -705,7 +705,18 @@ function renderStage() {
     })
     .join("");
 
-  stage.innerHTML = `<svg class="links" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">${paths}</svg>${labels}${cards
+  /* a soft band behind every generation: the canvas stops being a field of
+     floating cards and starts reading as layers of a family */
+  const bands = depths
+    .map(
+      (d) =>
+        `<div class="gen-band-canvas ${d % 2 ? "is-odd" : "is-even"}" style="top:${
+          GEOM.pad + d * GEOM.rowPitch - 18
+        }px;height:${GEOM.cardH + 36}px"></div>`,
+    )
+    .join("");
+
+  stage.innerHTML = `${bands}<svg class="links" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">${paths}</svg>${labels}${cards
     .map(cardHTML)
     .join("")}`;
 }
@@ -2143,13 +2154,29 @@ async function boot() {
   if (wanted && state.model.byId.has(wanted)) {
     select(wanted, { focus: true, hash: false });
   } else {
-    select(rootId, { hash: false, spotlight: false });
+    /* no panel over the canvas on arrival — the tree is the thing to look at */
+    state.selectedId = null;
+    state.spotlight = false;
+    closeDrawer();
+    applySelection();
   }
 
+  /* the opening view: every generation row on screen at once, anchored on the
+     ancestress. Fitting the whole canvas would mean 2% zoom; dropping straight
+     onto one card hides the shape. This shows five bands and a place to start. */
   const r = viewport.getBoundingClientRect();
-  const fitK = Math.min((r.width - 56) / state.out.width, (r.height - 56) / state.out.height, 1);
-  if (fitK > 0.55) fitView();
-  else focusCard(rootId, 0.95);
+  if (r.width > 320) {
+    const byHeight = (r.height - 96) / state.out.height;
+    const k = Math.max(0.4, Math.min(1, byHeight));
+    const anchorId = state.selectedId || state.homeId || rootId;
+    const anchor = state.out.cards.find((c) => c.id === anchorId) || state.out.cards[0];
+    state.view.k = k;
+    state.view.x = 26 - (anchor ? anchor.x : 0) * k;
+    state.view.y = Math.max(18, (r.height - state.out.height * k) / 2);
+    applyView();
+  } else {
+    fitView();
+  }
 
   const ro = new ResizeObserver(() => applyView());
   ro.observe(viewport);

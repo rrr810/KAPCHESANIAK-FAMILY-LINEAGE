@@ -30,7 +30,6 @@ const indexPath = path.join(root, "index.html");
 const appPath = path.join(root, "assets/js/app.js");
 
 let html = fs.readFileSync(indexPath, "utf8");
-const before = html;
 
 html = html.replace(
   /<link rel="stylesheet" href="assets\/css\/styles\.css(?:\?v=[^"]*)?" \/>/,
@@ -53,7 +52,11 @@ if (!/name="app-version"/.test(html)) {
   );
 }
 
-if (html === before) throw new Error("index.html was not changed — the anchors moved");
+/* re-running inside the same minute is legitimate: the stamp is minute-granular,
+   so compare the shape of the result, not the bytes */
+if (!html.includes(`styles.css?v=${stamp}"`) || !html.includes(`app.js?v=${stamp}"`)) {
+  throw new Error("index.html was not stamped — the anchors moved");
+}
 fs.writeFileSync(indexPath, html);
 
 let app = fs.readFileSync(appPath, "utf8");
