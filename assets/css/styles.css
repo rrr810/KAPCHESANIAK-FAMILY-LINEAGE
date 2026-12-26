@@ -2258,3 +2258,179 @@ dialog.about .prose {
 .hud .btn {
   border-radius: 9px;
 }
+
+/* ═════════════════════════════════ the canvas, dressed — second pass
+   The first pass gave it paper and bands. This pass gives it the things a
+   printed chart has and a webpage usually does not: knuckles where a line
+   turns, a brass knot at every marriage, a lit edge on every card, and type
+   that stays legible when you are looking at five generations at once. */
+
+/* a brass knuckle sits wherever a connector bends, a knot at every marriage */
+.links .joint {
+  fill: color-mix(in srgb, var(--green-3) 55%, var(--paper-2));
+  stroke: none;
+}
+
+.links .knot {
+  fill: var(--gold);
+  stroke: #fffdf8;
+  stroke-width: 1.4;
+  paint-order: stroke;
+}
+
+.stage.dimmed .links .joint,
+.stage.dimmed .links .knot {
+  opacity: 0.35;
+}
+
+/* ── reading from far away: keep the name, drop the trimmings ───────────── */
+.stage.is-far .card-body {
+  flex: 1;
+  align-items: center;
+  padding: 10px 13px 4px 16px;
+}
+
+/* the name takes the middle of the card instead of hanging off the top */
+.stage.is-far .c-lines {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+}
+
+.stage.is-far .avatar {
+  display: none;
+}
+
+.stage.is-far .c-name {
+  -webkit-line-clamp: 3;
+  font-size: 17px;
+  line-height: 1.22;
+}
+
+.stage.is-far .c-sub {
+  display: none;
+}
+
+.stage.is-far .kin-chip {
+  font-size: 9.5px;
+  padding: 1px 5px;
+}
+
+.stage.is-far .card {
+  border-radius: 11px;
+}
+
+.stage.is-far .card::before {
+  width: 4px;
+}
+
+.stage.is-far .c-foot {
+  padding-bottom: 8px;
+}
+
+.stage.is-far .years {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+/* ── right up close, the card earns its details ─────────────────────────── */
+.stage.is-huge .card {
+  border-radius: 16px;
+}
+
+.stage.is-huge .c-name {
+  font-size: 16px;
+}
+
+.stage.is-huge .c-sub {
+  font-size: 12px;
+}
+
+.stage.is-huge .avatar {
+  width: 46px;
+  height: 46px;
+  font-size: 16px;
+}
+
+/* ── the card itself: a lit top edge, a deeper foot, a real lift ────────── */
+.card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 1px rgba(20, 36, 29, 0.06),
+    0 4px 12px rgba(20, 36, 29, 0.055);
+}
+
+.card:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 4px rgba(20, 36, 29, 0.07),
+    0 16px 30px rgba(20, 36, 29, 0.12);
+}
+
+.card.is-selected {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 2px var(--green),
+    0 0 0 5px color-mix(in srgb, var(--gold) 30%, transparent),
+    0 18px 34px rgba(18, 54, 42, 0.2);
+}
+
+.card.is-home {
+  border-color: color-mix(in srgb, var(--gold) 62%, var(--line));
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 0 2px color-mix(in srgb, var(--gold) 34%, transparent),
+    0 6px 16px rgba(192, 138, 46, 0.16);
+}
+
+/* the name gets the weight, the place stays a footnote */
+.c-name {
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.c-sub {
+  color: color-mix(in srgb, var(--ink-3) 88%, var(--line));
+}
+
+.c-foot {
+  border-top-color: color-mix(in srgb, var(--line) 45%, transparent);
+}
+
+/* the marriage chip: a small brass pill, not a tag */
+.kin-chip {
+  border: 1px solid color-mix(in srgb, var(--ochre) 26%, transparent);
+  border-radius: 99px;
+  padding: 1px 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* ── the table the paper sits on: light falls, edges fall away ───────────── */
+.viewport {
+  box-shadow:
+    inset 0 0 160px rgba(20, 36, 29, 0.06),
+    inset 0 26px 44px -32px rgba(20, 36, 29, 0.14);
+}
+
+/* ── the bands get an edge, so a generation reads as a shelf ─────────────── */
+.gen-band-canvas {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(20, 36, 29, 0.035);
+}
+
+/* ── the generation plates: brass, and they hang off a hairline ──────────── */
+.gen-label {
+  border-left: 3px solid color-mix(in srgb, var(--ochre) 72%, var(--line));
+  padding-left: 10px;
+}
+
+.gen-label b {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.gen-label span {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
