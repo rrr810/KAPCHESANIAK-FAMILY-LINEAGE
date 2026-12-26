@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kapchesaniak Family Lineage · Oret ab Kapchesaniak</title>
+    <meta
+      name="description"
+      content="A living family tree of the Kapchesaniak lineage, with Kalenjin kinship words, birth-name meanings and clan notes."
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f3d33'/><path d='M16 6v20M16 12h-7M16 12h7M16 19h-5M16 19h5' stroke='%23e8d3a9' stroke-width='2.2' stroke-linecap='round'/></svg>" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <!-- ─────────────────────────────────────────────── header -->
+      <header class="topbar">
+        <div class="banner">
+          <img class="banner-img" src="assets/img/hero.jpg" alt="" aria-hidden="true" />
+          <div class="banner-veil"></div>
+          <div class="banner-text">
+            <p class="eyebrow" id="meta-subtitle">Oret ab Kapchesaniak</p>
+            <h1 id="meta-title">Kapchesaniak Family Lineage</h1>
+            <p class="banner-note" id="banner-note">
+              <span class="dot"></span> Seven generations, one homestead.
+            </p>
+          </div>
+          <dl class="banner-stats" id="banner-stats"></dl>
+        </div>
+
+        <div class="toolstrip">
+          <div class="search" role="search">
+            <svg viewBox="0 0 20 20" aria-hidden="true" class="icon">
+              <circle cx="8.5" cy="8.5" r="5.2" />
+              <path d="M12.6 12.6 17 17" />
+            </svg>
+            <input
+              id="search"
+              type="search"
+              placeholder="Search a name, place, clan…"
+              autocomplete="off"
+              aria-label="Search the lineage"
+            />
+            <kbd>/</kbd>
+            <ul class="results" id="results" hidden></ul>
+          </div>
+
+          <div class="tools">
+            <label class="field">
+              <span>Dialect</span>
+              <select id="dialect" aria-label="Kalenjin dialect"></select>
+            </label>
+
+            <label class="switch" title="Show Kalenjin kinship words on every card">
+              <input type="checkbox" id="kal-toggle" />
+              <span class="track"><span class="thumb"></span></span>
+              <span class="switch-label">Kalenjin words</span>
+            </label>
+
+            <button class="btn ghost" id="btn-glossary" type="button">Glossary</button>
+            <button class="btn ghost" id="btn-poster" type="button">Poster</button>
+            <div class="menu">
+              <button class="btn ghost" id="btn-more" type="button" aria-haspopup="true" aria-expanded="false">
+                More
+                <svg viewBox="0 0 10 6" class="caret" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+              </button>
+              <ul class="menu-list" id="more-menu" hidden>
+                <li><button type="button" data-act="export">Export JSON</button></li>
+                <li><button type="button" data-act="import">Import JSON…</button></li>
+                <li><button type="button" data-act="svg">Download tree (SVG)</button></li>
+                <li><button type="button" data-act="reset">Reset to published file</button></li>
+                <li><button type="button" data-act="about">About this build</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="sample-ribbon" id="sample-ribbon" hidden>
+          <strong>Sample lineage.</strong>
+          <span
+            >These 100 people are illustrative, so you can see the shape. Open anyone → <em>Edit</em> to start typing your
+            own family, or <em>Import JSON</em> if you already have records.</span
+          >
+          <button class="mini" id="ribbon-close" type="button" aria-label="Dismiss">✕</button>
+        </div>
+      </header>
+
+      <!-- ─────────────────────────────────────────────── tree -->
+      <main class="workspace">
+        <div class="viewport" id="viewport" tabindex="0" aria-label="Family tree canvas. Drag to pan, scroll to zoom.">
+          <div class="stage" id="stage"></div>
+        </div>
+
+        <div class="hud" id="hud">
+          <div class="hud-group">
+            <button class="round" id="zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button class="zoom-readout" id="zoom-readout" type="button" title="Reset zoom">100%</button>
+            <button class="round" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button class="btn ghost small" id="zoom-fit" type="button">Fit</button>
+          </div>
+          <div class="hud-hint">drag to pan · scroll to zoom · click a person</div>
+        </div>
+
+        <div class="legend" id="legend" aria-hidden="true"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="eyebrow">Empty tree</p>
+          <h2>Begin with the eldest ancestor you can name</h2>
+          <p>One person is enough. Children, spouses and parents can be added from their panel afterwards.</p>
+          <button class="btn" id="btn-first" type="button">Add the first ancestor</button>
+        </div>
+      </main>
+
+      <!-- ─────────────────────────────────────────────── person drawer -->
+      <aside class="drawer" id="drawer" hidden aria-live="polite"></aside>
+
+      <!-- ─────────────────────────────────────────────── glossary -->
+      <dialog class="glossary" id="glossary">
+        <form method="dialog" class="glossary-head">
+          <div>
+            <p class="eyebrow">Vocabu­lary</p>
+            <h2>Kalenjin words in this tree</h2>
+          </div>
+          <button class="round" value="close" aria-label="Close">✕</button>
+        </form>
+        <div class="glossary-tabs" id="glossary-tabs">
+          <button type="button" class="tab is-on" data-tab="kin">Kinship &amp; custom</button>
+          <button type="button" class="tab" data-tab="names">Birth names</button>
+        </div>
+        <input class="glossary-search" id="glossary-search" type="search" placeholder="Search a word…" />
+        <div class="glossary-body" id="glossary-body"></div>
+        <p class="glossary-foot" id="glossary-foot"></p>
+      </dialog>
+
+      <dialog class="glossary about" id="about">
+        <form method="dialog" class="glossary-head">
+          <div>
+            <p class="eyebrow">About</p>
+            <h2>How this tree is built</h2>
+          </div>
+          <button class="round" value="close" aria-label="Close">✕</button>
+        </form>
+        <div class="prose" id="about-body"></div>
+      </dialog>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <input type="file" id="file-json" accept="application/json,.json" hidden />
+    <input type="file" id="file-photo" accept="image/*" hidden />
+
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
+</html>
