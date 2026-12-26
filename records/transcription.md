@@ -67,26 +67,27 @@ lineage appears to be named for a founding *grandmother* — `kaap-` + *Chesania
 
 ## p10 · Monday 10 February 2020
 
-> **3rd wife: Tapkeron** — siblings:
+> **2nd wife: Tapkeron** — siblings:
 > 1. Kimanyo Boror
-> 2. Chepngok[?]
+> 2. Chepngok
 > 3. Maina arap Kogo
-> 4. Kipet[?] Boror
+> 4. **Kibot Boror**
 > 5. Arap Boror
-> 6. Kimugun
-> 7. Kobot Chebichir[?]
-> 8. Tapnyolei
+> 6. Kobot Chebichiny[?]
+> 7. Kimugun
+> 8. Tapnyalei *(p11 writes Tapnyolei)*
 > 9. Seroney
 
-> **3rd wife[?] / 4th wife[?]: Chebwako[?]** — siblings:
-> 1. Tabuleko[?]
-> 2. Tapkumdu[?]
-> 3. … Cheleguy
+> **3rd wife: Chebutindoi[?]** — siblings: *(her name is written twice on one line: "chebutindoi / chebotoituk")*
+> 1. Tabwoko
+> 2. Tabusombu
+> 3. Cheleguy Kiprop Chelusuy — *the p11 summary's "Kiprop Cheleguy Boror"*
 > 4. Kiprugut Boror Petro
 > 5. Kobot Cheptenges
 
-`[note]` Two wives are both labelled "3rd". One of them is the 4th. The 2nd wife is still not on any
-photographed page.
+`[note]` This page is headed **2nd wife: Tapkeron** — an earlier reading called her the third, which is how
+"two 3rd wives" got into the notes. With p8–9 and p10 together the book gives three wives in order
+(Cheptoloe, Tapkeron, Chebutindoi); the page that is **missing is the fourth wife's**.
 
 ---
 
@@ -94,18 +95,18 @@ photographed page.
 
 ### SUMMARY — DESCENDANTS OF KIBOROR
 
-1. Chemirmir Boror
+1. Chemirmir Boror *(the hand would also carry Chemirmit)*
 2. Kiprantich Boror
 3. Kimanyo Boror
 4. Chepngok[?]
 5. Maina arap Kogo
 6. Kimugun
-7. Arap Boror Agui LelachKwo[?]
-8. Kobot Chebichir[?]
+7. Arap Boror Agui Lelmokwo[?]
+8. Kobot Chebichiny[?]
 9. Tapnyolei
 10. Seroney
-11. Tabuleko[?]
-12. Tabusambu
+11. Tabwoko
+12. Tabusombu
 13. Kiprop Cheleguy Boror
 14. Kiprugut Boror Petro arap Tuga
 15. Kobot Cheptenges
@@ -1016,7 +1017,8 @@ p13), Arap Kogo (mar p1)**, and Kiboror's unnamed second wife.
 3. **Kobot** — a woman's name, or a title worn by women of a certain house? (It appears ~20 times, always
    before a woman's name.)
 4. **Kogo** — does it mark descent from Chesaniak Kogo, or is it a separate family name?
-5. Two wives are both written "3rd". Which is 2nd, and who was she? Her page seems to be missing.
+5. ~~Two wives are both written "3rd".~~ **Settled 26 Dec 2026:** p10 is headed "2nd wife: Tapkeron", so the
+   order is Cheptoloe, Tapkeron, Chebutindoi — and the missing page is the **fourth** wife's.
 6. **Kiberen arap Rugut** — p13 puts him among the children of *Arap Boror*, i.e. a grandson of Kiboror, not a
    son of Kiprugut. Only the name "arap Rugut" connects him to the Rugut line. Who was his father?
 7. **Kimugun** appears twice: a son of Kiboror (p10) and *Kimugun arap Kirwa* (p12). Two men, or one?
@@ -1079,3 +1081,13 @@ Every change below was made by re-reading the photograph at 8× (crops taken 26 
 | p28 | KIBOROR RESIDENT | KIBENES[?] RESIDENT | caption, not a person |
 | p28/p29 | children of Malakwen cited to p29 | cited to **p28** | p28 is where each name is first written |
 | p19 | "died before February 1998" | "upto Feb 1998" | the earlier gloss was inference |
+| p10 | 3rd wife Tapkeron | **2nd wife Tapkeron** | the page is headed "2nd wife" |
+| p10 | Kipet Boror | **Kibot Boror** | K-o-t, not Kipet |
+| p10 | Chebwako | **Chebutindoi** `[?]` | written twice: chebutindoi / chebotoituk |
+| p10 | Tabuleko | **Tabwoko** | both p10 and p11 agree |
+| p10 | Tapkumdu | **Tabusombu** `[?]` | second reading of the same name |
+| p10 | Tapnyolei | Tapnyalei | p10 spells it -alei, p11 -olei |
+| p11 | Arap Boror Agui LelachKwo | **Lelmokwo** `[?]` | L-e-l-m-o-k-w-o |
+| p11 | Kobot Chebichir | **Kobot Chebichiny** | as on p10 |
+| p11 | Tabuleko / Tabusambu | **Tabwoko / Tabusombu** | the summary's own spellings |
+| p10 | "the 2nd wife is missing" | the **4th** wife's page is missing | first three are on pp. 8–10 |

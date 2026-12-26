@@ -157,16 +157,9 @@ ROOT.kids[0].wives = [
       }),
     ],
   ),
-  /* second wife — the page is not in the photographed book */
-  w("[second wife — page missing]", {
-    page: "",
-    placeholder: true,
-    note:
-      "Kiboror is recorded as having four wives. The page naming the second wife was not among the photographs, so her house is empty here rather than invented.",
-  }),
   w(
     "Tapkeron",
-    { page: "p10", note: "Third wife of Kiboror." },
+    { page: "p10", note: "Second wife of Kiboror. The page is headed “2nd wife: Tapkeron: siblings” (p10, reread at 8×)." },
     [
       p(
         "Kimanyo Boror",
@@ -184,17 +177,17 @@ ROOT.kids[0].wives = [
         ],
       ),
       p(
-        "Kipet Boror",
+        "Kibot Boror",
         {
           page: "p10",
           note:
-            "Written 'Kipet Boror' here and 'Kibet Boror' on page 13, where his descendants are listed. His children are the 'arap Bett'.",
+            "Written 'Kibot Boror' here and 'Kibet Boror' on page 13, where his descendants are listed — hence the many 'arap Bett'.",
         },
         [
         ],
       ),
       p(
-        "Arap Boror Agui LelachKwo[?]",
+        "Arap Boror Agui Lelmokwo[?]",
         { page: "p13", note: "Wife: Tapkurgot[?] Kogo." },
         [
           p("Kobot Chematig[?]", { g: "f", page: "p13" }),
@@ -207,7 +200,7 @@ ROOT.kids[0].wives = [
         note:
           "Listed here as a son of Kiboror. A different man, 'Kimugun arap Kirwa', appears on page 12 as a son of Kimanyo — kept separate rather than merged.",
       }),
-      p("Kobot Chebichy[?]", {
+      p("Kobot Chebichiny[?]", {
         g: "f",
         page: "p13",
         note: "Her page is headed but left blank: “1) — 2) —”. A known unknown.",
@@ -217,16 +210,16 @@ ROOT.kids[0].wives = [
     ],
   ),
   w(
-    "Chebwako[?]",
+    "Chebutindoi[?]",
     {
       page: "p10",
       note:
-        "Written as a third wife, but Kiboror's four wives are already recorded — so this is probably the fourth. Needs confirming.",
+        "Third wife. Her name is written twice on the same line, “chebutindoi / chebotoituk” — two spellings of one name, not two women.",
     },
     [
       p(
-        "Tabuleko[?]",
-        { page: "p14", note: "Wife: Kapkoget[?]." },
+        "Tabwoko",
+        { page: "p14", note: "Wife: Kapkoget[?]. Written *Tabwoko* on both p10 and the p11 summary." },
         [
           p("Kobot Chegambu[?]", { g: "f", page: "p14" }),
           p("Kobot Kipkelgo[?]", { g: "f", page: "p14", note: "Written 'koru' after her name." }),
@@ -235,15 +228,15 @@ ROOT.kids[0].wives = [
           p("Kiplagat A.", { page: "p14", note: "Recorded as adopted." }),
         ],
       ),
-      p("Tabusambu", {
+      p("Tabusombu", {
         page: "p14",
         note:
-          "Appears in the summary on page 11 but not in the wife-lists on page 10, so her house is placed here only by elimination. Wife (or husband?): Kapchemotari[?].",
+          "Written *Tabusombu* on p10 and in the p11 summary. Wife (or husband?): Kapchemotari[?]. Her house is placed here by the page order, not by an explicit statement.",
       }, [
         p("Simon Kosu[?]", { page: "p14" }),
         p("Catherine Senge", { g: "f", page: "p14" }),
       ]),
-      p("Tapkumdu[?]", { page: "p10", note: "Read with difficulty; no descendants recorded." }),
+      p("Tabusombu[?]", { page: "p10", note: "Second reading of the same name — the p10 list and the p11 summary each write Tabusombu once, so this may be the woman above rather than a second one. Kept separate until the family says; no descendants recorded." }),
       p(
         "Kiprop Cheleguy Boror",
         { page: "p14", note: "Two wives. His children are the 'Cheluguy'." },
@@ -301,10 +294,17 @@ ROOT.kids[0].wives = [
       p("Kobot Cheptenges", { g: "f", page: "p13", note: "Nothing further recorded." }),
     ],
   ),
+  /* fourth wife — the page is not in the photographed book */
+  w("[fourth wife — page missing]", {
+    page: "",
+    placeholder: true,
+    note:
+      "Kiboror is recorded as having four wives. Pages 8–10 give the first three; the page naming the fourth was not among the photographs, so her house is empty here rather than invented.",
+  }),
 ];
 
 /* ── Kimanyo's three houses (p12) */
-ROOT.kids[0].wives[2].kids[0].wives = [
+ROOT.kids[0].wives[1].kids[0].wives = [
   w("Tabololei", { page: "p12" }, [
     p("Kaptich arap Manyo", { page: "p22", note: "Two wives. The largest of Kimanyo's houses." }, []),
     p("Kimugun arap Kirwa", {
@@ -336,7 +336,7 @@ ROOT.kids[0].wives[2].kids[0].wives = [
 ];
 
 /* ── Kubet/Kipet Boror's house — the 'arap Bett' (p13) */
-const kipet = ROOT.kids[0].wives[2].kids[3];
+const kipet = ROOT.kids[0].wives[1].kids[3];
 kipet.wives = [
   w(
     "Tameresei Kogo[?]",
@@ -375,7 +375,7 @@ kipet.wives = [
 ];
 
 /* ── Kiprugut Boror Petro's four houses (p19, p20) */
-const kiprugut = ROOT.kids[0].wives[3].kids[4];
+const kiprugut = ROOT.kids[0].wives[2].kids[4];
 kiprugut.wives = [
   w(
     "Chebungei",
@@ -432,7 +432,7 @@ kiprugut.wives = [
 ];
 
 /* ── Reuben Cheluguy (p17) */
-const reuben = ROOT.kids[0].wives[3].kids[3].kids[3];
+const reuben = ROOT.kids[0].wives[2].kids[3].kids[3];
 reuben.wives = [
   w(
     "Jane Chesang",
@@ -459,7 +459,7 @@ reuben.wives = [
 ];
 
 /* ── Kaptich arap Manyo (p22, p24) */
-const kaptich = ROOT.kids[0].wives[2].kids[0].wives[0].kids[0];
+const kaptich = ROOT.kids[0].wives[1].kids[0].wives[0].kids[0];
 kaptich.wives = [
   w("Tabaraimo[?]", { page: "p22" }, [
     p("Cherwon Kaptich", { page: "p22" }),
@@ -484,7 +484,7 @@ kaptich.wives = [
 ];
 
 /* ── Kimugun/Kimusun arap Kirwa (p24) */
-const kimusun = ROOT.kids[0].wives[2].kids[0].wives[0].kids[1];
+const kimusun = ROOT.kids[0].wives[1].kids[0].wives[0].kids[1];
 kimusun.wives = [
   w("Chelel", { page: "p24" }, [
     p("Chelel", { page: "p24", note: "Written with the same name as his mother." }),
@@ -503,7 +503,7 @@ kimusun.wives = [
 ];
 
 /* ── Johana arap Manyo (p25) */
-const johana = ROOT.kids[0].wives[2].kids[0].wives[2].kids[0];
+const johana = ROOT.kids[0].wives[1].kids[0].wives[2].kids[0];
 johana.wives = [
   w("Christina Manyo", { page: "p25" }, [
     p("Shadrack Metto", { page: "p25" }),
@@ -520,7 +520,7 @@ johana.wives = [
 ];
 
 /* ── Kiptoo Barkewei arap Bett (p26) */
-const kiptooBett = ROOT.kids[0].wives[2].kids[3].wives[0].kids[0];
+const kiptooBett = ROOT.kids[0].wives[1].kids[3].wives[0].kids[0];
 kiptooBett.wives = [
   w("Kobot Nyaliel[?]", { page: "p26" }, [
     p("Rosebella", { g: "f", page: "p26", note: "Surname not recorded." }),
@@ -542,7 +542,7 @@ kiptooBett.wives = [
 ];
 
 /* ── Petro Kipleting arap Bett (p27) */
-const petroBett = ROOT.kids[0].wives[2].kids[3].wives[0].kids[4];
+const petroBett = ROOT.kids[0].wives[1].kids[3].wives[0].kids[4];
 petroBett.wives = [
   w("Salome Cheruto", { page: "p27" }, [
     p("Julia Simatei", { g: "f", page: "p27" }),
@@ -558,7 +558,7 @@ petroBett.wives = [
 ];
 
 /* ── Malakwen Singoei Bett (p28, p29) */
-const malakwen = ROOT.kids[0].wives[2].kids[3].wives[0].kids[6];
+const malakwen = ROOT.kids[0].wives[1].kids[3].wives[0].kids[6];
 malakwen.wives = [
   w("Jane Singoei", { page: "p28", note: "Written '(Esilings?)' after her name." }, [
     p("Esther Temutai", { g: "f", page: "p28" }),
@@ -594,7 +594,7 @@ malakwen.wives = [
 ];
 
 /* ── Gabi arap Bett (p27) */
-const gabi = ROOT.kids[0].wives[2].kids[3].wives[0].kids[9];
+const gabi = ROOT.kids[0].wives[1].kids[3].wives[0].kids[9];
 gabi.wives = [
   w("Lydia Sang", { page: "p27" }, [
     p("Kiprugut Kebenei Sang", { page: "p27" }),
@@ -684,7 +684,7 @@ const at = (name) => {
 };
 
 /* Kiberen arap Rugut belongs to Arap Boror's household, not Kiprugut's (feb p13). */
-index.get(cleanName("Arap Boror Agui LelachKwo[?]")).kids.push(kiberen);
+index.get(cleanName("Arap Boror Agui Lelmokwo[?]")).kids.push(kiberen);
 
 /* mar p1 · MUKUNDOI RESIDENTS — Kibet Boror's second son, written in full at last */
 at("Kipkorit arap Mugun").place = "Mukundoi";
@@ -726,7 +726,7 @@ at("Peter Kimutai Rugut").wives = [
     p("Esther Chemesunde", { g: "f", page: "mar p3" }),
     p("Aron Kipngatiuk[?] Mutai", {
       page: "mar p3",
-      note: "Written 'Aron Kipngatiuk Mutai' on mar p3 and 'Aron Kipngetich' in the mar p12 summary.",
+      note: "Written 'Aron Kipngatiuk Mutai' on mar p3 and 'Aron Kipngetich' — No. 37 — in the mar p12 summary. Aron on both pages, not Aaron; the middle name is the Kalenjin Kip- prefix plus ngatiuk.",
     }),
     p("Albert[?] Kipkosgei Rugut", {
       page: "mar p3",
@@ -1171,7 +1171,8 @@ for (const m of marriedOut) {
    still exists — a silent typo in this table would be worse than no table. */
 const RENAMED = {
   "kipkor-arap-rugut": "kiberen-arap-rugut",
-  "kobot-chebichir": "kobot-chebichy",
+  "kobot-chebichir": "kobot-chebichiny",
+  "kobot-chebichy": "kobot-chebichiny",
   "kobot-cheburendi": "kobot-chebutindoi",
   "petro-kipkebir-bett": "petro-kipleting-bett",
   "julia-singh": "julia-simatei",
@@ -1195,6 +1196,13 @@ const RENAMED = {
   "dorcas-chepkinyer": "dorcas-chepkinyor",
   "taproroi": "tapsiroroi",
   "georgina-chepkoir": "georgina-chepkorir",
+  "kipet-boror": "kibot-boror",
+  "arap-boror-agui-lelachkwo": "arap-boror-agui-lelmokwo",
+  "kobot-chebichy": "kobot-chebichiny",
+  "chebwako": "chebutindoi",
+  "tabuleko": "tabwoko",
+  "tapkumdu": "tabusombu-2",
+  "tabusambu": "tabusombu",
 };
 
 {
