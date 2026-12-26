@@ -20,6 +20,7 @@ const state = {
   homeId: null,
   selectedId: null,
   spotlight: false,
+  collapsed: new Set(),
   editing: false,
   view: { x: 0, y: 0, k: 1 },
   glossaryTab: "kin",
@@ -104,7 +105,7 @@ function persist() {
 /* ──────────────────────────────────────────────────────────── building */
 
 function build({ keepView = false } = {}) {
-  state.model = buildModel(state.data);
+  state.model = buildModel(state.data, { collapsed: state.collapsed });
   state.out = layout(state.model);
   if (!state.homeId || !state.model.byId.has(state.homeId)) state.homeId = defaultHome(state.model);
   state.relations = new Map();
@@ -126,11 +127,14 @@ function renderHeader() {
     ? `<span class="dot"></span>${esc(meta.noteShort)}`
     : `<span class="dot"></span>${s.generations} generations${s.firstBorn ? ` · ${s.firstBorn}–${s.lastBorn}` : ""}`;
 
+  /* a genealogy from a 2020 notebook cannot claim who is alive today, so the
+     fourth slot counts what the book actually records instead */
+  const pages = new Set(state.model.people.map((p) => p.source).filter(Boolean));
   const stats = [
     [s.people, "people"],
     [s.generations, "generations"],
-    [s.clans.length || "—", "clans"],
-    [s.living, "living"],
+    [GLOSSARY.length, "Kalenjin terms"],
+    [pages.size, "notebook pages"],
   ];
   $("#banner-stats").innerHTML = stats
     .map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
@@ -178,15 +182,24 @@ function cardHTML(c) {
   const rel = state.relations.get(p.id);
   const chip = state.kal ? kinChip(p, rel) : null;
   const accent = GEN_INK[c.depth % GEN_INK.length];
-  const sub = p.place || p.clan || "";
-  const cls = ["card", p.died ? "is-dead" : "", p.id === state.homeId ? "is-home" : ""].filter(Boolean).join(" ");
-  return `<button type="button" class="${cls}" data-id="${esc(p.id)}" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;--accent:${accent}"
+  const sub = p.place || "";
+  const dead = p.died || p.deceased;
+  const cls = ["card", dead ? "is-dead" : "", p.placeholder ? "is-placeholder" : "", p.id === state.homeId ? "is-home" : ""]
+    .filter(Boolean)
+    .join(" ");
+  const branch = state.model.collapsedInfo.get(p.id);
+  const toggle = branch?.collapsed
+    ? `<button class="card-toggle" type="button" data-toggle="${esc(p.id)}" data-open="true" title="Show this branch (${branch.hidden} people)">+${branch.hidden}</button>`
+    : branch?.children
+      ? `<button class="card-toggle" type="button" data-toggle="${esc(p.id)}" data-open="false" title="Fold this branch away">−</button>`
+      : "";
+  return `<div role="button" tabindex="0" class="${cls}" data-id="${esc(p.id)}" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;--accent:${accent}"
       aria-label="${esc(p.given)} ${esc(p.family || "")}, ${esc(yearsOf(p) || "dates unknown")}">
     <span class="card-body">
       ${avatarHTML(p)}
       <span class="c-lines">
         <span class="c-name">${esc(p.given)}</span>
-        <span class="c-sub">${esc(sub || "—")}</span>
+        ${sub ? `<span class="c-sub">${esc(sub)}</span>` : ""}
       </span>
     </span>
     <span class="c-foot">
@@ -199,7 +212,8 @@ function cardHTML(c) {
             : ""
       }
     </span>
-  </button>`;
+    ${toggle}
+  </div>`;
 }
 
 /* ─────────────────────────────────────────── Kalenjin relationship chip */
@@ -308,6 +322,8 @@ viewport.addEventListener("pointerup", (e) => {
   drag = null;
   viewport.classList.remove("is-panning");
   if (d.moved) return;
+  const toggle = d.target.closest?.(".card-toggle");
+  if (toggle) return toggleBranch(toggle.dataset.toggle, toggle);
   const card = d.target.closest?.(".card");
   if (card) select(card.dataset.id);
   else select(null);
@@ -339,6 +355,51 @@ viewport.addEventListener("keydown", (e) => {
   else return;
   e.preventDefault();
   applyView();
+});
+
+/* ──────────────────────────────────────────────────────── branches */
+
+function toggleBranch(id, el) {
+  if (!id) return;
+  const open = el?.dataset.open === "true";
+  if (open) state.collapsed.delete(id);
+  else state.collapsed.add(id);
+  build({ keepView: true });
+  applySelection();
+}
+
+/** Fold every branch except the ones on the direct line down to the home person. */
+function collapseDefault(generations = 3) {
+  state.collapsed = new Set();
+  for (const [id, info] of state.model.collapsedInfo) {
+    if (!info.children && !info.collapsed) continue;
+    const depth = state.model.generationOf.get(id) ?? 0;
+    if (depth >= generations - 1) state.collapsed.add(id);
+  }
+}
+
+function openLine(homeId) {
+  let cur = homeId;
+  for (let i = 0; i < 24 && cur; i++) {
+    state.collapsed.delete(cur);
+    const p = state.model.byId.get(cur);
+    cur = p?.father || p?.mother || null;
+  }
+}
+
+function collapseAll() {
+  state.collapsed = new Set();
+  for (const p of state.model.people) if ((state.model.childrenOf.get(p.id) || []).length) state.collapsed.add(p.id);
+}
+
+$("#stage").addEventListener("keydown", (e) => {
+  const card = e.target.closest?.(".card");
+  if (!card) return;
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    select(card.dataset.id);
+  }
+  if (e.key === "ArrowRight" && e.shiftKey) toggleBranch(card.dataset.id, card.querySelector(".card-toggle"));
 });
 
 /* ───────────────────────────────────────────────────── selection state */
@@ -508,6 +569,7 @@ function renderDrawer() {
           ${p.place ? `<dt>Home</dt><dd>${esc(p.place)}</dd>` : ""}
           ${p.clan ? `<dt>Oreet</dt><dd>${esc(p.clan)}</dd>` : ""}
           ${p.ipinda ? `<dt>Ibinda</dt><dd>${esc(p.ipinda)}</dd>` : ""}
+          ${p.source ? `<dt>Recorded</dt><dd>2020 notebook, ${esc(p.source)}</dd>` : ""}
         </dl>
         ${p.story ? `<p class="story" style="margin-top:12px">${esc(p.story)}</p>` : ""}
       </div>
@@ -964,6 +1026,30 @@ $("#more-menu").addEventListener("click", async (e) => {
   $("#more-menu").hidden = true;
   $("#btn-more").setAttribute("aria-expanded", "false");
 
+  if (act === "root") {
+    const root = state.model.forest.find((n) => n.head)?.cards?.[0]?.person
+      || state.model.people.find((p) => !p.father && !p.mother);
+    if (root) {
+      select(root.id);
+      focusCard(root.id, 0.95);
+    }
+  }
+  if (act === "three-gens") {
+    collapseDefault(3);
+    openLine(state.homeId);
+    build({ keepView: true });
+    toast("Showing the first three generations — every +N opens a house.", 3400);
+  }
+  if (act === "expand-all") {
+    state.collapsed = new Set();
+    build({ keepView: true });
+    toast("Every branch open — this is the whole lineage: " + state.model.stats.people + " people.");
+  }
+  if (act === "collapse-all") {
+    collapseAll();
+    build({ keepView: true });
+    toast("Every branch folded. The +N on a card says how many are hidden behind it.");
+  }
   if (act === "export") {
     const name = slug(state.data.meta?.surname || "family") + "-lineage.json";
     download(JSON.stringify(state.data, null, 2), name, "application/json");
@@ -999,6 +1085,20 @@ $("#file-json").addEventListener("change", async (e) => {
 
 /* ────────────────────────────────────────────────────────── SVG poster */
 
+/** Split a name into at most two SVG lines that fit a poster card. */
+function wrapName(name, budget = 18) {
+  const words = String(name).split(/\s+/);
+  const lines = [""];
+  for (const word of words) {
+    const line = lines[lines.length - 1];
+    if (!line.length) lines[lines.length - 1] = word;
+    else if ((line + " " + word).length <= budget) lines[lines.length - 1] = line + " " + word;
+    else lines.push(word);
+  }
+  if (lines.length <= 2) return lines;
+  return [lines[0], lines.slice(1).join(" ").slice(0, budget - 1) + "…"];
+}
+
 function exportSVG() {
   const { cards, edges, width, height } = state.out;
   const surname = state.data.meta?.surname || "";
@@ -1025,8 +1125,10 @@ function exportSVG() {
         <rect x="${c.x}" y="${y}" width="4" height="${c.h}" rx="2" fill="${accent}"/>
         ${photo || `<circle cx="${c.x + 32}" cy="${y + 32}" r="20" fill="#efe7d6" stroke="#dfd3ba"/>`}
         ${photo ? "" : `<text x="${c.x + 32}" y="${y + 37}" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#7a6b52">${esc(initials(p))}</text>`}
-        <text x="${c.x + 62}" y="${y + 30}" font-family="Georgia,serif" font-size="16" fill="#23201a">${esc(truncate(p.given, 15))}</text>
-        <text x="${c.x + 62}" y="${y + 48}" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#7c7362">${esc(truncate(p.place || p.family || "", 22))}</text>
+        <text x="${c.x + 62}" y="${y + 30}" font-family="Georgia,serif" font-size="15" fill="#23201a">${wrapName(p.given)
+          .map((line, i) => `<tspan x="${c.x + 62}" dy="${i ? 17 : 0}">${esc(line)}</tspan>`)
+          .join("")}${p.died || p.deceased ? " †" : ""}</text>
+        <text x="${c.x + 62}" y="${y + 66}" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#7c7362">${esc(truncate(p.place || p.family || "", 22))}</text>
         <text x="${c.x + 16}" y="${y + 96}" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#4c463a">${esc(yearsOf(p))}</text>
         ${chip ? `<rect x="${c.x + c.w - 78}" y="${y + 82}" width="64" height="17" rx="8.5" fill="#fdf2d6" stroke="#ecd49c"/><text x="${c.x + c.w - 46}" y="${y + 94}" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#6b4d13">${esc(truncate(chip.word, 11))}</text>` : ""}
       </g>`;
@@ -1106,6 +1208,19 @@ $("#btn-poster").addEventListener("click", exportSVG);
 
 function renderAbout() {
   $("#about-body").innerHTML = `
+    <h3>Where these names come from</h3>
+    <p>Every person here was read out of <b>a handwritten 2020 diary</b> kept by the family. Twenty pages have
+    been photographed and transcribed so far — from the opening paragraph about Chesaniak Kogo to the
+    households of today. Nothing is invented, and nothing has been tidied up: where the handwriting is doubtful
+    the name keeps its <b>[?]</b> and the person's panel says so.</p>
+    <ul>
+      <li>Each person's panel ends with <b>Recorded — 2020 notebook, p13</b>. That page is a photograph in
+      <code>records/raw/</code>, so any name can be checked against the ink.</li>
+      <li>Pages still missing: <b>1, 4–7, 16, 23</b> and anything after <b>29</b>. The early pages matter most —
+      that is where Chesaniak Kogo's own parents would be.</li>
+      <li>Phone numbers written in the book are deliberately left out: they belong to living people.</li>
+    </ul>
+
     <p>This is a single-page family archive: no accounts, no server. The tree is drawn from one JSON file —
     <code>data/family.json</code> — by a small layout engine that keeps parents centred over their children and
     never lets cousins overlap.</p>
@@ -1220,19 +1335,28 @@ async function boot() {
   fillDialects();
   $("#kal-toggle").checked = state.kal;
   build();
+  collapseDefault(3);
+  openLine(state.homeId);
+  build();
   renderAbout();
+
+  /* the ancestress, not an arbitrary leaf: this is where the line starts */
+  const rootId =
+    state.model.forest.find((n) => n.cards?.length)?.cards[0]?.person?.id ||
+    state.model.people.find((p) => !p.father && !p.mother)?.id ||
+    state.homeId;
 
   const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
   if (hash && state.model.byId.has(hash)) {
     select(hash, { focus: true, hash: false });
   } else {
-    select(state.homeId, { hash: false, spotlight: false });
+    select(rootId, { hash: false, spotlight: false });
   }
 
   const r = viewport.getBoundingClientRect();
   const fitK = Math.min((r.width - 56) / state.out.width, (r.height - 56) / state.out.height, 1);
   if (fitK > 0.55) fitView();
-  else focusCard(state.homeId, 0.92);
+  else focusCard(rootId, 0.95);
 
   const ro = new ResizeObserver(() => applyView());
   ro.observe(viewport);

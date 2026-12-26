@@ -1,12 +1,13 @@
 # Kapchesaniak Family Lineage
 
-**Oret ab Kapchesaniak** — an interactive family tree of seven generations, with Kalenjin kinship words,
-birth-name readings, clan notes and room for photographs.
+**Oret ab Kapchesaniak** — an interactive family tree of **277 people across five named generations**, from
+Chesaniak Kogo to the children born in the 2010s, with Kalenjin kinship words, birth-name readings, and room
+for photographs.
 
 No build step, no framework, no accounts, no database. One HTML page, three small JavaScript modules and one
 JSON file that holds the family.
 
-![Seven generations at a glance](assets/img/hero.jpg)
+![The line at a glance](assets/img/hero.jpg)
 
 ---
 
@@ -132,10 +133,18 @@ node tools/validate.mjs
 ```
 
 ```
-people: 100
-generations: 7  (G1:3  G2:9  G3:16  G4:23  G5:29  G6:18  G7:2)
-canvas: 10378 × 1352 px, 100 cards, 220 connectors
+people: 277
+generations: 5  (G1:1  G2:9  G3:25  G4:83  G5:159)
+canvas: 54978 × 1052 px, 277 cards, 412 connectors
 ✓ data and layout check out
+```
+
+Those numbers come from the lineage as written in the 2020 notebook. Do not edit `data/family.json` by hand to
+change a name — edit `tools/build-lineage.mjs`, where every person sits next to the page they were read from,
+and re-run:
+
+```bash
+node tools/build-lineage.mjs && node tools/validate.mjs
 ```
 
 ### Photos
@@ -211,12 +220,35 @@ still what Kalenjin speakers call Mount Elgon. A name beginning Kap- reads as a 
 
 ---
 
-## About the sample data
+## Where the names come from
 
-The 100 people currently in the tree are **illustrative** — invented records built to show the shape of a deep
-lineage (1852 → today, seven generations, one polygynous household and several branches that married out). The
-site says so in an amber ribbon at the top. Replace them, and set `"isSample": false` in the `meta` block to
-retire the ribbon.
+The tree is transcribed from **a handwritten 2020 diary** kept by the family. Twenty pages have been
+photographed and read; the originals are in `records/raw/`, the reading is in `records/transcription.md`, and
+`tools/build-lineage.mjs` is the only place a name is typed.
+
+```
+records/raw/p13.jpg ──►  records/transcription.md  ──►  tools/build-lineage.mjs  ──►  data/family.json
+  the evidence            what the page says            the structured reading        what the site draws
+```
+
+Three rules hold that chain together.
+
+**Every person carries a page.** `source: "p13"` on a person is not decoration: the person panel shows
+*Recorded — 2020 notebook, p13*, so any claim can be checked against the photograph.
+
+**Uncertain readings stay uncertain.** Where the handwriting is not clear the transcription marks it `[?]` and
+the tree keeps the same spelling, with a note in the person's story. Nothing is silently corrected — not
+`Barkudel` next to `Barkewei`, not `Kipet` next to `Kibet`. Where two spellings are probably one person the
+reading says so; where they might be two people, they stay two people.
+
+**Relations inferred from a patronymic are flagged.** *Kiberen arap Rugut* and *Gabi arap Bett* are placed under
+Kiprugut and Kibet Boror on the strength of "arap …" alone. Their notes say so.
+
+**What is deliberately not in the tree:** the phone numbers written beside several names on pages 25–27.
+They belong to living people. They stay on the photographs, which stay with the family.
+
+The "sample lineage" ribbon is off (`"isSample": false`); `tools/seed-demo.mjs` still exists if you ever want the
+demo back.
 
 ---
 
@@ -224,7 +256,9 @@ retire the ribbon.
 
 Things this build is ready for, in rough order of usefulness:
 
-- [ ] real records for the Kapchesaniak line, with portraits
+- [x] real records for the Kapchesaniak line — 277 people from the 2020 notebook
+- [ ] the remaining notebook pages (1, 4–7, 16, 23 and after 29)
+- [ ] portraits
 - [ ] photographs from the family album, scanned
 - [ ] audio: elders pronouncing the kin words and telling a story per person
 - [ ] a generated book: one page per generation, printed

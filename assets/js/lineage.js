@@ -12,9 +12,9 @@
  */
 
 export const GEOM = {
-  cardW: 190,
+  cardW: 208,
   cardH: 116,
-  gap: 18, // between a head and their partner
+  gap: 10, // between a head and their partner
   sib: 46, // between sibling households
   rowPitch: 176, // between generations
   rootGap: 150, // between separate founding households
@@ -23,7 +23,8 @@ export const GEOM = {
 
 const byBirth = (a, b) => (a.born || 9999) - (b.born || 9999);
 
-export function buildModel(data) {
+export function buildModel(data, opts = {}) {
+  const collapsed = opts.collapsed instanceof Set ? opts.collapsed : new Set(opts.collapsed || []);
   const people = (data.people || []).filter((p) => p && p.id);
   const byId = new Map(people.map((p) => [p.id, p]));
   const meta = data.meta || {};
@@ -75,6 +76,7 @@ export function buildModel(data) {
   const isPartner = (id) => partnerSet.has(id);
 
   /* ---- build the household forest ------------------------------------ */
+  const collapsedInfo = new Map();
   const visited = new Set();
   const generationOf = new Map();
   let guard = 0;
@@ -103,6 +105,18 @@ export function buildModel(data) {
     for (const pid of kin) for (const c of childrenOf.get(pid) || []) kids.set(c.id, c);
     const list = [...kids.values()].filter((c) => !kin.includes(c.id)).sort(byBirth);
 
+    if (collapsed.has(person.id) && list.length) {
+      node.collapsed = true;
+      node.hidden = 0;
+      for (const child of list) {
+        if (visited.has(child.id)) continue;
+        visited.add(child.id);
+        node.hidden += 1 + hideSubtree(child);
+      }
+      collapsedInfo.set(person.id, { collapsed: true, hidden: node.hidden });
+      return node;
+    }
+
     const descend = person.lineage !== false;
     for (const child of list) {
       if (visited.has(child.id)) continue;
@@ -123,6 +137,26 @@ export function buildModel(data) {
       node.children.push(familyFor(child, depth + 1, lineage));
     }
     return node;
+  }
+
+  function hideSubtree(person) {
+    let n = 0;
+    const stack = [person.id];
+    while (stack.length) {
+      const id = stack.pop();
+      for (const c of childrenOf.get(id) || []) {
+        if (visited.has(c.id)) continue;
+        visited.add(c.id);
+        n++;
+        stack.push(c.id);
+      }
+      for (const sid of byId.get(id)?.spouses || []) {
+        if (visited.has(sid)) continue;
+        visited.add(sid);
+        stack.push(sid);
+      }
+    }
+    return n;
   }
 
   function leafFamily(person, depth, lineage) {
@@ -160,6 +194,14 @@ export function buildModel(data) {
     if (!visited.has(p.id)) forest.push(familyFor(p, 0, false));
   }
 
+  for (const p of people) {
+    const kids = new Set();
+    for (const pid of [p.id, ...(p.spouses || [])]) {
+      for (const c of childrenOf.get(pid) || []) kids.add(c.id);
+    }
+    if (kids.size && !collapsedInfo.has(p.id)) collapsedInfo.set(p.id, { collapsed: false, hidden: 0, children: kids.size });
+  }
+
   return {
     meta,
     people,
@@ -168,6 +210,7 @@ export function buildModel(data) {
     spouseIds,
     forest,
     generationOf,
+    collapsedInfo,
     stats: statsOf(people, generationOf, meta),
   };
 }

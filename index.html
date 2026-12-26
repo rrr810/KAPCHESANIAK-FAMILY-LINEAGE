@@ -65,6 +65,10 @@
                 <svg viewBox="0 0 10 6" class="caret" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
               </button>
               <ul class="menu-list" id="more-menu" hidden>
+                <li><button type="button" data-act="root">Go to Chesaniak Kogo</button></li>
+                <li><button type="button" data-act="three-gens">Show 3 generations</button></li>
+                <li><button type="button" data-act="expand-all">Expand every branch</button></li>
+                <li><button type="button" data-act="collapse-all">Fold every branch</button></li>
                 <li><button type="button" data-act="export">Export JSON</button></li>
                 <li><button type="button" data-act="import">Import JSON…</button></li>
                 <li><button type="button" data-act="svg">Download tree (SVG)</button></li>
@@ -98,7 +102,7 @@
             <button class="round" id="zoom-in" type="button" aria-label="Zoom in">+</button>
             <button class="btn ghost small" id="zoom-fit" type="button">Fit</button>
           </div>
-          <div class="hud-hint">drag to pan · scroll to zoom · click a person</div>
+          <div class="hud-hint">drag to pan · scroll to zoom · click a person · +N opens a house</div>
         </div>
 
         <div class="legend" id="legend" aria-hidden="true"></div>

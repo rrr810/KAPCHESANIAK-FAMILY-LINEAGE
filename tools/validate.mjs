@@ -28,7 +28,9 @@ for (const p of data.people) {
   if (p.gender && !["m", "f"].includes(p.gender)) err(`${p.id}: gender must be "m" or "f"`);
   if (p.born && p.died && p.died < p.born) err(`${p.id}: died before being born`);
   if (p.born && p.born < 1500) warn(`${p.id}: birth year ${p.born} looks wrong`);
-  if (p.given && p.gender && !explainName(p.given)) warn(`${p.id}: no Kalenjin reading found for "${p.given}"`);
+  if (p.given && /^(kip|ki|chep|che|je|tap)/i.test(p.given) && !explainName(p.given)) {
+    warn(`${p.id}: looks like a Kalenjin birth name but has no reading — "${p.given}"`);
+  }
 }
 
 for (const p of data.people) {
