@@ -724,9 +724,9 @@ at("Peter Kimutai Rugut").wives = [
   w("Rosebella Rugut", { page: "mar p3" }, [
     p("Felix Kipkorir Mutai", { page: "mar p3" }),
     p("Esther Chemesunde", { g: "f", page: "mar p3" }),
-    p("Aron Kipngatiuk[?] Mutai", {
+    p("Aron Kipngetich Mutai", {
       page: "mar p3",
-      note: "Written 'Aron Kipngatiuk Mutai' on mar p3 and 'Aron Kipngetich' — No. 37 — in the mar p12 summary. Aron on both pages, not Aaron; the middle name is the Kalenjin Kip- prefix plus ngatiuk.",
+      note: "The book writes 'Kipngatiuk' on mar p3 but 'Aron Kipngetich' at No. 37 in the mar p12 summary and again in the mar summary list — and the family confirms Kipngetich. Primary spelling follows the two clear readings. Aron on every page, not Aaron.",
     }),
     p("Albert[?] Kipkosgei Rugut", {
       page: "mar p3",
@@ -1188,6 +1188,7 @@ const RENAMED = {
   "sarah-kibi": "sarah-kilel",
   "rose-chemwor": "rosy-chemwor",
   "sepketer-bori": "jepketer-bore",
+  "aron-kipngatiuk-mutai": "aron-kipngetich-mutai",
   "samuel-too": "samwel-too",
   "sosthene-cheruiyot": "sosthen-cheruiyot",
   "eluid-chepkwony": "elud-chepkwony",

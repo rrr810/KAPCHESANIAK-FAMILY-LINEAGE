@@ -30,7 +30,9 @@ const state = {
   localCopyWaiting: false,
   localCopyIgnored: 0,
   fromCache: false,
-  mode: "houses",
+  mode: "tree",
+  treeFolded: new Set(),
+  treeDefaultDone: false,
   published: false,
   collapsed: new Set(),
   editing: false,
@@ -267,6 +269,7 @@ function build({ keepView = false } = {}) {
   renderHeader();
   applySelection();
   if (state.mode === "houses") renderHouses();
+  if (state.mode === "tree") renderTree();
   if (!keepView) fitView();
   if (state.selectedId && state.model.byId.has(state.selectedId)) renderDrawer();
   else closeDrawer();
@@ -306,7 +309,9 @@ function renderHeader() {
    scroll on a cheap phone. This view answers "who are this man's children?"
    in one block, blocks flow in a grid, and the whole tree is one long page. */
 
-const MODE_STORE = "kapchesaniak.mode";
+/* v2: the keyboard changed shape, so a preference stored against the old
+   two-view switch must not keep someone stuck on Houses */
+const MODE_STORE = "kapchesaniak.mode.v2";
 
 function genWord(g) {
   return `G${g + 1}`;
@@ -441,15 +446,23 @@ function revealInHouses(id) {
   scrollToEl($(`#houses [data-id="${id}"]`), { block: "center", behavior: "smooth" });
 }
 
+const MODES = ["tree", "houses", "map"];
+const TREE_FOLD_DEPTH = 3; /* fold from G4 down, open a house to read it */
+
 function setMode(mode, { persist = true } = {}) {
-  state.mode = mode === "map" ? "map" : "houses";
-  const houses = state.mode === "houses";
-  $("#app").classList.toggle("is-houses", houses);
-  $("#houses").hidden = !houses;
-  $("#mode-houses").classList.toggle("is-on", houses);
-  $("#mode-map").classList.toggle("is-on", !houses);
-  $("#mode-houses").setAttribute("aria-pressed", String(houses));
-  $("#mode-map").setAttribute("aria-pressed", String(!houses));
+  state.mode = MODES.includes(mode) ? mode : "tree";
+  const isTree = state.mode === "tree";
+  const isHouses = state.mode === "houses";
+  $("#app").classList.toggle("is-tree", isTree);
+  $("#app").classList.toggle("is-houses", isHouses);
+  $("#tree").hidden = !isTree;
+  $("#houses").hidden = !isHouses;
+  for (const m of MODES) {
+    const btn = $("#mode-" + m);
+    if (!btn) continue;
+    btn.classList.toggle("is-on", state.mode === m);
+    btn.setAttribute("aria-pressed", String(state.mode === m));
+  }
   if (persist) {
     try {
       localStorage.setItem(MODE_STORE, state.mode);
@@ -457,7 +470,126 @@ function setMode(mode, { persist = true } = {}) {
       /* private mode — the view still works */
     }
   }
-  if (houses) renderHouses();
+  if (isTree) renderTree();
+  if (isHouses) renderHouses();
+}
+
+/* ──────────────────────────────────────────────────────────── the tree
+   An indented descendant chart: nested boxes with a left rule make the
+   trunk. Every person appears exactly once — as a child of the parent the
+   book files them under, or as a founder if the book records no parents. */
+
+function treeData() {
+  const model = buildModel(state.data);
+  const kids = new Map();
+  const keyParent = (p) =>
+    p.father && model.byId.has(p.father) ? p.father : p.mother && model.byId.has(p.mother) ? p.mother : null;
+
+  for (const p of model.people) {
+    const k = keyParent(p);
+    if (!k) continue;
+    if (!kids.has(k)) kids.set(k, []);
+    kids.get(k).push(p);
+  }
+  const byBirthThenName = (a, z) =>
+    (a.born || 9999) - (z.born || 9999) || String(a.given).localeCompare(String(z.given));
+  for (const list of kids.values()) list.sort(byBirthThenName);
+
+  /* someone who married in and has no parents of their own is shown as a
+     spouse chip on their partner's row, not as a separate trunk */
+  const marriedIn = (p) => !keyParent(p) && (p.spouses || []).some((sid) => (kids.get(sid) || []).length);
+
+  /* the founding line first, then by weight of family, so the page always
+     opens on the ancestress rather than on whoever happens to sort first */
+  const weight = new Map();
+  const weigh = (p) => {
+    if (weight.has(p.id)) return weight.get(p.id);
+    weight.set(p.id, 0);
+    const n = 1 + (kids.get(p.id) || []).reduce((a, c) => a + weigh(c), 0);
+    weight.set(p.id, n);
+    return n;
+  };
+  const roots = model.people
+    .filter((p) => !keyParent(p) && !marriedIn(p))
+    .sort((a, z) => weigh(z) - weigh(a) || byBirthThenName(a, z));
+  return { model, kids, roots, marriedIn };
+}
+
+function applyDefaultFold({ model, kids, roots }) {
+  if (state.treeDefaultDone) return;
+  state.treeDefaultDone = true;
+  const walk = (p, depth) => {
+    const children = kids.get(p.id) || [];
+    if (children.length && depth >= TREE_FOLD_DEPTH) state.treeFolded.add(p.id);
+    for (const c of children) walk(c, depth + 1);
+  };
+  for (const r of roots) walk(r, 0);
+}
+
+function treeRowHTML(p, model, kids, marriedIn) {
+  const gen = model.generationOf.get(p.id);
+  const children = kids.get(p.id) || [];
+  const folded = state.treeFolded.has(p.id);
+  const spouses = (p.spouses || []).map((id) => model.byId.get(id)).filter(Boolean).filter(marriedIn);
+  const bits = [];
+  if (gen !== undefined) bits.push(`<span class="gpill">G${gen + 1}</span>`);
+  if (p.born) bits.push(`b. ${p.born}`);
+  if (p.died || p.deceased) bits.push(p.died ? `d. ${p.died}` : "late");
+  if (p.source) bits.push(esc(p.source));
+
+  const rowCls = [
+    "trow",
+    p.id === state.selectedId ? "is-selected" : "",
+    p.id === state.homeId ? "is-home" : "",
+    p.died || p.deceased ? "is-dead" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const toggle = children.length
+    ? `<button type="button" class="tfold" data-fold="${esc(p.id)}" aria-label="${folded ? "Open" : "Fold"} ${esc(p.given)}" aria-expanded="${!folded}">${folded ? "▸" : "▾"}</button>`
+    : `<span class="tfold is-empty"></span>`;
+
+  const spousesHTML = spouses.length
+    ? `<span class="tsp">⚭ ${spouses
+        .map((sp) => `<button type="button" data-id="${esc(sp.id)}">${esc(sp.given)}</button>`)
+        .join(" ")}</span>`
+    : "";
+
+  return `<div class="tnode">
+    <div class="${rowCls}">
+      ${toggle}
+      <button type="button" class="tname" data-id="${esc(p.id)}">${esc(p.given)}${p.family ? " " + esc(p.family) : ""}${
+        p.provisional ? " [?]" : ""
+      }</button>
+      ${spousesHTML}
+      <span class="tdesc">${bits.join(" · ")}</span>
+    </div>
+    ${children.length && !folded ? `<div class="tkids">${children.map((c) => treeRows(c, model, kids, marriedIn)).join("")}</div>` : ""}
+  </div>`;
+}
+
+function treeRows(p, model, kids, marriedIn) {
+  return treeRowHTML(p, model, kids, marriedIn);
+}
+
+function renderTree() {
+  const box = $("#tree-body");
+  if (!box || !state.model) return;
+  const tree = treeData();
+  applyDefaultFold(tree);
+  box.innerHTML = tree.roots.map((r) => treeRowHTML(r, tree.model, tree.kids, tree.marriedIn)).join("");
+}
+
+function revealInTree(id) {
+  scrollToEl($(`#tree-body [data-id="${id}"]`), { block: "center", behavior: "smooth" });
+}
+
+function foldTree(id) {
+  if (state.treeFolded.has(id)) state.treeFolded.delete(id);
+  else state.treeFolded.add(id);
+  renderTree();
+  applySelection();
 }
 
 /* ────────────────────────────────────────────────────────────── canvas */
@@ -777,6 +909,7 @@ function select(id, { focus = false, hash = true, spotlight = true } = {}) {
     renderDrawer();
     if (focus) {
       if (state.mode === "houses") revealInHouses(id);
+      else if (state.mode === "tree") revealInTree(id);
       else focusCard(id);
     }
     if (hash) history.replaceState(null, "", "#" + encodeURIComponent(id));
@@ -825,6 +958,11 @@ function applySelection() {
     el.classList.toggle("is-selected", id === sel);
     el.classList.toggle("is-home", id === state.homeId);
     el.classList.toggle("is-line", spot && path.has(id) && id !== sel);
+  });
+  $$("#tree-body .trow").forEach((el) => {
+    const id = el.querySelector(".tname")?.dataset.id;
+    el.classList.toggle("is-selected", id === sel);
+    el.classList.toggle("is-home", id === state.homeId);
   });
   $$("#houses [data-id]").forEach((el) => {
     el.classList.toggle("is-selected", el.dataset.id === sel);
@@ -1605,12 +1743,38 @@ $("#glossary-search").addEventListener("input", renderGlossary);
 $("#btn-poster").addEventListener("click", exportSVG);
 
 /* ── houses ⟷ map ─────────────────────────────────────────────────────── */
+$("#mode-tree").addEventListener("click", () => {
+  setMode("tree");
+  if (!state.selectedId) return;
+  revealInTree(state.selectedId);
+  applySelection();
+});
 $("#mode-houses").addEventListener("click", () => setMode("houses"));
 $("#mode-map").addEventListener("click", () => {
   setMode("map");
   applyView();
   if (!state.selectedId) return;
   if (state.out?.cards?.length) focusCard(state.selectedId, 0.9);
+});
+
+$("#tree").addEventListener("click", (e) => {
+  const fold = e.target.closest("[data-fold]");
+  if (fold) return foldTree(fold.dataset.fold);
+  const el = e.target.closest("[data-id]");
+  if (el?.dataset.id) select(el.dataset.id, { focus: false });
+});
+
+$("#tree-expand").addEventListener("click", () => {
+  state.treeFolded = new Set();
+  renderTree();
+  applySelection();
+});
+
+$("#tree-fold").addEventListener("click", () => {
+  state.treeFolded = new Set();
+  state.treeDefaultDone = false;
+  renderTree();
+  applySelection();
 });
 
 $("#houses").addEventListener("click", (e) => {
@@ -1626,7 +1790,7 @@ $("#houses").addEventListener("click", (e) => {
 /* remember the choice: a big screen wants houses, a phone wants houses too */
 try {
   const remembered = localStorage.getItem(MODE_STORE);
-  if (remembered === "map" || remembered === "houses") state.mode = remembered;
+  if (MODES.includes(remembered)) state.mode = remembered;
 } catch {
   /* ignore */
 }
