@@ -4,8 +4,11 @@
 Chesaniak Kogo down to children named in the 2020s, with Kalenjin kinship words, birth-name readings, and room
 for photographs.
 
-No build step, no framework, no accounts, no database. One HTML page, three small JavaScript modules and one
-JSON file that holds the family.
+No framework, no build step. One HTML page, three small JavaScript modules, one JSON file that holds the
+family — and, optionally, a **Turso database** behind three tiny serverless functions so the family can edit
+the tree from their phones and everyone sees the same thing.
+
+Deploying it takes ten minutes: **[DEPLOY.md](DEPLOY.md)**.
 
 ![The line at a glance](assets/img/hero.jpg)
 
@@ -219,6 +222,24 @@ a starting point, not a verdict: **a family's own usage always wins.** All of it
 still what Kalenjin speakers call Mount Elgon. A name beginning Kap- reads as a homestead.*
 
 ---
+
+## Two ways to run it
+
+| | |
+| --- | --- |
+| **Static** (how it started) | `npm start`, open the folder. Reads `data/family.json`. Edits live in your browser until you export them. |
+| **Live** (Vercel + Turso) | `DEPLOY.md`. Reads `/api/family` from the database; *More → Publish to the database* writes back with the family passphrase. |
+
+```
+browser ──► index.html + assets/js/*.js
+             ├─ GET  /api/family   ──► Turso: people · spouses · meta
+             ├─ POST /api/publish  ◄── EDIT_TOKEN (the family passphrase)
+             └─ GET  /api/health   ──► are the keys wired up?
+```
+
+If the database is missing, `/api/family` answers 503 and the page falls back to the committed JSON — a
+deployment is never broken, only not-yet-live. `node tools/test-db.mjs` exercises the whole path against a
+throwaway libSQL file, and `npm test` runs it with the data validator.
 
 ## Where the names come from
 

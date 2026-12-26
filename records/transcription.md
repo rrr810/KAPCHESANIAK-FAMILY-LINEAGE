@@ -971,8 +971,14 @@ consistent; my reading of the earlier page was the weaker one.
 
 # Recorded, but not yet placed
 
-Four households appear in the notebook without any statement of whose children they are. They are **not** in the
-tree, because attaching them would mean inventing a parent. They are listed in the site's About panel too.
+Four households appear in the notebook without any statement of whose children they are.
+
+**Decision (26 Dec 2026):** the family asked for them to be placed rather than left out, so each one is drawn under
+**Kiprugut arap Tuga** — the head of the pages they are written on — and every one carries `provisional: true`.
+On the site that is a dashed amber card with a **?** badge, and the panel says in words that the link is inferred.
+It is not presented as a fact anywhere, and moving them later is a one-line change in
+`tools/build-lineage.mjs`. The four are also kept in `meta.unplaced` in `data/family.json` and listed in the
+site's About panel.
 
 | household | wife | children | page |
 | --- | --- | --- | --- |

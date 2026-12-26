@@ -6,6 +6,7 @@ import { DIALECTS, KIN, GLOSSARY, NAME_ROOTS, term, explainName, namePattern } f
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const TOKEN_STORE = "kapchesaniak-edit-token";
 const STORE = "kapchesaniak.lineage.v2";
 
 const GEN_INK = ["#1f3d33", "#2c5548", "#4c7561", "#71896f", "#a8762c", "#c08a5e", "#a3452e", "#7d5f45"];
@@ -20,6 +21,9 @@ const state = {
   homeId: null,
   selectedId: null,
   spotlight: false,
+  dataSource: "",
+  localCopyWaiting: false,
+  published: false,
   collapsed: new Set(),
   editing: false,
   view: { x: 0, y: 0, k: 1 },
@@ -92,20 +96,46 @@ function download(text, filename, type) {
 
 /* ──────────────────────────────────────────────────────── data loading */
 
+/**
+ * Where the tree comes from, in order of authority:
+ *   1. the database  (/api/family → Turso)   — what the family published
+ *   2. this browser  (localStorage)          — edits that were never published
+ *   3. the file      (data/family.json)      — what is committed to the repo
+ * A static host (or a deployment with no Turso keys) simply skips step 1.
+ */
 async function loadData() {
+  try {
+    const res = await fetch("api/family", { cache: "no-store" });
+    if (res.ok) {
+      const live = await res.json();
+      if (live && Array.isArray(live.people) && live.people.length) {
+        state.data = live;
+        state.dataSource = res.headers.get("x-data-source") || "database";
+        state.localCopyWaiting = Boolean(localStorage.getItem(STORE));
+        state.persisted = false;
+        return;
+      }
+    }
+  } catch {
+    /* no API on a plain static host — that is expected, not an error */
+  }
+
   try {
     const stored = JSON.parse(localStorage.getItem(STORE) || "null");
     if (stored && Array.isArray(stored.people) && stored.people.length) {
       state.data = stored;
+      state.dataSource = "this browser";
       state.persisted = true;
       return;
     }
   } catch {
     /* ignore a corrupt local copy */
   }
+
   const res = await fetch("data/family.json", { cache: "no-store" });
   if (!res.ok) throw new Error(`could not read data/family.json (${res.status})`);
   state.data = await res.json();
+  state.dataSource = "the committed file";
   state.persisted = false;
 }
 
@@ -202,7 +232,13 @@ function cardHTML(c) {
   const accent = GEN_INK[c.depth % GEN_INK.length];
   const sub = p.place || "";
   const dead = p.died || p.deceased;
-  const cls = ["card", dead ? "is-dead" : "", p.placeholder ? "is-placeholder" : "", p.id === state.homeId ? "is-home" : ""]
+  const cls = [
+    "card",
+    dead ? "is-dead" : "",
+    p.placeholder ? "is-placeholder" : "",
+    p.provisional ? "is-provisional" : "",
+    p.id === state.homeId ? "is-home" : "",
+  ]
     .filter(Boolean)
     .join(" ");
   const branch = state.model.collapsedInfo.get(p.id);
@@ -222,6 +258,7 @@ function cardHTML(c) {
     </span>
     <span class="c-foot">
       <span class="years">${esc(yearsOf(p))}</span>
+      ${p.provisional ? `<span class="tag-provisional" title="Placed by inference — the notebook does not state this link">?</span>` : ""}
       ${
         chip
           ? `<span class="kin-chip" title="${esc(chip.en)} — ${esc(chip.literal || "")}">${esc(chip.word)}</span>`
@@ -374,6 +411,41 @@ viewport.addEventListener("keydown", (e) => {
   e.preventDefault();
   applyView();
 });
+
+/* ─────────────────────────────────────────────────────── publishing */
+
+/** Send the whole tree to /api/publish, which needs EDIT_TOKEN to match. */
+async function publishToDatabase() {
+  let token = sessionStorage.getItem(TOKEN_STORE);
+  if (!token) {
+    token = window.prompt(
+      "Family passphrase for publishing.\n\nThis is the EDIT_TOKEN you set in Vercel — not your Vercel password.",
+      "",
+    );
+    if (!token) return;
+  }
+  toast("Publishing to the database…", 2600);
+  try {
+    const res = await fetch("api/publish", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-edit-token": token },
+      body: JSON.stringify({ data: state.data }),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      sessionStorage.removeItem(TOKEN_STORE);
+      toast(out.error ? `${out.error}. ${out.hint || ""}` : `Publishing failed (${res.status}).`, 6500);
+      return;
+    }
+    sessionStorage.setItem(TOKEN_STORE, token);
+    state.dataSource = "database";
+    state.persisted = false;
+    toast(`Published ${out.people} people and ${out.spouses} marriages to the database.`, 5200);
+    renderAbout();
+  } catch (error) {
+    toast(`Could not reach the database: ${error.message}`, 6000);
+  }
+}
 
 /* ──────────────────────────────────────────────────────── branches */
 
@@ -1053,6 +1125,22 @@ $("#more-menu").addEventListener("click", async (e) => {
   $("#more-menu").hidden = true;
   $("#btn-more").setAttribute("aria-expanded", "false");
 
+  if (act === "publish") return publishToDatabase();
+  if (act === "restore-local") {
+    try {
+      const stored = JSON.parse(localStorage.getItem(STORE) || "null");
+      if (stored?.people?.length) {
+        state.data = stored;
+        state.dataSource = "this browser";
+        state.collapsed = new Set();
+        build();
+        toast(`Showing this browser's copy — ${stored.people.length} people, not published.`, 5000);
+      }
+    } catch {
+      toast("No usable copy in this browser.", 3600);
+    }
+    return;
+  }
   if (act === "root") {
     const root = state.model.forest.find((n) => n.head)?.cards?.[0]?.person
       || state.model.people.find((p) => !p.father && !p.mother);
@@ -1267,6 +1355,15 @@ function renderAbout() {
         : ""
     }
 
+    <h3>Whose eyes the tree is read through</h3>
+    <p>Every Kalenjin word on a card — <i>apa</i>, <i>ama</i>, <i>kugu</i>, <i>kogo</i>, <i>makigat</i> — is the word
+    <b>that person would use for the one they point at</b>, measured from a single “home person”: currently
+    <b>${esc(state.model.byId.get(state.homeId)?.given || "—")}</b>. Open anyone and press
+    <b>Set as home person</b> to measure the whole tree from them instead. The choice is saved with the tree.</p>
+
+    <h3>Where this page is reading from</h3>
+    <p id="storage-line"></p>
+
     <p>This is a single-page family archive: no accounts, no server. The tree is drawn from one JSON file —
     <code>data/family.json</code> — by a small layout engine that keeps parents centred over their children and
     never lets cousins overlap.</p>
@@ -1307,6 +1404,28 @@ function renderAbout() {
     <p>The old prefix <i>kaap-</i> means <i>the place of</i> — Kaapkuugoo, grandfather's home, is still what Kalenjin
     speakers call Mount Elgon. A name beginning Kap- reads as a homestead: the home of the Kapchesaniak.</p>
   `;
+  storageLine();
+}
+
+function storageLine() {
+  const el = $("#storage-line");
+  if (!el) return;
+  const source = state.dataSource || "the committed file";
+  const map = {
+    turso: "Live database (Turso). Everything you see was read from the family's database, so every device sees the same tree.",
+    database:
+      "Live database (Turso). Everything you see was read from the family's database, so every device sees the same tree.",
+    "this browser":
+      "This browser only. These are edits that were never published — other devices cannot see them. Use <b>More → Publish to the database</b> to send them.",
+    "the committed file":
+      "The committed file, <code>data/family.json</code>. Either this deployment has no database configured yet, or the page is being served as a plain static site.",
+  };
+  el.innerHTML = `${map[source] || `Source: ${esc(source)}.`}
+    ${
+      state.localCopyWaiting
+        ? `<br /><br /><b>There is also an unpublished copy in this browser.</b> Reach it with <b>More → Use this browser's copy</b>, or export it to keep the work.`
+        : ""
+    }`;
 }
 
 /* ───────────────────────────────────────────────────────── keyboard */

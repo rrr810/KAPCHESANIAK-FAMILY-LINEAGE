@@ -1010,7 +1010,35 @@ const UNPLACED = [
   },
 ];
 
-/* ───────────────────────────────────────────────────────────── flattening */
+/* ─────────────────────────────────────────────────────────────────────────────
+   The four households above are written in the notebook with no stated parent.
+   They are drawn under Kiprugut arap Tuga — the head of the pages they appear on —
+   because leaving them out loses real people, and they carry `provisional: true`:
+   a dashed amber card, a "?" badge, and a panel that says the link is inferred.
+   Correct it in one line when the family settles it.
+   ───────────────────────────────────────────────────────────────────────────── */
+for (const household of UNPLACED) {
+  at("Kiprugut Boror Petro arap Tuga").kids.push(
+    p(
+      household.name,
+      {
+        page: household.page,
+        provisional: true,
+        note: `${household.note} Placed provisionally under Kiprugut arap Tuga so that nothing is lost — the notebook never says whose child he is.`,
+      },
+      [],
+    ),
+  );
+  const head = at("Kiprugut Boror Petro arap Tuga").kids.at(-1);
+  head.wives = [
+    w(
+      household.wife,
+      { page: household.page, provisional: true },
+      household.children.map((child) => p(child, { page: household.page })),
+    ),
+  ];
+}
+
 const people = [];
 const used = new Map();
 
@@ -1055,6 +1083,7 @@ function emit(node, father, mother, asWife = false) {
     story: storyOf(node),
     source: normSource(node.page),
     ...(node.placeholder ? { placeholder: true } : {}),
+    ...(node.provisional ? { provisional: true } : {}),
   };
   people.push(person);
 
@@ -1144,6 +1173,12 @@ const data = {
     dialect: "Nandi",
     updated: new Date().toISOString().slice(0, 10),
     isSample: false,
+    /* kin words (apa, kugu, makigat …) are measured from one person. Until the family
+       says who they are, the default is the eldest recorded grandchild of the house the
+       notebook documents most fully — four generations of ancestors above him, which
+       exercises every kinship term from father to great-great-grandmother.
+       Anyone can be made the home person from their own panel. */
+    homePerson: "felix-kipkorir-mutai",
     source: "2020 notebook, pages 8–29 (see records/)",
     noteShort: `From Chesaniak Kogo (17th century) to the children of today — ${people.length} people read out of one notebook.`,
     unplaced: UNPLACED,

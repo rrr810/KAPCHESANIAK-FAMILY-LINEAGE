@@ -8,6 +8,17 @@
     "start": "python3 -m http.server 8000",
     "validate": "node tools/validate.mjs",
     "seed": "node tools/seed-demo.mjs",
-    "photos": "node tools/import-photos.mjs"
+    "photos": "node tools/import-photos.mjs",
+    "dev": "vercel dev",
+    "db:push": "node tools/db-push.mjs",
+    "db:seed": "node tools/db-push.mjs --write --check",
+    "test:db": "node tools/test-db.mjs",
+    "test": "node tools/validate.mjs && node tools/test-db.mjs"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.15.15"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
