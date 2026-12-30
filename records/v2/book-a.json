@@ -120,7 +120,8 @@
     {
       "name": "Kaptich Arap Manyo",
       "gender": "m",
-      "page": "p04"
+      "page": "p04",
+      "note": "Two wives, seventeen children: eight by Tabararo, nine by Taprantich. The summary runs 1 to 10 on page 10 and 11 to 17 at the top of page 11."
     },
     {
       "name": "Kimugun Arap Kirwa",
@@ -425,15 +426,14 @@
       "name": "Grace Cherotich",
       "gender": "f",
       "page": "p08",
-      "doubtful": true,
-      "note": "Page 8 reads 'Grace Cherotich Ruel[?]'."
+      "note": "Clear at full zoom on page 9, alone above the GRAND SONS heading as number 22."
     },
     {
       "name": "Cheboiyo",
       "gender": "m",
       "page": "p09",
       "doubtful": true,
-      "note": "Ink is doubtful at full zoom."
+      "note": "Reads Cheboiyo at full zoom; the middle strokes could be read as Chebosio."
     },
     {
       "name": "Cherono Kobot Siaraga",
@@ -512,7 +512,7 @@
       "gender": "f",
       "page": "p09",
       "doubtful": true,
-      "note": "Surname doubtful at full zoom."
+      "note": "Reads Rosemary Abd- with the last stroke ambiguous at full zoom."
     },
     {
       "name": "Dorothy",
@@ -523,8 +523,7 @@
       "name": "Kimabwai",
       "gender": "m",
       "page": "p09",
-      "doubtful": true,
-      "note": "Ink is doubtful at full zoom."
+      "note": "Clear at full zoom on page 9."
     },
     {
       "name": "Cherwon Kaptich",
@@ -640,11 +639,10 @@
       "page": "p11"
     },
     {
-      "name": "Joho Arap Sang",
+      "name": "John Arap Sang",
       "gender": "m",
       "page": "p11",
-      "doubtful": true,
-      "note": "Ink is doubtful at full zoom."
+      "note": "Read at full zoom on page 11: the first name is John, not Joho. A phone number follows on the same line and is not copied."
     },
     {
       "name": "Kimingeny",
@@ -661,8 +659,7 @@
       "name": "Jane Cheboo",
       "gender": "f",
       "page": "p11",
-      "doubtful": true,
-      "note": "Surname doubtful at full zoom."
+      "note": "Reads Cheboo at full zoom; could be Chebii in another hand — kept as written."
     },
     {
       "name": "Lilan Cherotich",
@@ -985,7 +982,7 @@
         "Elizabeth Kaptich",
         "Mary Kaptich"
       ],
-      "note": "Page 10's own summary stops at ten of the seventeen. Both counts kept."
+      "note": "Nine by Taprantich, the last of them written as 16) Elizabeth and 17) Mary on page 11. Two lines on page 10 were struck and rewritten; the summary settles them as Kimenjo and Chepkurgat."
     },
     {
       "page": "p11",
@@ -1004,7 +1001,7 @@
         "Arusei Arap Mugun",
         "Chepkuto",
         "Nyongio Samoei",
-        "Joho Arap Sang",
+        "John Arap Sang",
         "Kimingeny",
         "Peter Arusei",
         "Jane Cheboo",

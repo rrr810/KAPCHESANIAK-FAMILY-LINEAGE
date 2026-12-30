@@ -3,294 +3,1229 @@
   "_pages": "records/v2/reading-p11-p21.md",
   "founder": null,
   "people": [
-    { "name": "Shadrack Metto", "gender": "m", "page": "p12" },
-    { "name": "Johnathan Metto", "gender": "m", "page": "p12" },
-    { "name": "Esau Metto", "gender": "m", "page": "p12", "note": "Late." },
-    { "name": "Abraham Metto", "gender": "m", "page": "p12" },
-    { "name": "Michael Kipkemboi", "gender": "m", "page": "p12" },
-    { "name": "Chepchirchir", "gender": "f", "page": "p12" },
-    { "name": "Odero Cherono", "gender": "f", "page": "p12" },
-    { "name": "Annah Kibet", "gender": "f", "page": "p12" },
-
-    { "name": "Rosbella", "gender": "f", "page": "p13" },
-    { "name": "Kipserem", "gender": "m", "page": "p13" },
-    { "name": "Chematie", "gender": "f", "page": "p13", "note": "Page 13 summary spells her Chematia." },
-    { "name": "Barnaba Kipkurpat", "gender": "m", "page": "p13" },
-    { "name": "Sigei", "gender": "m", "page": "p13" },
-    { "name": "Chepkoech", "gender": "f", "page": "p13" },
-    { "name": "Tecla", "gender": "f", "page": "p13" },
-    { "name": "Chemesunde", "gender": "f", "page": "p13" },
-    { "name": "Kipsoimo", "gender": "m", "page": "p13" },
-    { "name": "Paul", "gender": "m", "page": "p13" },
-    { "name": "Rosaline", "gender": "f", "page": "p13" },
-    { "name": "Pauline", "gender": "f", "page": "p13" },
-    { "name": "Patrice", "gender": "m", "page": "p13" },
-
-    { "name": "Julia Simatei", "gender": "f", "page": "p14" },
-    { "name": "Philip Letting", "gender": "m", "page": "p14" },
-    { "name": "Leah Tanui", "gender": "f", "page": "p14" },
-    { "name": "Daniel Rotich", "gender": "m", "page": "p14" },
-    { "name": "Dinah Letting", "gender": "f", "page": "p14" },
-    { "name": "Abel Letting", "gender": "m", "page": "p14", "note": "Late." },
-    { "name": "Emily Cheruiyot", "gender": "f", "page": "p14" },
-    { "name": "Martha Chelimo", "gender": "f", "page": "p14" },
-    { "name": "Hellon Serem", "gender": "f", "page": "p14" },
-
-    { "name": "Kobot Arap Bett", "gender": "m", "page": "p14", "note": "Late. The page gives him three wives, although 'Kobot' is usually a woman's prefix — entered as the book has it." },
-    { "name": "Kiprugut Kebenei Sang", "gender": "m", "page": "p14" },
-    { "name": "Susana Chebet Cheruto", "gender": "f", "page": "p14", "doubtful": true, "note": "Page 14 reads 'Susana Che[?] Chebet Cheruto Rot[?]' — two elements cannot be read with certainty." },
-    { "name": "Chebet Sang", "gender": "f", "page": "p14" },
-    { "name": "Kibungei Sang", "gender": "m", "page": "p14" },
-    { "name": "Kipchumba Sang", "gender": "m", "page": "p14" },
-    { "name": "Kipkoech Sang", "gender": "m", "page": "p14" },
-    { "name": "Mika Chebet", "gender": "m", "page": "p14" },
-
-    { "name": "Esther Jemutai", "gender": "f", "page": "p15" },
-    { "name": "Christine Chebaskwony", "gender": "f", "page": "p15", "note": "Page 16 spells her Christine Chebaskitony." },
-    { "name": "Sarah Kile", "gender": "f", "page": "p15" },
-    { "name": "Joseph Cheruiyot", "gender": "m", "page": "p15" },
-    { "name": "Eluid Chepkwony", "gender": "m", "page": "p15" },
-    { "name": "Rosy Chemwor", "gender": "f", "page": "p15" },
-    { "name": "Shadrack Chepkwony", "gender": "m", "page": "p15" },
-    { "name": "Meshack Chepkwony", "gender": "m", "page": "p15" },
-    { "name": "Silah Bett", "gender": "m", "page": "p15", "note": "Page 16: Silah Belt." },
-    { "name": "Peter Kiprop", "gender": "m", "page": "p15" },
-    { "name": "Job Kimurgor", "gender": "m", "page": "p15" },
-    { "name": "Jepketer Bore", "gender": "f", "page": "p15", "note": "Page 16: Jepkator Bore." },
-    { "name": "Jerotich", "gender": "f", "page": "p15" },
-    { "name": "Elizabeth Mitei", "gender": "f", "page": "p15" },
-    { "name": "Bandi Kosgei", "gender": "m", "page": "p15", "note": "The book writes 'Bandi Kosgei/[]Singoei'." },
-    { "name": "Lydia Chepkwonya", "gender": "f", "page": "p15", "note": "Page 16: Lydia Chepkoiya." },
-    { "name": "Philemon Singoei", "gender": "m", "page": "p15", "note": "Page 16: Philimon Singoei." },
-    { "name": "Ben Kosgei Singoei", "gender": "m", "page": "p15" },
-    { "name": "Isaac Chepkwony", "gender": "m", "page": "p15" },
-    { "name": "Henry Cheruiyot", "gender": "m", "page": "p15" },
-    { "name": "Salinai Naibei", "gender": "f", "page": "p15", "note": "Page 16: Salina Naibai." },
-    { "name": "Emily Singoei", "gender": "f", "page": "p15" },
-    { "name": "Samuel Too", "gender": "m", "page": "p15" },
-    { "name": "Jotnal Kosgei", "gender": "m", "page": "p15", "note": "Page 16: Janet Kosgei." },
-    { "name": "Sosthene Cheruiyot", "gender": "f", "page": "p15" },
-    { "name": "Ezekiel Kanus", "gender": "m", "page": "p15" },
-    { "name": "Peter Belt", "gender": "m", "page": "p15" },
-
-    { "name": "Samuel Kimobi Konrr", "gender": "m", "page": "p17", "note": "The page adds 'Lalo — 1 son'." },
-    { "name": "Thomas Kiplagat Koirir", "gender": "m", "page": "p17", "note": "The page adds '1 son'." },
-    { "name": "Willy Kipkoech", "gender": "m", "page": "p17" },
-    { "name": "Priscillah", "gender": "f", "page": "p17" },
-    { "name": "Jacob Kiplel", "gender": "m", "page": "p17" },
-    { "name": "Benjamin Kipyego", "gender": "m", "page": "p17" },
-    { "name": "David Kipkurgat", "gender": "m", "page": "p17" },
-    { "name": "Dorcas Cherbp", "gender": "f", "page": "p17", "doubtful": true, "note": "Surname doubtful at full zoom." },
-
-    { "name": "Jackson Kiprono", "gender": "m", "page": "p17" },
-    { "name": "Vincent Kiptum", "gender": "m", "page": "p17" },
-    { "name": "Sady Cherotich", "gender": "f", "page": "p17", "doubtful": true, "note": "First name doubtful at full zoom." },
-    { "name": "Esau Kimisik", "gender": "m", "page": "p17" },
-    { "name": "Sylvester Kipchumba", "gender": "m", "page": "p17" },
-    { "name": "David Kipchembo", "gender": "m", "page": "p17" },
-    { "name": "Evayne Chepkoech", "gender": "f", "page": "p17" },
-    { "name": "Rose Chepkogei", "gender": "f", "page": "p17" },
-
-    { "name": "Cherobon Martine", "gender": "m", "page": "p18" },
-    { "name": "Kibot Simon", "gender": "m", "page": "p18" },
-    { "name": "Kimanyo Noel", "gender": "m", "page": "p18" },
-    { "name": "Sigei Annie", "gender": "f", "page": "p18" },
-    { "name": "Chiri Rose", "gender": "f", "page": "p18" },
-    { "name": "Chelimo Lilian", "gender": "f", "page": "p18" },
-    { "name": "Jane Chepkener", "gender": "f", "page": "p18" },
-    { "name": "Chepkosgei Joan", "gender": "f", "page": "p18" },
-    { "name": "Chebwambok Magrate", "gender": "f", "page": "p18" },
-
-    { "name": "John Mukuros Arap Rugut", "gender": "m", "page": "p18", "born": 1939, "died": 2026,
-      "note": "Nambi Hills. The book dates him 1939 - 2026, the only dates in it besides his wife's." },
-    { "name": "Magdalene Rugut", "gender": "f", "page": "p18", "born": 1944, "died": 2025,
-      "note": "The book dates her 1944 to 2025." },
-    { "name": "Sedrut Chepkemboi", "gender": "f", "page": "p18" },
-    { "name": "Leah Cherono", "gender": "f", "page": "p18" },
-    { "name": "Abraham Kipchumba", "gender": "m", "page": "p18" },
-    { "name": "Amos Kiprop", "gender": "m", "page": "p18" },
-    { "name": "Chepkoech Adha", "gender": "f", "page": "p18" },
-    { "name": "Chebichiny Rose", "gender": "f", "page": "p18" },
-    { "name": "Chelegat Ruth", "gender": "f", "page": "p18" },
-
-    { "name": "Felix Kipkorir Mutai", "gender": "m", "page": "p18" },
-    { "name": "Chemesunde Esther", "gender": "f", "page": "p18" },
-    { "name": "Aron Kipngetich Mutai", "gender": "m", "page": "p18",
-      "note": "Written plainly as Aron Kipngetich. The 2020 book's 'Kipngatiuk' is a different reading of the same name and stays in the corrections log." },
-    { "name": "Albert Kipkosgei Rugut", "gender": "m", "page": "p18" },
-    { "name": "Cheruto", "gender": "f", "page": "p18" },
-    { "name": "Franco Mutai", "gender": "m", "page": "p18" },
-
-    { "name": "Joyce Chebwambok", "gender": "f", "page": "p19" },
-    { "name": "Kipngetich Rugut", "gender": "m", "page": "p19", "note": "Late." },
-    { "name": "Mary Rugut", "gender": "f", "page": "p19", "note": "Late." },
-    { "name": "Angela", "gender": "f", "page": "p19" },
-    { "name": "Chebet", "gender": "f", "page": "p19" },
-
-    { "name": "Victor Kiplagat", "gender": "m", "page": "p19" },
-    { "name": "Alexander Kiplarbai", "gender": "m", "page": "p19", "doubtful": true, "note": "Surname doubtful at full zoom." },
-    { "name": "Paul Kimurgor", "gender": "m", "page": "p19" },
-    { "name": "Henry Kibet", "gender": "m", "page": "p19" },
-    { "name": "Magret Chiri", "gender": "f", "page": "p19" },
-    { "name": "Joyce Cherobon", "gender": "f", "page": "p19" },
-
-    { "name": "Chepkoech Irene", "gender": "f", "page": "p19" },
-    { "name": "Kipleliong Abraham", "gender": "m", "page": "p19" },
-    { "name": "Kipruto Solomon", "gender": "m", "page": "p19", "doubtful": true, "note": "First element doubtful at full zoom." },
-    { "name": "Tom John Kipkorir", "gender": "m", "page": "p19" },
-    { "name": "Chebet Dorcas", "gender": "f", "page": "p19" },
-    { "name": "Chemutai Damaris", "gender": "f", "page": "p19" },
-
-    { "name": "Tunui Kipketer Rugut", "gender": "m", "page": "p19", "note": "Mulango. The book gives his house but never says whose son he is." },
-    { "name": "Haron Kipruto", "gender": "m", "page": "p19" },
-    { "name": "Susan Chepkoech", "gender": "f", "page": "p19" },
-    { "name": "Faith Chemurgor", "gender": "f", "page": "p19" },
-    { "name": "Abraham Kiptum", "gender": "m", "page": "p19" },
-
-    { "name": "Judy Chepkoech", "gender": "f", "page": "p20" },
-    { "name": "Priscillah Chepketing", "gender": "f", "page": "p20" },
-    { "name": "Silas Kipkorir", "gender": "m", "page": "p20" },
-    { "name": "Alice Chepngetich", "gender": "f", "page": "p20" },
-    { "name": "Samson Kiptoo", "gender": "m", "page": "p20" },
-
-    { "name": "Roberth Kipchumba", "gender": "m", "page": "p20" },
-    { "name": "Irene Cherono", "gender": "f", "page": "p20" },
-    { "name": "Gladys Cherop", "gender": "f", "page": "p20" },
-    { "name": "Isaac Kipkosgei", "gender": "m", "page": "p20" },
-    { "name": "Mercy Chepkemoi", "gender": "f", "page": "p20" },
-    { "name": "Emanuel Kiplagat", "gender": "m", "page": "p20" },
-    { "name": "Denis Kimutai", "gender": "m", "page": "p20" },
-
-    { "name": "Ambrose Tarus", "gender": "m", "page": "p20" },
-    { "name": "Christine Chepkemboi", "gender": "f", "page": "p20" },
-    { "name": "Athanus Tarus", "gender": "m", "page": "p20" },
-    { "name": "Viola Chepleting", "gender": "f", "page": "p20" },
-    { "name": "Tecla Chelimo", "gender": "f", "page": "p20" },
-    { "name": "Margaret Chesotik", "gender": "f", "page": "p20", "doubtful": true, "note": "Surname doubtful at full zoom." },
-
-    { "name": "Caroline Chumba", "gender": "f", "page": "p21" },
-    { "name": "Emanuel Kipkosgei", "gender": "m", "page": "p21" },
-    { "name": "Lilian Chumba", "gender": "f", "page": "p21" },
-    { "name": "Edwin Kiplimo", "gender": "m", "page": "p21" },
-    { "name": "Stellah Chemeli", "gender": "f", "page": "p21" },
-
-    { "name": "Susan Cheptoo", "gender": "f", "page": "p21" },
-    { "name": "Elias Kimaru", "gender": "m", "page": "p21" },
-    { "name": "Maryline Cherobon", "gender": "f", "page": "p21" },
-    { "name": "Mercy Chepkoech", "gender": "f", "page": "p21" },
-    { "name": "Faith Chepkorir", "gender": "f", "page": "p21" },
-
-    { "name": "Stephen Kimarwa Chumba", "gender": "m", "page": "p21", "note": "The book gives his house but not his father. Lelwak." },
-    { "name": "Victorine Chemutai", "gender": "f", "page": "p21" },
-    { "name": "Joan Chebet", "gender": "f", "page": "p21" },
-    { "name": "Rhoda Chepkosgei", "gender": "f", "page": "p21" },
-    { "name": "Amos Kipkoech", "gender": "m", "page": "p21" },
-    { "name": "Hoseah Kiptoo", "gender": "m", "page": "p21" },
-    { "name": "Fransiscar Chelimo", "gender": "f", "page": "p21" },
-    { "name": "Abigail Chepleting", "gender": "f", "page": "p21", "note": "The writer first wrote 'Aboiga' and struck it out." },
-    { "name": "Noel Kimeli", "gender": "m", "page": "p21" },
-    { "name": "Anthony Kipchumba Jnr", "gender": "m", "page": "p21" }
+    {
+      "name": "Shadrack Metto",
+      "gender": "m",
+      "page": "p12"
+    },
+    {
+      "name": "Johnathan Metto",
+      "gender": "m",
+      "page": "p12"
+    },
+    {
+      "name": "Esau Metto",
+      "gender": "m",
+      "page": "p12",
+      "note": "Late."
+    },
+    {
+      "name": "Abraham Metto",
+      "gender": "m",
+      "page": "p12"
+    },
+    {
+      "name": "Michael Kipkemboi",
+      "gender": "m",
+      "page": "p12"
+    },
+    {
+      "name": "Chepchirchir",
+      "gender": "f",
+      "page": "p12"
+    },
+    {
+      "name": "Odero Cherono",
+      "gender": "f",
+      "page": "p12"
+    },
+    {
+      "name": "Annah Kibet",
+      "gender": "f",
+      "page": "p12"
+    },
+    {
+      "name": "Rosbella",
+      "gender": "f",
+      "page": "p13"
+    },
+    {
+      "name": "Kipserem",
+      "gender": "m",
+      "page": "p13"
+    },
+    {
+      "name": "Chematie",
+      "gender": "f",
+      "page": "p13",
+      "note": "Page 13 summary spells her Chematia."
+    },
+    {
+      "name": "Barnaba Kipkurpat",
+      "gender": "m",
+      "page": "p13"
+    },
+    {
+      "name": "Sigei",
+      "gender": "m",
+      "page": "p13"
+    },
+    {
+      "name": "Chepkoech",
+      "gender": "f",
+      "page": "p13"
+    },
+    {
+      "name": "Tecla",
+      "gender": "f",
+      "page": "p13"
+    },
+    {
+      "name": "Chemesunde",
+      "gender": "f",
+      "page": "p13"
+    },
+    {
+      "name": "Kipsoimo",
+      "gender": "m",
+      "page": "p13"
+    },
+    {
+      "name": "Paul",
+      "gender": "m",
+      "page": "p13"
+    },
+    {
+      "name": "Rosaline",
+      "gender": "f",
+      "page": "p13"
+    },
+    {
+      "name": "Pauline",
+      "gender": "f",
+      "page": "p13"
+    },
+    {
+      "name": "Patrice",
+      "gender": "m",
+      "page": "p13"
+    },
+    {
+      "name": "Julia Simatei",
+      "gender": "f",
+      "page": "p14"
+    },
+    {
+      "name": "Philip Letting",
+      "gender": "m",
+      "page": "p14"
+    },
+    {
+      "name": "Leah Tanui",
+      "gender": "f",
+      "page": "p14"
+    },
+    {
+      "name": "Daniel Rotich",
+      "gender": "m",
+      "page": "p14"
+    },
+    {
+      "name": "Dinah Letting",
+      "gender": "f",
+      "page": "p14"
+    },
+    {
+      "name": "Abel Letting",
+      "gender": "m",
+      "page": "p14",
+      "note": "Late."
+    },
+    {
+      "name": "Emily Cheruiyot",
+      "gender": "f",
+      "page": "p14"
+    },
+    {
+      "name": "Martha Chelimo",
+      "gender": "f",
+      "page": "p14"
+    },
+    {
+      "name": "Hellon Serem",
+      "gender": "f",
+      "page": "p14"
+    },
+    {
+      "name": "Kobot Arap Bett",
+      "gender": "m",
+      "page": "p14",
+      "note": "Late. The page gives him three wives, although 'Kobot' is usually a woman's prefix — entered as the book has it."
+    },
+    {
+      "name": "Kiprugut Kebenei Sang",
+      "gender": "m",
+      "page": "p14"
+    },
+    {
+      "name": "Susana Chebet Cheruto",
+      "gender": "f",
+      "page": "p14",
+      "doubtful": true,
+      "note": "Read at full zoom: a word after Susana is struck through, then Cheuto Rot- runs into a phone number that is not copied. Left doubtful."
+    },
+    {
+      "name": "Chebet Sang",
+      "gender": "f",
+      "page": "p14"
+    },
+    {
+      "name": "Kibungei Sang",
+      "gender": "m",
+      "page": "p14"
+    },
+    {
+      "name": "Kipchumba Sang",
+      "gender": "m",
+      "page": "p14"
+    },
+    {
+      "name": "Kipkoech Sang",
+      "gender": "m",
+      "page": "p14"
+    },
+    {
+      "name": "Mika Chebet",
+      "gender": "m",
+      "page": "p14"
+    },
+    {
+      "name": "Esther Jemutai",
+      "gender": "f",
+      "page": "p15"
+    },
+    {
+      "name": "Christine Chebaskwony",
+      "gender": "f",
+      "page": "p15",
+      "note": "Page 16 spells her Christine Chebaskitony."
+    },
+    {
+      "name": "Sarah Kile",
+      "gender": "f",
+      "page": "p15"
+    },
+    {
+      "name": "Joseph Cheruiyot",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Eluid Chepkwony",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Rosy Chemwor",
+      "gender": "f",
+      "page": "p15"
+    },
+    {
+      "name": "Shadrack Chepkwony",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Meshack Chepkwony",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Silah Bett",
+      "gender": "m",
+      "page": "p15",
+      "note": "Page 16: Silah Belt."
+    },
+    {
+      "name": "Peter Kiprop",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Job Kimurgor",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Jepketer Bore",
+      "gender": "f",
+      "page": "p15",
+      "note": "Page 16: Jepkator Bore."
+    },
+    {
+      "name": "Jerotich",
+      "gender": "f",
+      "page": "p15"
+    },
+    {
+      "name": "Elizabeth Mitei",
+      "gender": "f",
+      "page": "p15"
+    },
+    {
+      "name": "Bandi Kosgei",
+      "gender": "m",
+      "page": "p15",
+      "note": "The book writes 'Bandi Kosgei/[]Singoei'."
+    },
+    {
+      "name": "Lydia Chepkwonya",
+      "gender": "f",
+      "page": "p15",
+      "note": "Page 16: Lydia Chepkoiya."
+    },
+    {
+      "name": "Philemon Singoei",
+      "gender": "m",
+      "page": "p15",
+      "note": "Page 16: Philimon Singoei."
+    },
+    {
+      "name": "Ben Kosgei Singoei",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Isaac Chepkwony",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Henry Cheruiyot",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Salinai Naibei",
+      "gender": "f",
+      "page": "p15",
+      "note": "Page 16: Salina Naibai."
+    },
+    {
+      "name": "Emily Singoei",
+      "gender": "f",
+      "page": "p15"
+    },
+    {
+      "name": "Samuel Too",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Jotnal Kosgei",
+      "gender": "m",
+      "page": "p15",
+      "note": "Page 16: Janet Kosgei."
+    },
+    {
+      "name": "Sosthene Cheruiyot",
+      "gender": "f",
+      "page": "p15"
+    },
+    {
+      "name": "Ezekiel Kanus",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Peter Belt",
+      "gender": "m",
+      "page": "p15"
+    },
+    {
+      "name": "Samuel Kimobi Konrr",
+      "gender": "m",
+      "page": "p17",
+      "note": "The page adds 'Lalo — 1 son'."
+    },
+    {
+      "name": "Thomas Kiplagat Koirir",
+      "gender": "m",
+      "page": "p17",
+      "note": "The page adds '1 son'."
+    },
+    {
+      "name": "Willy Kipkoech",
+      "gender": "m",
+      "page": "p17"
+    },
+    {
+      "name": "Priscillah",
+      "gender": "f",
+      "page": "p17"
+    },
+    {
+      "name": "Jacob Kiplel",
+      "gender": "m",
+      "page": "p17"
+    },
+    {
+      "name": "Benjamin Kipyego",
+      "gender": "m",
+      "page": "p17"
+    },
+    {
+      "name": "David Kipkurgat",
+      "gender": "m",
+      "page": "p17"
+    },
+    {
+      "name": "Dorcas Cherbp",
+      "gender": "f",
+      "page": "p17",
+      "doubtful": true,
+      "note": "Read at full zoom: the surname ends in a loop that reads p or b — Cherop if p, Cherbp if b. Left doubtful."
+    },
+    {
+      "name": "Jackson Kiprono",
+      "gender": "m",
+      "page": "p17"
+    },
+    {
+      "name": "Vincent Kiptum",
+      "gender": "m",
+      "page": "p17"
+    },
+    {
+      "name": "Sady Cherotich",
+      "gender": "f",
+      "page": "p17",
+      "doubtful": true,
+      "note": "Read at full zoom: the surname could be Cherotich or Cherotek. Left doubtful."
+    },
+    {
+      "name": "Esau Kimisik",
+      "gender": "m",
+      "page": "p17"
+    },
+    {
+      "name": "Sylvester Kipchumba",
+      "gender": "m",
+      "page": "p17"
+    },
+    {
+      "name": "David Kipchembo",
+      "gender": "m",
+      "page": "p17"
+    },
+    {
+      "name": "Evayne Chepkoech",
+      "gender": "f",
+      "page": "p17"
+    },
+    {
+      "name": "Rose Chepkogei",
+      "gender": "f",
+      "page": "p17"
+    },
+    {
+      "name": "Cherobon Martine",
+      "gender": "m",
+      "page": "p18"
+    },
+    {
+      "name": "Kibot Simon",
+      "gender": "m",
+      "page": "p18"
+    },
+    {
+      "name": "Kimanyo Noel",
+      "gender": "m",
+      "page": "p18"
+    },
+    {
+      "name": "Sigei Annie",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Chiri Rose",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Chelimo Lilian",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Jane Chepkener",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Chepkosgei Joan",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Chebwambok Magrate",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "John Mukuros Arap Rugut",
+      "gender": "m",
+      "page": "p18",
+      "born": 1939,
+      "died": 2026,
+      "note": "Nambi Hills. The book dates him 1939 - 2026, the only dates in it besides his wife's."
+    },
+    {
+      "name": "Magdalene Rugut",
+      "gender": "f",
+      "page": "p18",
+      "born": 1944,
+      "died": 2025,
+      "note": "The book dates her 1944 to 2025."
+    },
+    {
+      "name": "Sedrut Chepkemboi",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Leah Cherono",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Abraham Kipchumba",
+      "gender": "m",
+      "page": "p18"
+    },
+    {
+      "name": "Amos Kiprop",
+      "gender": "m",
+      "page": "p18"
+    },
+    {
+      "name": "Chepkoech Adha",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Chebichiny Rose",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Chelegat Ruth",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Felix Kipkorir Mutai",
+      "gender": "m",
+      "page": "p18"
+    },
+    {
+      "name": "Chemesunde Esther",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Aron Kipngetich Mutai",
+      "gender": "m",
+      "page": "p18",
+      "note": "Written plainly as Aron Kipngetich. The 2020 book's 'Kipngatiuk' is a different reading of the same name and stays in the corrections log."
+    },
+    {
+      "name": "Albert Kipkosgei Rugut",
+      "gender": "m",
+      "page": "p18"
+    },
+    {
+      "name": "Cheruto",
+      "gender": "f",
+      "page": "p18"
+    },
+    {
+      "name": "Franco Mutai",
+      "gender": "m",
+      "page": "p18"
+    },
+    {
+      "name": "Joyce Chebwambok",
+      "gender": "f",
+      "page": "p19"
+    },
+    {
+      "name": "Kipngetich Rugut",
+      "gender": "m",
+      "page": "p19",
+      "note": "Late."
+    },
+    {
+      "name": "Mary Rugut",
+      "gender": "f",
+      "page": "p19",
+      "note": "Late."
+    },
+    {
+      "name": "Angela",
+      "gender": "f",
+      "page": "p19"
+    },
+    {
+      "name": "Chebet",
+      "gender": "f",
+      "page": "p19"
+    },
+    {
+      "name": "Victor Kiplagat",
+      "gender": "m",
+      "page": "p19"
+    },
+    {
+      "name": "Alexander Kiptarbei",
+      "gender": "m",
+      "page": "p19",
+      "note": "Read at full zoom on page 19: Kiptarbei — the earlier reading 'Kiplarbai' missed the t and the crossing of the b."
+    },
+    {
+      "name": "Paul Kimurgor",
+      "gender": "m",
+      "page": "p19"
+    },
+    {
+      "name": "Henry Kibet",
+      "gender": "m",
+      "page": "p19"
+    },
+    {
+      "name": "Magret Chiri",
+      "gender": "f",
+      "page": "p19"
+    },
+    {
+      "name": "Joyce Cherobon",
+      "gender": "f",
+      "page": "p19"
+    },
+    {
+      "name": "Chepkoech Irene",
+      "gender": "f",
+      "page": "p19"
+    },
+    {
+      "name": "Kipleliong Abraham",
+      "gender": "m",
+      "page": "p19"
+    },
+    {
+      "name": "Kipruto Solomon",
+      "gender": "m",
+      "page": "p19",
+      "note": "Clear at full zoom on page 19."
+    },
+    {
+      "name": "Tom John Kipkorir",
+      "gender": "m",
+      "page": "p19"
+    },
+    {
+      "name": "Chebet Dorcas",
+      "gender": "f",
+      "page": "p19"
+    },
+    {
+      "name": "Chemutai Damaris",
+      "gender": "f",
+      "page": "p19"
+    },
+    {
+      "name": "Tunui Kipketer Rugut",
+      "gender": "m",
+      "page": "p19",
+      "note": "Mulango. The book gives his house but never says whose son he is."
+    },
+    {
+      "name": "Haron Kipruto",
+      "gender": "m",
+      "page": "p19"
+    },
+    {
+      "name": "Susan Chepkoech",
+      "gender": "f",
+      "page": "p19"
+    },
+    {
+      "name": "Faith Chemurgor",
+      "gender": "f",
+      "page": "p19"
+    },
+    {
+      "name": "Abraham Kiptum",
+      "gender": "m",
+      "page": "p19"
+    },
+    {
+      "name": "Judy Chepkoech",
+      "gender": "f",
+      "page": "p20"
+    },
+    {
+      "name": "Priscillah Chepketing",
+      "gender": "f",
+      "page": "p20"
+    },
+    {
+      "name": "Silas Kipkorir",
+      "gender": "m",
+      "page": "p20"
+    },
+    {
+      "name": "Alice Chepngetich",
+      "gender": "f",
+      "page": "p20"
+    },
+    {
+      "name": "Samson Kiptoo",
+      "gender": "m",
+      "page": "p20"
+    },
+    {
+      "name": "Roberth Kipchumba",
+      "gender": "m",
+      "page": "p20"
+    },
+    {
+      "name": "Irene Cherono",
+      "gender": "f",
+      "page": "p20"
+    },
+    {
+      "name": "Gladys Cherop",
+      "gender": "f",
+      "page": "p20"
+    },
+    {
+      "name": "Isaac Kipkosgei",
+      "gender": "m",
+      "page": "p20"
+    },
+    {
+      "name": "Mercy Chepkemoi",
+      "gender": "f",
+      "page": "p20"
+    },
+    {
+      "name": "Emanuel Kiplagat",
+      "gender": "m",
+      "page": "p20"
+    },
+    {
+      "name": "Denis Kimutai",
+      "gender": "m",
+      "page": "p20"
+    },
+    {
+      "name": "Ambrose Tarus",
+      "gender": "m",
+      "page": "p20"
+    },
+    {
+      "name": "Christine Chepkemboi",
+      "gender": "f",
+      "page": "p20"
+    },
+    {
+      "name": "Athanus Tarus",
+      "gender": "m",
+      "page": "p20"
+    },
+    {
+      "name": "Viola Chepleting",
+      "gender": "f",
+      "page": "p20"
+    },
+    {
+      "name": "Tecla Chelimo",
+      "gender": "f",
+      "page": "p20"
+    },
+    {
+      "name": "Margaret Chesotik",
+      "gender": "f",
+      "page": "p20",
+      "note": "Clear at full zoom on page 20."
+    },
+    {
+      "name": "Caroline Chumba",
+      "gender": "f",
+      "page": "p21"
+    },
+    {
+      "name": "Emanuel Kipkosgei",
+      "gender": "m",
+      "page": "p21"
+    },
+    {
+      "name": "Lilian Chumba",
+      "gender": "f",
+      "page": "p21"
+    },
+    {
+      "name": "Edwin Kiplimo",
+      "gender": "m",
+      "page": "p21"
+    },
+    {
+      "name": "Stellah Chemeli",
+      "gender": "f",
+      "page": "p21"
+    },
+    {
+      "name": "Susan Cheptoo",
+      "gender": "f",
+      "page": "p21"
+    },
+    {
+      "name": "Elias Kimaru",
+      "gender": "m",
+      "page": "p21"
+    },
+    {
+      "name": "Maryline Cherobon",
+      "gender": "f",
+      "page": "p21"
+    },
+    {
+      "name": "Mercy Chepkoech",
+      "gender": "f",
+      "page": "p21"
+    },
+    {
+      "name": "Faith Chepkorir",
+      "gender": "f",
+      "page": "p21"
+    },
+    {
+      "name": "Stephen Kimarwa Chumba",
+      "gender": "m",
+      "page": "p21",
+      "note": "The book gives his house but not his father. Lelwak."
+    },
+    {
+      "name": "Victorine Chemutai",
+      "gender": "f",
+      "page": "p21"
+    },
+    {
+      "name": "Joan Chebet",
+      "gender": "f",
+      "page": "p21"
+    },
+    {
+      "name": "Rhoda Chepkosgei",
+      "gender": "f",
+      "page": "p21"
+    },
+    {
+      "name": "Amos Kipkoech",
+      "gender": "m",
+      "page": "p21"
+    },
+    {
+      "name": "Hoseah Kiptoo",
+      "gender": "m",
+      "page": "p21"
+    },
+    {
+      "name": "Fransiscar Chelimo",
+      "gender": "f",
+      "page": "p21"
+    },
+    {
+      "name": "Abigail Chepleting",
+      "gender": "f",
+      "page": "p21",
+      "note": "The writer first wrote 'Aboiga' and struck it out."
+    },
+    {
+      "name": "Noel Kimeli",
+      "gender": "m",
+      "page": "p21"
+    },
+    {
+      "name": "Anthony Kipchumba Jnr",
+      "gender": "m",
+      "page": "p21"
+    }
   ],
   "unions": [
-    { "page": "p12", "head": "Johana Arap Manyo", "wife": "Christina Manyo",
-      "children": ["Shadrack Metto", "Johnathan Metto", "Esau Metto", "Abraham Metto"] },
-    { "page": "p12", "head": "Johana Arap Manyo", "wife": "Coreby Manyo",
-      "children": ["Michael Kipkemboi", "Chepchirchir", "Odero Cherono", "Annah Kibet"] },
-    { "page": "p12", "head": "Naftali Arap Manyo", "wife": "Martha Manyo",
-      "children": ["Stephen Kirwa", "Julia Cherono", "Nelly Sigei", "Joyce Chepchirchir", "Kenedy Metto", "Evans Koech"] },
-
-    { "page": "p13", "head": "Kiptoo Barkewet Arap Bek", "wife": "Kobot Nyalelei",
-      "children": ["Rosbella", "Kipserem", "Chematie", "Barnaba Kipkurpat", "Sigei", "Chepkoech", "Tecla"],
-      "note": "Line 8 is left blank." },
-    { "page": "p13", "head": "Kiptoo Barkewet Arap Bek", "wife": "Kobot Chemesunde",
-      "children": ["Chemesunde", "Kipsoimo", "Paul", "Rosaline", "Pauline", "Patrice"] },
-
-    { "page": "p14", "head": "Petro Kipketing Arap Beki", "wife": "Salome Cheruto",
-      "children": ["Julia Simatei", "Philip Letting", "Leah Tanui", "Daniel Rotich", "Dinah Letting",
-                   "Abel Letting", "Emily Cheruiyot", "Martha Chelimo", "Hellon Serem"] },
-
-    { "page": "p14", "head": "Kobot Arap Bett", "wife": "Ludia Sang",
-      "children": ["Kiprugut Kebenei Sang", "Susana Chebet Cheruto"] },
-    { "page": "p14", "head": "Kobot Arap Bett", "wife": "Hellena Sang",
-      "children": ["Chebet Sang", "Kibungei Sang"] },
-    { "page": "p14", "head": "Kobot Arap Bett", "wife": "Bunice Sang",
-      "children": ["Kipchumba Sang", "Kipkoech Sang", "Mika Chebet"] },
-
-    { "page": "p15", "head": "Malakwen Arap Singuei", "wife": "Jane Singoei",
-      "children": ["Esther Jemutai", "Christine Chebaskwony", "Sarah Kile", "Joseph Cheruiyot", "Eluid Chepkwony",
-                   "Rosy Chemwor", "Shadrack Chepkwony", "Meshack Chepkwony", "Silah Bett", "Peter Kiprop",
-                   "Job Kimurgor", "Jepketer Bore", "Jerotich"] },
-    { "page": "p15", "head": "Malakwen Arap Singuei", "wife": "Rebaca Singoei",
-      "children": ["Elizabeth Mitei", "Bandi Kosgei", "Lydia Chepkwonya", "Philemon Singoei", "Ben Kosgei Singoei",
-                   "Isaac Chepkwony", "Henry Cheruiyot", "Salinai Naibei", "Emily Singoei", "Samuel Too",
-                   "Jotnal Kosgei", "Sosthene Cheruiyot", "Ezekiel Kanus", "Peter Belt"],
-      "note": "Thirteen and fourteen make twenty-seven, and page 16's summary carries twenty-seven — the only house in the book that balances." },
-
-    { "page": "p17", "head": "Kipkorir Arap Mugun", "wife": "Rebecca Mugun",
-      "children": ["Samuel Kimobi Konrr", "Thomas Kiplagat Koirir", "Willy Kipkoech", "Priscillah",
-                   "Jacob Kiplel", "Benjamin Kipyego", "David Kipkurgat", "Dorcas Cherbp"],
-      "note": "Mukundoi." },
-
-    { "page": "p17", "head": "Kiptamui Arap Martin", "wife": "Anna Cheptabut",
-      "children": ["Jackson Kiprono", "Vincent Kiptum", "Sady Cherotich", "Esau Kimisik",
-                   "Sylvester Kipchumba", "David Kipchembo", "Evayne Chepkoech", "Rose Chepkogei"] },
-
-    { "page": "p18", "head": "Kiberen Arap Rugut", "wife": "Basiliza",
-      "children": ["Cherobon Martine", "Kibot Simon", "Kimanyo Noel", "Sigei Annie", "Chiri Rose",
-                   "Chelimo Lilian", "Jane Chepkener", "Chepkosgei Joan", "Chebwambok Magrate"] },
-
-    { "page": "p18", "head": "John Mukuros Arap Rugut", "wife": "Magdalene Rugut",
-      "children": ["Sedrut Chepkemboi", "Leah Cherono", "Abraham Kipchumba", "Amos Kiprop",
-                   "Chepkoech Adha", "Chebichiny Rose", "Chelegat Ruth"],
-      "note": "Nambi Hills. Line 8 is left blank." },
-
-    { "page": "p18", "head": "Peter Rugut Kimutai", "wife": "Rosebella Rugut",
-      "children": ["Felix Kipkorir Mutai", "Chemesunde Esther", "Aron Kipngetich Mutai",
-                   "Albert Kipkosgei Rugut", "Cheruto", "Franco Mutai"],
-      "note": "Lelwak. Our house." },
-
-    { "page": "p19", "head": "Philip Kipkereng Rugut", "wife": "Romana",
-      "children": ["Joyce Chebwambok", "Kipngetich Rugut", "Mary Rugut", "Angela", "Chebet"],
-      "note": "Marked late, with no date given." },
-
-    { "page": "p19", "head": "Simon Kosit", "wife": "Paulina Kosut",
-      "children": ["Victor Kiplagat", "Alexander Kiplarbai", "Paul Kimurgor", "Henry Kibet",
-                   "Magret Chiri", "Joyce Cherobon"],
-      "note": "Page 19 writes him Simion Kosut. Page 6 also names a Simon Kosut under Tabusambu; the house is attached here because page 19 sits among Kiprugut's sons. Two men or one, the family can say." },
-
-    { "page": "p19", "head": "Lucas Too", "wife": "Rozbella Too",
-      "children": ["Chepkoech Irene", "Kipleliong Abraham", "Kipruto Solomon", "Tom John Kipkorir",
-                   "Chebet Dorcas", "Chemutai Damaris"],
-      "note": "Cheptiret." },
-
-    { "page": "p19", "head": "Tunui Kipketer Rugut", "wife": "Anna Rugut",
-      "children": ["Haron Kipruto", "Susan Chepkoech", "Faith Chemurgor", "Abraham Kiptum"],
-      "note": "Mulango." },
-
-    { "page": "p20", "head": "Joseph Kipserem Rugut", "wife": "Esther Rugut",
-      "children": ["Judy Chepkoech", "Priscillah Chepketing", "Silas Kipkorir", "Alice Chepngetich", "Samson Kiptoo"],
-      "note": "Cherire." },
-
-    { "page": "p20", "head": "Jonathan Malakwen Rugut", "wife": "Susana",
-      "children": ["Roberth Kipchumba", "Irene Cherono", "Gladys Cherop", "Isaac Kipkosgei",
-                   "Mercy Chepkemoi", "Emanuel Kiplagat", "Denis Kimutai"] },
-
-    { "page": "p20", "head": "Nicholas Arap Chumba", "wife": "Florence Tolam",
-      "children": ["Ambrose Tarus", "Christine Chepkemboi", "Athanus Tarus", "Viola Chepleting",
-                   "Tecla Chelimo", "Margaret Chesotik"],
-      "note": "Lelwak. Late." },
-
-    { "page": "p21", "head": "Sylvester Arap Chumba", "wife": "Ascar Chumba",
-      "children": ["Caroline Chumba", "Emanuel Kipkosgei", "Lilian Chumba", "Edwin Kiplimo", "Stellah Chemeli"],
-      "note": "Lelwak." },
-
-    { "page": "p21", "head": "Pius Chumba", "wife": "Hellen Chumba",
-      "children": ["Susan Cheptoo", "Elias Kimaru", "Maryline Cherobon", "Mercy Chepkoech", "Faith Chepkorir"],
-      "note": "Lelwak." },
-
-    { "page": "p21", "head": "Stephen Kimarwa Chumba", "wife": "Atwinc Chebotip Chumba",
-      "children": ["Victorine Chemutai", "Joan Chebet", "Rhoda Chepkosgei", "Amos Kipkoech", "Hoseah Kiptoo",
-                   "Fransiscar Chelimo", "Abigail Chepleting", "Noel Kimeli", "Anthony Kipchumba Jnr"],
-      "note": "The wife's first name cannot be read with certainty." }
+    {
+      "page": "p12",
+      "head": "Johana Arap Manyo",
+      "wife": "Christina Manyo",
+      "children": [
+        "Shadrack Metto",
+        "Johnathan Metto",
+        "Esau Metto",
+        "Abraham Metto"
+      ]
+    },
+    {
+      "page": "p12",
+      "head": "Johana Arap Manyo",
+      "wife": "Coreby Manyo",
+      "children": [
+        "Michael Kipkemboi",
+        "Chepchirchir",
+        "Odero Cherono",
+        "Annah Kibet"
+      ]
+    },
+    {
+      "page": "p12",
+      "head": "Naftali Arap Manyo",
+      "wife": "Martha Manyo",
+      "children": [
+        "Stephen Kirwa",
+        "Julia Cherono",
+        "Nelly Sigei",
+        "Joyce Chepchirchir",
+        "Kenedy Metto",
+        "Evans Koech"
+      ]
+    },
+    {
+      "page": "p13",
+      "head": "Kiptoo Barkewet Arap Bek",
+      "wife": "Kobot Nyalelei",
+      "children": [
+        "Rosbella",
+        "Kipserem",
+        "Chematie",
+        "Barnaba Kipkurpat",
+        "Sigei",
+        "Chepkoech",
+        "Tecla"
+      ],
+      "note": "Line 8 is left blank."
+    },
+    {
+      "page": "p13",
+      "head": "Kiptoo Barkewet Arap Bek",
+      "wife": "Kobot Chemesunde",
+      "children": [
+        "Chemesunde",
+        "Kipsoimo",
+        "Paul",
+        "Rosaline",
+        "Pauline",
+        "Patrice"
+      ]
+    },
+    {
+      "page": "p14",
+      "head": "Petro Kipketing Arap Beki",
+      "wife": "Salome Cheruto",
+      "children": [
+        "Julia Simatei",
+        "Philip Letting",
+        "Leah Tanui",
+        "Daniel Rotich",
+        "Dinah Letting",
+        "Abel Letting",
+        "Emily Cheruiyot",
+        "Martha Chelimo",
+        "Hellon Serem"
+      ]
+    },
+    {
+      "page": "p14",
+      "head": "Kobot Arap Bett",
+      "wife": "Ludia Sang",
+      "children": [
+        "Kiprugut Kebenei Sang",
+        "Susana Chebet Cheruto"
+      ]
+    },
+    {
+      "page": "p14",
+      "head": "Kobot Arap Bett",
+      "wife": "Hellena Sang",
+      "children": [
+        "Chebet Sang",
+        "Kibungei Sang"
+      ]
+    },
+    {
+      "page": "p14",
+      "head": "Kobot Arap Bett",
+      "wife": "Bunice Sang",
+      "children": [
+        "Kipchumba Sang",
+        "Kipkoech Sang",
+        "Mika Chebet"
+      ]
+    },
+    {
+      "page": "p15",
+      "head": "Malakwen Arap Singuei",
+      "wife": "Jane Singoei",
+      "children": [
+        "Esther Jemutai",
+        "Christine Chebaskwony",
+        "Sarah Kile",
+        "Joseph Cheruiyot",
+        "Eluid Chepkwony",
+        "Rosy Chemwor",
+        "Shadrack Chepkwony",
+        "Meshack Chepkwony",
+        "Silah Bett",
+        "Peter Kiprop",
+        "Job Kimurgor",
+        "Jepketer Bore",
+        "Jerotich"
+      ]
+    },
+    {
+      "page": "p15",
+      "head": "Malakwen Arap Singuei",
+      "wife": "Rebaca Singoei",
+      "children": [
+        "Elizabeth Mitei",
+        "Bandi Kosgei",
+        "Lydia Chepkwonya",
+        "Philemon Singoei",
+        "Ben Kosgei Singoei",
+        "Isaac Chepkwony",
+        "Henry Cheruiyot",
+        "Salinai Naibei",
+        "Emily Singoei",
+        "Samuel Too",
+        "Jotnal Kosgei",
+        "Sosthene Cheruiyot",
+        "Ezekiel Kanus",
+        "Peter Belt"
+      ],
+      "note": "Thirteen and fourteen make twenty-seven, and page 16's summary carries twenty-seven — the only house in the book that balances."
+    },
+    {
+      "page": "p17",
+      "head": "Kipkorir Arap Mugun",
+      "wife": "Rebecca Mugun",
+      "children": [
+        "Samuel Kimobi Konrr",
+        "Thomas Kiplagat Koirir",
+        "Willy Kipkoech",
+        "Priscillah",
+        "Jacob Kiplel",
+        "Benjamin Kipyego",
+        "David Kipkurgat",
+        "Dorcas Cherbp"
+      ],
+      "note": "Mukundoi."
+    },
+    {
+      "page": "p17",
+      "head": "Kiptamui Arap Martin",
+      "wife": "Anna Cheptabut",
+      "children": [
+        "Jackson Kiprono",
+        "Vincent Kiptum",
+        "Sady Cherotich",
+        "Esau Kimisik",
+        "Sylvester Kipchumba",
+        "David Kipchembo",
+        "Evayne Chepkoech",
+        "Rose Chepkogei"
+      ]
+    },
+    {
+      "page": "p18",
+      "head": "Kiberen Arap Rugut",
+      "wife": "Basiliza",
+      "children": [
+        "Cherobon Martine",
+        "Kibot Simon",
+        "Kimanyo Noel",
+        "Sigei Annie",
+        "Chiri Rose",
+        "Chelimo Lilian",
+        "Jane Chepkener",
+        "Chepkosgei Joan",
+        "Chebwambok Magrate"
+      ]
+    },
+    {
+      "page": "p18",
+      "head": "John Mukuros Arap Rugut",
+      "wife": "Magdalene Rugut",
+      "children": [
+        "Sedrut Chepkemboi",
+        "Leah Cherono",
+        "Abraham Kipchumba",
+        "Amos Kiprop",
+        "Chepkoech Adha",
+        "Chebichiny Rose",
+        "Chelegat Ruth"
+      ],
+      "note": "Nambi Hills. Line 8 is left blank."
+    },
+    {
+      "page": "p18",
+      "head": "Peter Rugut Kimutai",
+      "wife": "Rosebella Rugut",
+      "children": [
+        "Felix Kipkorir Mutai",
+        "Chemesunde Esther",
+        "Aron Kipngetich Mutai",
+        "Albert Kipkosgei Rugut",
+        "Cheruto",
+        "Franco Mutai"
+      ],
+      "note": "Lelwak. Our house."
+    },
+    {
+      "page": "p19",
+      "head": "Philip Kipkereng Rugut",
+      "wife": "Romana",
+      "children": [
+        "Joyce Chebwambok",
+        "Kipngetich Rugut",
+        "Mary Rugut",
+        "Angela",
+        "Chebet"
+      ],
+      "note": "Marked late, with no date given."
+    },
+    {
+      "page": "p19",
+      "head": "Simon Kosit",
+      "wife": "Paulina Kosut",
+      "children": [
+        "Victor Kiplagat",
+        "Alexander Kiptarbei",
+        "Paul Kimurgor",
+        "Henry Kibet",
+        "Magret Chiri",
+        "Joyce Cherobon"
+      ],
+      "note": "Page 19 writes him Simion Kosut. Page 6 also names a Simon Kosut under Tabusambu; the house is attached here because page 19 sits among Kiprugut's sons. Two men or one, the family can say."
+    },
+    {
+      "page": "p19",
+      "head": "Lucas Too",
+      "wife": "Rozbella Too",
+      "children": [
+        "Chepkoech Irene",
+        "Kipleliong Abraham",
+        "Kipruto Solomon",
+        "Tom John Kipkorir",
+        "Chebet Dorcas",
+        "Chemutai Damaris"
+      ],
+      "note": "Cheptiret."
+    },
+    {
+      "page": "p19",
+      "head": "Tunui Kipketer Rugut",
+      "wife": "Anna Rugut",
+      "children": [
+        "Haron Kipruto",
+        "Susan Chepkoech",
+        "Faith Chemurgor",
+        "Abraham Kiptum"
+      ],
+      "note": "Mulango."
+    },
+    {
+      "page": "p20",
+      "head": "Joseph Kipserem Rugut",
+      "wife": "Esther Rugut",
+      "children": [
+        "Judy Chepkoech",
+        "Priscillah Chepketing",
+        "Silas Kipkorir",
+        "Alice Chepngetich",
+        "Samson Kiptoo"
+      ],
+      "note": "Cherire."
+    },
+    {
+      "page": "p20",
+      "head": "Jonathan Malakwen Rugut",
+      "wife": "Susana",
+      "children": [
+        "Roberth Kipchumba",
+        "Irene Cherono",
+        "Gladys Cherop",
+        "Isaac Kipkosgei",
+        "Mercy Chepkemoi",
+        "Emanuel Kiplagat",
+        "Denis Kimutai"
+      ]
+    },
+    {
+      "page": "p20",
+      "head": "Nicholas Arap Chumba",
+      "wife": "Flomena Talam",
+      "children": [
+        "Ambrose Tarus",
+        "Christine Chepkemboi",
+        "Athanus Tarus",
+        "Viola Chepleting",
+        "Tecla Chelimo",
+        "Margaret Chesotik"
+      ],
+      "note": "Lelwak. Late."
+    },
+    {
+      "page": "p21",
+      "head": "Sylvester Arap Chumba",
+      "wife": "Ascar Chumba",
+      "children": [
+        "Caroline Chumba",
+        "Emanuel Kipkosgei",
+        "Lilian Chumba",
+        "Edwin Kiplimo",
+        "Stellah Chemeli"
+      ],
+      "note": "Lelwak."
+    },
+    {
+      "page": "p21",
+      "head": "Pius Chumba",
+      "wife": "Hellen Chumba",
+      "children": [
+        "Susan Cheptoo",
+        "Elias Kimaru",
+        "Maryline Cherobon",
+        "Mercy Chepkoech",
+        "Faith Chepkorir"
+      ],
+      "note": "Lelwak."
+    },
+    {
+      "page": "p21",
+      "head": "Stephen Kimarwa Chumba",
+      "wife": "Atwinc Chebotip Chumba",
+      "children": [
+        "Victorine Chemutai",
+        "Joan Chebet",
+        "Rhoda Chepkosgei",
+        "Amos Kipkoech",
+        "Hoseah Kiptoo",
+        "Fransiscar Chelimo",
+        "Abigail Chepleting",
+        "Noel Kimeli",
+        "Anthony Kipchumba Jnr"
+      ],
+      "note": "The wife's first name cannot be read with certainty."
+    }
   ]
 }

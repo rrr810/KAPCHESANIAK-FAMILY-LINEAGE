@@ -332,7 +332,7 @@ page 18.
 **This page is the link between the top and the bottom of the book:** Sylvester Chumba
 gets his own house on page 21, and Pius Chumba his own on page 21 as well.
 
-## Page 10 — Kaptich Arap Manyo's two wives, nineteen children
+## Page 10 — Kaptich Arap Manyo's two wives, seventeen children
 
 > 1st wife: Tabararo : siblings:
 >   1 Cherwon Kaptich
@@ -367,7 +367,20 @@ gets his own house on page 21, and Pius Chumba his own on page 21 as well.
 > 9 Taptalai
 > 10 Gabriel Kaptich
 
-**This page is the messiest in the book**, and deliberately so: lines 4 and 5 were
-started twice and struck out twice before settling. The summary at the foot only
-carries ten of the children, so the two lists do not agree — the summary is where the
-writer stopped, not a correction.
+**This page is the messiest in the book**, and deliberately so: two of its lines were
+started, struck out and started again. The summary at the foot settles what the detail
+list leaves in doubt —
+
+| detail line | struck attempts | what the summary calls her/him |
+| --- | --- | --- |
+| 4) | ~~Kimentai~~ ~~Ismael~~ | **12) Kimenjo Kaptich** |
+| 5) | ~~Kimisoi~~ ~~Kipsanga~~ — Chepkurgat | **13) Chepkurgat** |
+
+so both struck lines produced a person, and neither of the abandoned spellings is the
+name that stuck.
+
+The summary carries only ten numbers because **the page runs out at ten** — the tenth
+is Gabriel Kaptich, the second of Taprantich's nine. It goes on at the top of the next
+sheet as 11) Kiprotich through 17) Mary. Eight under Tabararo and nine under Taprantich
+is seventeen, and the summary reaches seventeen too. Read at full zoom on pages 10 and
+11; until that second half was found this looked like a house that did not add up.
