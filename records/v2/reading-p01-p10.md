@@ -282,8 +282,20 @@ issue in 19 years**, which is a fact about her, not about the family's size.
 > 20) Agatha Sum
 > 21) Marcellah ...
 
+The top of the page carries the tail of that same list again, written out a second
+time and numbered from 3: *3) Ritta Tapkeron Chumo · 4) Catterne Senge Betienei ·
+5) Julius Chemirmir Rugut · 6) Joseph Kipserem Rugut · 7) Jonathan Malakwen ·
+♀ 8) Agatha Chepkoech Sum · ♂ 9) Marcellah Chepkogei · 10) Grace Cherotich* — the
+arrows marking which are daughters and which are sons.
+
+So the summary is **twenty-two children, not twenty-one.** Numbers 15 to 21 are the
+seven here whose mother the book never names, and the twenty-second is not on this page
+at all: it is the first line of the next sheet, standing alone above the *GRAND SONS OF
+KIBOROR* heading — **“22) Grace Cherotich.”** Checked at full zoom on the photograph of
+page 9. Fourteen under the wives plus these eight is twenty-two.
+
 **Our house sits in this list** — Peter Rugut at 11, and his children are listed on
-page 18. The writer marks sons and daughters with ♂ ♀ arrows at the top of the page.
+page 18.
 
 ## Page 9 — the grandsons: Kipsum, Kipchumba Maina, and Kaptich Arap Manyo
 

@@ -3,251 +3,1024 @@
   "_pages": "records/v2/reading-p01-p10.md",
   "founder": "Chesaniak Kogo",
   "people": [
-    { "name": "Chesaniak Kogo", "gender": "f", "family": "Kapchesaniak", "page": "p01",
-      "note": "Hailed from Kenyo[?], clan known as Saniako[?]. Migrated to Nandi Adal Bo[?] then to Sigilai around the 17th century." },
-    { "name": "Kiboror", "gender": "m", "page": "p01" },
-    { "name": "Kipsarmat", "gender": "m", "page": "p01" },
-    { "name": "Kipkeiyo", "gender": "m", "page": "p01" },
-    { "name": "Kibelio", "gender": "m", "page": "p01" },
-    { "name": "Kipkoker", "gender": "m", "page": "p01" },
-
-    { "name": "Chepngok", "gender": "f", "page": "p03",
-      "note": "Page 2 spells her 'Cheepgok', page 3 'Chepngok', page 5 'Chengok' — one person, three spellings by the same hand. Page 5 records that she never married, which is why she has no house of her own." },
-    { "name": "Maina Arap Kogo", "gender": "m", "page": "p02", "note": "Page 3 adds: lelmokwo." },
-    { "name": "Arap Boror Agui", "gender": "m", "page": "p02", "note": "Page 3 adds: Lelwak." },
-    { "name": "Kobot Chebichiny", "gender": "f", "page": "p02" },
-    { "name": "Kobot Cheptenges", "gender": "f", "page": "p02" },
-    { "name": "Kimugun", "gender": "m", "page": "p02",
-      "note": "Listed as Kiboror's seventh child by Tapkeron (page 2, page 3). Page 4 also lists a 'Kimugun Arap Kirwa' as Kimanyo's child — kept as two people until the family settles it." },
-
-    { "name": "Chemirmir", "gender": "m", "page": "p03" },
-    { "name": "Kiprantich", "gender": "m", "page": "p03", "note": "Never had children (page 3)." },
-    { "name": "Kibot Boror", "gender": "m", "page": "p02", "note": "No children recorded." },
-    { "name": "Tapnyolei", "gender": "m", "page": "p02", "note": "Page 6 heading carries no names and no wife." },
-    { "name": "Seroney", "gender": "m", "page": "p02", "note": "Never married (page 6)." },
-
-    { "name": "Kipsum Chemirmir", "gender": "m", "page": "p03", "note": "Page 3: Kipsum Chemirmir Chemongony." },
-    { "name": "Kipchumba Anthony Maina", "gender": "m", "page": "p03", "note": "Page 9 calls him Anthony Kipchumba Maina." },
-    { "name": "[unnamed daughter of Chemirmir]", "gender": "f", "page": "p03", "placeholder": true,
-      "note": "The book writes 'one daughter' and no name." },
-
-    { "name": "Kaptich Arap Manyo", "gender": "m", "page": "p04" },
-    { "name": "Kimugun Arap Kirwa", "gender": "m", "page": "p04" },
-    { "name": "Kipchobong Arap Manyo", "gender": "m", "page": "p04" },
-    { "name": "Kobot Rongoei", "gender": "f", "page": "p04" },
-    { "name": "Johana Arap Manyo", "gender": "m", "page": "p04" },
-    { "name": "Naftali Arap Manyo", "gender": "m", "page": "p04" },
-    { "name": "Chebile", "gender": "m", "page": "p04" },
-
-    { "name": "Kiptoo Barkewet Arap Bek", "gender": "m", "page": "p05", "note": "Page 5: Kiptoo Barkewet Beki." },
-    { "name": "Kipkorir Arap Mugun", "gender": "m", "page": "p05",
-      "note": "Page 17 names his house 'Kipkobir Arap Mugun Beit' — same man, two spellings." },
-    { "name": "Kobot Chebutmoi", "gender": "f", "page": "p05" },
-    { "name": "Bari Arap Beki", "gender": "m", "page": "p05" },
-    { "name": "Petro Kipketing Arap Beki", "gender": "m", "page": "p05" },
-    { "name": "Kobot Chepsiror", "gender": "f", "page": "p05" },
-    { "name": "Malakwen Arap Singuei", "gender": "m", "page": "p05",
-      "note": "Page 15 names his house 'Malakwen Singoe Beit' — same man." },
-    { "name": "Boroas Cherop", "gender": "m", "page": "p05" },
-    { "name": "Arap Kogo", "gender": "m", "page": "p05", "note": "Late. No siblings, no children (page 5, page 17)." },
-
-    { "name": "Kibot Chemata", "gender": "f", "page": "p05", "note": "Page 5: Kobot Chemata." },
-    { "name": "Khelel", "gender": "m", "page": "p05" },
-    { "name": "Kiptamui Arap Martin", "gender": "m", "page": "p05",
-      "note": "Page 17 spells him Kipdanui Arap Martin (Martim) and gives his house." },
-    { "name": "Kiberen Arap Rugut", "gender": "m", "page": "p05" },
-
-    { "name": "Tabwoko", "gender": "m", "page": "p06", "note": "Married to Kapsegut (page 6)." },
-    { "name": "Tabusambu", "gender": "m", "page": "p06" },
-    { "name": "Chelegui Boror Kiprop", "gender": "m", "page": "p06", "note": "Page 3: Chelegui Boror; page 2: Chelegui Boror Kiprop." },
-    { "name": "Kiprugut Boror Arap Tuga", "gender": "m", "page": "p06" },
-    { "name": "Kobot Chesambu", "gender": "f", "page": "p06" },
-    { "name": "Kobot Sewerei", "gender": "f", "page": "p06" },
-    { "name": "Kobot Kiplelgo", "gender": "f", "page": "p06" },
-    { "name": "Chebongoke", "gender": "f", "page": "p06" },
-    { "name": "Simon Kosut", "gender": "m", "page": "p06", "note": "Page 19 spells him Simion Kosut and gives his house." },
-    { "name": "Catherme Senge", "gender": "f", "page": "p06", "note": "Page 8 spells her Catherme Senge Betienei." },
-
-    { "name": "Cheptoo Kobot Abraham", "gender": "f", "page": "p06" },
-    { "name": "Socho Kobot Jimmy", "gender": "f", "page": "p06" },
-    { "name": "Esther Chepkoech Chemuit", "gender": "f", "page": "p06" },
-    { "name": "Reuben Chelegui", "gender": "m", "page": "p06" },
-    { "name": "Mary Tapkeon", "gender": "f", "page": "p06" },
-    { "name": "Kipkurgat", "gender": "m", "page": "p06" },
-    { "name": "Paul Rop", "gender": "m", "page": "p06" },
-
-    { "name": "Salome Chepkering", "gender": "f", "page": "p07" },
-    { "name": "Alice Chephirony", "gender": "f", "page": "p07", "note": "Page 8: Alice Chepketer Chemirony." },
-    { "name": "Emily Chesang", "gender": "f", "page": "p07" },
-    { "name": "Dorcas Chepkiryor", "gender": "f", "page": "p07" },
-    { "name": "Clara Tarus", "gender": "f", "page": "p07" },
-    { "name": "Mary Rop", "gender": "f", "page": "p07" },
-    { "name": "John Rugut", "gender": "m", "page": "p07" },
-    { "name": "Simon Kosit", "gender": "m", "page": "p07" },
-    { "name": "Jacinta Chogo", "gender": "f", "page": "p07" },
-    { "name": "Georgina Chepkiorit", "gender": "f", "page": "p07" },
-    { "name": "Peter Rugut Kimutai", "gender": "m", "page": "p07", "note": "Page 8: Peter Rugut; page 18 names his house in full." },
-    { "name": "Dinah Chebosukut", "gender": "f", "page": "p07" },
-    { "name": "Philip Kipkereng Rugut", "gender": "m", "page": "p07", "note": "Page 7: Philip Rugut; page 19 gives his house. Marked late on page 19, with no date." },
-    { "name": "Lucas Too", "gender": "m", "page": "p07" },
-    { "name": "Ritta Chumo", "gender": "f", "page": "p08" },
-    { "name": "Catherine Setienei", "gender": "f", "page": "p08" },
-    { "name": "Julius Chemirmir Rugut", "gender": "m", "page": "p08" },
-    { "name": "Joseph Kipserem Rugut", "gender": "m", "page": "p08" },
-    { "name": "Jonathan Malakwen Rugut", "gender": "m", "page": "p08" },
-    { "name": "Agatha Chepkoech Sum", "gender": "f", "page": "p08" },
-    { "name": "Marcellah Chepkogei", "gender": "f", "page": "p08" },
-    { "name": "Grace Cherotich", "gender": "f", "page": "p08", "doubtful": true, "note": "Page 8 reads 'Grace Cherotich Ruel[?]'." },
-
-    { "name": "Cheboiyo", "gender": "m", "page": "p09", "doubtful": true, "note": "Ink is doubtful at full zoom." },
-    { "name": "Cherono Kobot Siaraga", "gender": "f", "page": "p09", "note": "Married to Manyo." },
-    { "name": "Christopher Sum", "gender": "m", "page": "p09" },
-    { "name": "Jacobo Kiplagat", "gender": "m", "page": "p09" },
-    { "name": "Barnaba Kipkimo", "gender": "m", "page": "p09" },
-    { "name": "Charles Kipserem", "gender": "m", "page": "p09" },
-    { "name": "Chepugut", "gender": "f", "page": "p09", "note": "Married to Kapngisirei." },
-    { "name": "Thomas Sum", "gender": "m", "page": "p09" },
-    { "name": "Chepchangoi", "gender": "f", "page": "p09", "note": "Married to Arap Sironka." },
-
-    { "name": "Augustine", "gender": "m", "page": "p09", "note": "Late." },
-    { "name": "Anna", "gender": "f", "page": "p09" },
-    { "name": "Nicholas Arap Chumba", "gender": "m", "page": "p09", "note": "Late. Page 20 gives his house, Lelwak." },
-    { "name": "Sylvester Arap Chumba", "gender": "m", "page": "p09", "note": "Page 21 gives his house, Lelwak." },
-    { "name": "Pius Chumba", "gender": "m", "page": "p09", "note": "Late. Page 21 gives his house, Lelwak." },
-    { "name": "Rosemary Abdi", "gender": "f", "page": "p09", "doubtful": true, "note": "Surname doubtful at full zoom." },
-    { "name": "Dorothy", "gender": "f", "page": "p09" },
-    { "name": "Kimabwai", "gender": "m", "page": "p09", "doubtful": true, "note": "Ink is doubtful at full zoom." },
-
-    { "name": "Cherwon Kaptich", "gender": "f", "page": "p10" },
-    { "name": "Kinyor Kaptich", "gender": "m", "page": "p10" },
-    { "name": "Kipkeny Kaptich", "gender": "m", "page": "p10" },
-    { "name": "Chepkogei", "gender": "f", "page": "p10" },
-    { "name": "Veronicah Chebarias", "gender": "f", "page": "p10", "note": "Page 10 summary spells her Veronica Chebosias." },
-    { "name": "Tamenei", "gender": "f", "page": "p10" },
-    { "name": "Tapkeron Kaptich", "gender": "f", "page": "p10" },
-    { "name": "Joseph Kimingeny", "gender": "m", "page": "p10" },
-    { "name": "Taptalai", "gender": "m", "page": "p10" },
-    { "name": "Gabriel Kaptich", "gender": "m", "page": "p10" },
-    { "name": "Kiprotich Kaptich", "gender": "m", "page": "p11" },
-    { "name": "Kimenjo Kaptich", "gender": "m", "page": "p11" },
-    { "name": "Chepkurgat", "gender": "f", "page": "p11" },
-    { "name": "Kimisoi Kaptich", "gender": "m", "page": "p11", "note": "Page 10 struck out two earlier attempts before settling. Also written: Thomas Malakwen." },
-    { "name": "Kipsanga Kaptich", "gender": "m", "page": "p11", "note": "Also written: David." },
-    { "name": "Elizabeth Kaptich", "gender": "f", "page": "p11" },
-    { "name": "Mary Kaptich", "gender": "f", "page": "p11" },
-
-    { "name": "Chelel", "gender": "m", "page": "p11" },
-    { "name": "Christine Senge", "gender": "f", "page": "p11" },
-    { "name": "Arusei Arap Mugun", "gender": "m", "page": "p11" },
-    { "name": "Chepkuto", "gender": "f", "page": "p11" },
-    { "name": "Nyongio Samoei", "gender": "m", "page": "p11" },
-    { "name": "Joho Arap Sang", "gender": "m", "page": "p11", "doubtful": true, "note": "Ink is doubtful at full zoom." },
-    { "name": "Kimingeny", "gender": "m", "page": "p11" },
-    { "name": "Peter Arusei", "gender": "m", "page": "p11", "note": "Late." },
-    { "name": "Jane Cheboo", "gender": "f", "page": "p11", "doubtful": true, "note": "Surname doubtful at full zoom." },
-    { "name": "Lilan Cherotich", "gender": "f", "page": "p11" },
-
-    { "name": "Dinah Cherngotich", "gender": "f", "page": "p11" },
-    { "name": "Perise Chephemboi", "gender": "f", "page": "p11" },
-    { "name": "Sarai Cherubet", "gender": "f", "page": "p11" },
-    { "name": "Violet Chepchirchir", "gender": "f", "page": "p11" }
+    {
+      "name": "Chesaniak Kogo",
+      "gender": "f",
+      "family": "Kapchesaniak",
+      "page": "p01",
+      "note": "Hailed from Kenyo[?], clan known as Saniako[?]. Migrated to Nandi Adal Bo[?] then to Sigilai around the 17th century."
+    },
+    {
+      "name": "Kiboror",
+      "gender": "m",
+      "page": "p01"
+    },
+    {
+      "name": "Kipsarmat",
+      "gender": "m",
+      "page": "p01"
+    },
+    {
+      "name": "Kipkeiyo",
+      "gender": "m",
+      "page": "p01"
+    },
+    {
+      "name": "Kibelio",
+      "gender": "m",
+      "page": "p01"
+    },
+    {
+      "name": "Kipkoker",
+      "gender": "m",
+      "page": "p01"
+    },
+    {
+      "name": "Chepngok",
+      "gender": "f",
+      "page": "p03",
+      "note": "Page 2 spells her 'Cheepgok', page 3 'Chepngok', page 5 'Chengok' — one person, three spellings by the same hand. Page 5 records that she never married, which is why she has no house of her own."
+    },
+    {
+      "name": "Maina Arap Kogo",
+      "gender": "m",
+      "page": "p02",
+      "note": "Page 3 adds: lelmokwo."
+    },
+    {
+      "name": "Arap Boror Agui",
+      "gender": "m",
+      "page": "p02",
+      "note": "Page 3 adds: Lelwak."
+    },
+    {
+      "name": "Kobot Chebichiny",
+      "gender": "f",
+      "page": "p02"
+    },
+    {
+      "name": "Kobot Cheptenges",
+      "gender": "f",
+      "page": "p02"
+    },
+    {
+      "name": "Kimugun",
+      "gender": "m",
+      "page": "p02",
+      "note": "Listed as Kiboror's seventh child by Tapkeron (page 2, page 3). Page 4 also lists a 'Kimugun Arap Kirwa' as Kimanyo's child — kept as two people until the family settles it."
+    },
+    {
+      "name": "Chemirmir",
+      "gender": "m",
+      "page": "p03"
+    },
+    {
+      "name": "Kiprantich",
+      "gender": "m",
+      "page": "p03",
+      "note": "Never had children (page 3)."
+    },
+    {
+      "name": "Kibot Boror",
+      "gender": "m",
+      "page": "p02",
+      "note": "No children recorded."
+    },
+    {
+      "name": "Tapnyolei",
+      "gender": "m",
+      "page": "p02",
+      "note": "Page 6 heading carries no names and no wife."
+    },
+    {
+      "name": "Seroney",
+      "gender": "m",
+      "page": "p02",
+      "note": "Never married (page 6)."
+    },
+    {
+      "name": "Kipsum Chemirmir",
+      "gender": "m",
+      "page": "p03",
+      "note": "Page 3: Kipsum Chemirmir Chemongony."
+    },
+    {
+      "name": "Kipchumba Anthony Maina",
+      "gender": "m",
+      "page": "p03",
+      "note": "Page 9 calls him Anthony Kipchumba Maina."
+    },
+    {
+      "name": "[unnamed daughter of Chemirmir]",
+      "gender": "f",
+      "page": "p03",
+      "placeholder": true,
+      "note": "The book writes 'one daughter' and no name."
+    },
+    {
+      "name": "Kaptich Arap Manyo",
+      "gender": "m",
+      "page": "p04"
+    },
+    {
+      "name": "Kimugun Arap Kirwa",
+      "gender": "m",
+      "page": "p04"
+    },
+    {
+      "name": "Kipchobong Arap Manyo",
+      "gender": "m",
+      "page": "p04"
+    },
+    {
+      "name": "Kobot Rongoei",
+      "gender": "f",
+      "page": "p04"
+    },
+    {
+      "name": "Johana Arap Manyo",
+      "gender": "m",
+      "page": "p04"
+    },
+    {
+      "name": "Naftali Arap Manyo",
+      "gender": "m",
+      "page": "p04"
+    },
+    {
+      "name": "Chebile",
+      "gender": "m",
+      "page": "p04"
+    },
+    {
+      "name": "Kiptoo Barkewet Arap Bek",
+      "gender": "m",
+      "page": "p05",
+      "note": "Page 5: Kiptoo Barkewet Beki."
+    },
+    {
+      "name": "Kipkorir Arap Mugun",
+      "gender": "m",
+      "page": "p05",
+      "note": "Page 17 names his house 'Kipkobir Arap Mugun Beit' — same man, two spellings."
+    },
+    {
+      "name": "Kobot Chebutmoi",
+      "gender": "f",
+      "page": "p05"
+    },
+    {
+      "name": "Bari Arap Beki",
+      "gender": "m",
+      "page": "p05"
+    },
+    {
+      "name": "Petro Kipketing Arap Beki",
+      "gender": "m",
+      "page": "p05"
+    },
+    {
+      "name": "Kobot Chepsiror",
+      "gender": "f",
+      "page": "p05"
+    },
+    {
+      "name": "Malakwen Arap Singuei",
+      "gender": "m",
+      "page": "p05",
+      "note": "Page 15 names his house 'Malakwen Singoe Beit' — same man."
+    },
+    {
+      "name": "Boroas Cherop",
+      "gender": "m",
+      "page": "p05"
+    },
+    {
+      "name": "Arap Kogo",
+      "gender": "m",
+      "page": "p05",
+      "note": "Late. No siblings, no children (page 5, page 17)."
+    },
+    {
+      "name": "Kibot Chemata",
+      "gender": "f",
+      "page": "p05",
+      "note": "Page 5: Kobot Chemata."
+    },
+    {
+      "name": "Khelel",
+      "gender": "m",
+      "page": "p05"
+    },
+    {
+      "name": "Kiptamui Arap Martin",
+      "gender": "m",
+      "page": "p05",
+      "note": "Page 17 spells him Kipdanui Arap Martin (Martim) and gives his house."
+    },
+    {
+      "name": "Kiberen Arap Rugut",
+      "gender": "m",
+      "page": "p05"
+    },
+    {
+      "name": "Tabwoko",
+      "gender": "m",
+      "page": "p06",
+      "note": "Married to Kapsegut (page 6)."
+    },
+    {
+      "name": "Tabusambu",
+      "gender": "m",
+      "page": "p06"
+    },
+    {
+      "name": "Chelegui Boror Kiprop",
+      "gender": "m",
+      "page": "p06",
+      "note": "Page 3: Chelegui Boror; page 2: Chelegui Boror Kiprop."
+    },
+    {
+      "name": "Kiprugut Boror Arap Tuga",
+      "gender": "m",
+      "page": "p06",
+      "note": "Four wives, twenty-two children: fourteen hung under the wives on page 7, eight named on page 8 with no wife recorded. Tapsirori had no issue in 19 years."
+    },
+    {
+      "name": "Kobot Chesambu",
+      "gender": "f",
+      "page": "p06"
+    },
+    {
+      "name": "Kobot Sewerei",
+      "gender": "f",
+      "page": "p06"
+    },
+    {
+      "name": "Kobot Kiplelgo",
+      "gender": "f",
+      "page": "p06"
+    },
+    {
+      "name": "Chebongoke",
+      "gender": "f",
+      "page": "p06"
+    },
+    {
+      "name": "Simon Kosut",
+      "gender": "m",
+      "page": "p06",
+      "note": "Page 19 spells him Simion Kosut and gives his house."
+    },
+    {
+      "name": "Catherme Senge",
+      "gender": "f",
+      "page": "p06",
+      "note": "Page 8 spells her Catherme Senge Betienei."
+    },
+    {
+      "name": "Cheptoo Kobot Abraham",
+      "gender": "f",
+      "page": "p06"
+    },
+    {
+      "name": "Socho Kobot Jimmy",
+      "gender": "f",
+      "page": "p06"
+    },
+    {
+      "name": "Esther Chepkoech Chemuit",
+      "gender": "f",
+      "page": "p06"
+    },
+    {
+      "name": "Reuben Chelegui",
+      "gender": "m",
+      "page": "p06"
+    },
+    {
+      "name": "Mary Tapkeon",
+      "gender": "f",
+      "page": "p06"
+    },
+    {
+      "name": "Kipkurgat",
+      "gender": "m",
+      "page": "p06"
+    },
+    {
+      "name": "Paul Rop",
+      "gender": "m",
+      "page": "p06"
+    },
+    {
+      "name": "Salome Chepkering",
+      "gender": "f",
+      "page": "p07"
+    },
+    {
+      "name": "Alice Chephirony",
+      "gender": "f",
+      "page": "p07",
+      "note": "Page 8: Alice Chepketer Chemirony."
+    },
+    {
+      "name": "Emily Chesang",
+      "gender": "f",
+      "page": "p07"
+    },
+    {
+      "name": "Dorcas Chepkiryor",
+      "gender": "f",
+      "page": "p07"
+    },
+    {
+      "name": "Clara Tarus",
+      "gender": "f",
+      "page": "p07"
+    },
+    {
+      "name": "Mary Rop",
+      "gender": "f",
+      "page": "p07"
+    },
+    {
+      "name": "John Rugut",
+      "gender": "m",
+      "page": "p07"
+    },
+    {
+      "name": "Simon Kosit",
+      "gender": "m",
+      "page": "p07"
+    },
+    {
+      "name": "Jacinta Chogo",
+      "gender": "f",
+      "page": "p07"
+    },
+    {
+      "name": "Georgina Chepkiorit",
+      "gender": "f",
+      "page": "p07"
+    },
+    {
+      "name": "Peter Rugut Kimutai",
+      "gender": "m",
+      "page": "p07",
+      "note": "Page 8: Peter Rugut; page 18 names his house in full."
+    },
+    {
+      "name": "Dinah Chebosukut",
+      "gender": "f",
+      "page": "p07"
+    },
+    {
+      "name": "Philip Kipkereng Rugut",
+      "gender": "m",
+      "page": "p07",
+      "note": "Page 7: Philip Rugut; page 19 gives his house. Marked late on page 19, with no date."
+    },
+    {
+      "name": "Lucas Too",
+      "gender": "m",
+      "page": "p07"
+    },
+    {
+      "name": "Ritta Chumo",
+      "gender": "f",
+      "page": "p08"
+    },
+    {
+      "name": "Catherine Setienei",
+      "gender": "f",
+      "page": "p08"
+    },
+    {
+      "name": "Julius Chemirmir Rugut",
+      "gender": "m",
+      "page": "p08"
+    },
+    {
+      "name": "Joseph Kipserem Rugut",
+      "gender": "m",
+      "page": "p08"
+    },
+    {
+      "name": "Jonathan Malakwen Rugut",
+      "gender": "m",
+      "page": "p08"
+    },
+    {
+      "name": "Agatha Chepkoech Sum",
+      "gender": "f",
+      "page": "p08"
+    },
+    {
+      "name": "Marcellah Chepkogei",
+      "gender": "f",
+      "page": "p08"
+    },
+    {
+      "name": "Grace Cherotich",
+      "gender": "f",
+      "page": "p08",
+      "doubtful": true,
+      "note": "Page 8 reads 'Grace Cherotich Ruel[?]'."
+    },
+    {
+      "name": "Cheboiyo",
+      "gender": "m",
+      "page": "p09",
+      "doubtful": true,
+      "note": "Ink is doubtful at full zoom."
+    },
+    {
+      "name": "Cherono Kobot Siaraga",
+      "gender": "f",
+      "page": "p09",
+      "note": "Married to Manyo."
+    },
+    {
+      "name": "Christopher Sum",
+      "gender": "m",
+      "page": "p09"
+    },
+    {
+      "name": "Jacobo Kiplagat",
+      "gender": "m",
+      "page": "p09"
+    },
+    {
+      "name": "Barnaba Kipkimo",
+      "gender": "m",
+      "page": "p09"
+    },
+    {
+      "name": "Charles Kipserem",
+      "gender": "m",
+      "page": "p09"
+    },
+    {
+      "name": "Chepugut",
+      "gender": "f",
+      "page": "p09",
+      "note": "Married to Kapngisirei."
+    },
+    {
+      "name": "Thomas Sum",
+      "gender": "m",
+      "page": "p09"
+    },
+    {
+      "name": "Chepchangoi",
+      "gender": "f",
+      "page": "p09",
+      "note": "Married to Arap Sironka."
+    },
+    {
+      "name": "Augustine",
+      "gender": "m",
+      "page": "p09",
+      "note": "Late."
+    },
+    {
+      "name": "Anna",
+      "gender": "f",
+      "page": "p09"
+    },
+    {
+      "name": "Nicholas Arap Chumba",
+      "gender": "m",
+      "page": "p09",
+      "note": "Late. Page 20 gives his house, Lelwak."
+    },
+    {
+      "name": "Sylvester Arap Chumba",
+      "gender": "m",
+      "page": "p09",
+      "note": "Page 21 gives his house, Lelwak."
+    },
+    {
+      "name": "Pius Chumba",
+      "gender": "m",
+      "page": "p09",
+      "note": "Late. Page 21 gives his house, Lelwak."
+    },
+    {
+      "name": "Rosemary Abdi",
+      "gender": "f",
+      "page": "p09",
+      "doubtful": true,
+      "note": "Surname doubtful at full zoom."
+    },
+    {
+      "name": "Dorothy",
+      "gender": "f",
+      "page": "p09"
+    },
+    {
+      "name": "Kimabwai",
+      "gender": "m",
+      "page": "p09",
+      "doubtful": true,
+      "note": "Ink is doubtful at full zoom."
+    },
+    {
+      "name": "Cherwon Kaptich",
+      "gender": "f",
+      "page": "p10"
+    },
+    {
+      "name": "Kinyor Kaptich",
+      "gender": "m",
+      "page": "p10"
+    },
+    {
+      "name": "Kipkeny Kaptich",
+      "gender": "m",
+      "page": "p10"
+    },
+    {
+      "name": "Chepkogei",
+      "gender": "f",
+      "page": "p10"
+    },
+    {
+      "name": "Veronicah Chebarias",
+      "gender": "f",
+      "page": "p10",
+      "note": "Page 10 summary spells her Veronica Chebosias."
+    },
+    {
+      "name": "Tamenei",
+      "gender": "f",
+      "page": "p10"
+    },
+    {
+      "name": "Tapkeron Kaptich",
+      "gender": "f",
+      "page": "p10"
+    },
+    {
+      "name": "Joseph Kimingeny",
+      "gender": "m",
+      "page": "p10"
+    },
+    {
+      "name": "Taptalai",
+      "gender": "m",
+      "page": "p10"
+    },
+    {
+      "name": "Gabriel Kaptich",
+      "gender": "m",
+      "page": "p10"
+    },
+    {
+      "name": "Kiprotich Kaptich",
+      "gender": "m",
+      "page": "p11"
+    },
+    {
+      "name": "Kimenjo Kaptich",
+      "gender": "m",
+      "page": "p11"
+    },
+    {
+      "name": "Chepkurgat",
+      "gender": "f",
+      "page": "p11"
+    },
+    {
+      "name": "Kimisoi Kaptich",
+      "gender": "m",
+      "page": "p11",
+      "note": "Page 10 struck out two earlier attempts before settling. Also written: Thomas Malakwen."
+    },
+    {
+      "name": "Kipsanga Kaptich",
+      "gender": "m",
+      "page": "p11",
+      "note": "Also written: David."
+    },
+    {
+      "name": "Elizabeth Kaptich",
+      "gender": "f",
+      "page": "p11"
+    },
+    {
+      "name": "Mary Kaptich",
+      "gender": "f",
+      "page": "p11"
+    },
+    {
+      "name": "Chelel",
+      "gender": "m",
+      "page": "p11"
+    },
+    {
+      "name": "Christine Senge",
+      "gender": "f",
+      "page": "p11"
+    },
+    {
+      "name": "Arusei Arap Mugun",
+      "gender": "m",
+      "page": "p11"
+    },
+    {
+      "name": "Chepkuto",
+      "gender": "f",
+      "page": "p11"
+    },
+    {
+      "name": "Nyongio Samoei",
+      "gender": "m",
+      "page": "p11"
+    },
+    {
+      "name": "Joho Arap Sang",
+      "gender": "m",
+      "page": "p11",
+      "doubtful": true,
+      "note": "Ink is doubtful at full zoom."
+    },
+    {
+      "name": "Kimingeny",
+      "gender": "m",
+      "page": "p11"
+    },
+    {
+      "name": "Peter Arusei",
+      "gender": "m",
+      "page": "p11",
+      "note": "Late."
+    },
+    {
+      "name": "Jane Cheboo",
+      "gender": "f",
+      "page": "p11",
+      "doubtful": true,
+      "note": "Surname doubtful at full zoom."
+    },
+    {
+      "name": "Lilan Cherotich",
+      "gender": "f",
+      "page": "p11"
+    },
+    {
+      "name": "Dinah Cherngotich",
+      "gender": "f",
+      "page": "p11"
+    },
+    {
+      "name": "Perise Chephemboi",
+      "gender": "f",
+      "page": "p11"
+    },
+    {
+      "name": "Sarai Cherubet",
+      "gender": "f",
+      "page": "p11"
+    },
+    {
+      "name": "Violet Chepchirchir",
+      "gender": "f",
+      "page": "p11"
+    }
   ],
   "unions": [
-    { "page": "p02", "head": "Chesaniak Kogo", "wife": null,
-      "children": ["Kiboror", "Kipsarmat", "Kipkeiyo", "Kibelio", "Kipkoker"],
-      "note": "Page 1 draws the five as a bracket. No husband is named for Chesaniak in either book." },
-
-    { "page": "p02", "head": "Kiboror", "wife": "Cheptoloe",
-      "children": ["Chemirmir", "Kiprantich"],
-      "note": "A third line was started and left as a dotted rule — a name slot the writer never filled." },
-    { "page": "p02", "head": "Kiboror", "wife": "Tapkeron",
-      "children": ["Kimanyo Boror", "Chepngok", "Maina Arap Kogo", "Kibot Boror", "Kobot Chebichiny",
-                   "Arap Boror Agui", "Kimugun", "Tapnyolei", "Seroney"] },
-    { "page": "p02", "head": "Kiboror", "wife": "Chebatumo / Chebotesituk",
-      "children": ["Tabwoko", "Tabusambu", "Chelegui Boror Kiprop", "Kiprugut Boror Arap Tuga", "Kobot Cheptenges"],
-      "note": "The book writes 'Has Four (4) wives' and names three. The fourth has no page, no line and no name in either book." },
-
-    { "page": "p03", "head": "Chemirmir", "wife": null,
-      "children": ["Kipsum Chemirmir", "Kipchumba Anthony Maina", "[unnamed daughter of Chemirmir]"] },
-
-    { "page": "p04", "head": "Kimanyo Boror", "wife": "Tabotolei Gogo",
-      "children": ["Kaptich Arap Manyo", "Kimugun Arap Kirwa"] },
-    { "page": "p04", "head": "Kimanyo Boror", "wife": "Kobot Kipchobong",
-      "children": ["Kipchobong Arap Manyo", "Kobot Rongoei"] },
-    { "page": "p04", "head": "Kimanyo Boror", "wife": "Tabarno",
-      "children": ["Johana Arap Manyo", "Naftali Arap Manyo", "Chebile"] },
-
-    { "page": "p05", "head": "Kibelio", "wife": "Tamereseigogo",
-      "children": ["Kiptoo Barkewet Arap Bek", "Kipkorir Arap Mugun", "Kobot Chebutmoi", "Bari Arap Beki",
-                   "Petro Kipketing Arap Beki", "Kobot Chepsiror", "Malakwen Arap Singuei", "Boroas Cherop",
-                   "Arap Kogo"],
-      "note": "Page 5 heading was first written 'Chepengok' and struck out. Margin: 'Kiptoo Bar'." },
-
-    { "page": "p05", "head": "Maina Arap Kogo", "wife": "Kobot Chemoso",
-      "children": ["Leah Chemoso", "Senge Kobot Kipkurgoi"] },
-
-    { "page": "p05", "head": "Arap Boror Agui", "wife": "Tapkurgor Eoco",
-      "children": ["Kibot Chemata", "Khelel", "Kiptamui Arap Martin", "Kiberen Arap Rugut"],
-      "note": "Wife's name doubtful at full zoom." },
-
-    { "page": "p06", "head": "Tabwoko", "wife": "Kapsegut",
-      "children": ["Kobot Chesambu", "Kobot Sewerei", "Kobot Kiplelgo", "Chebongoke"],
-      "note": "A fifth line is left blank." },
-
-    { "page": "p06", "head": "Tabusambu", "wife": "Chemolari",
-      "children": ["Simon Kosut", "Catherme Senge"],
-      "note": "The book writes 'Chemolari from: Marianga' — marriage, not descent." },
-
-    { "page": "p06", "head": "Chelegui Boror Kiprop", "wife": "Taplelei",
-      "children": ["Cheptoo Kobot Abraham", "Socho Kobot Jimmy", "Esther Chepkoech Chemuit", "Reuben Chelegui",
-                   "Mary Tapkeon"] },
-    { "page": "p06", "head": "Chelegui Boror Kiprop", "wife": "Kobot Amusei",
-      "children": ["Kipkurgat", "Paul Rop"],
-      "note": "Lines 2 to 4 of this wife's list are left blank." },
-
-    { "page": "p07", "head": "Kiprugut Boror Arap Tuga", "wife": "Chetbungei",
-      "children": ["Salome Chepkering", "Alice Chephirony", "Emily Chesang", "Dorcas Chepkiryor"] },
-    { "page": "p07", "head": "Kiprugut Boror Arap Tuga", "wife": "Tapsirori",
-      "children": [], "note": "No issue in 19 years — the book says so plainly." },
-    { "page": "p07", "head": "Kiprugut Boror Arap Tuga", "wife": "Taptuwei Gogo",
-      "children": ["Clara Tarus", "Mary Rop", "John Rugut", "Simon Kosit", "Jacinta Chogo",
-                   "Georgina Chepkiorit", "Peter Rugut Kimutai", "Dinah Chebosukut"],
-      "note": "The book dates her to 17 December 1988." },
-    { "page": "p07", "head": "Kiprugut Boror Arap Tuga", "wife": "Cheptabut",
-      "children": ["Philip Kipkereng Rugut", "Lucas Too"],
-      "note": "Page 7: Cheptabut — Kobot Chepkigen. The 2020 book had a placeholder for her; this one names her." },
-    { "page": "p08", "head": "Kiprugut Boror Arap Tuga", "wife": null,
-      "children": ["Ritta Chumo", "Catherine Setienei", "Julius Chemirmir Rugut", "Joseph Kipserem Rugut",
-                   "Jonathan Malakwen Rugut", "Agatha Chepkoech Sum", "Marcellah Chepkogei"],
-      "note": "Page 8's summary carries these seven (and Grace Cherotich as 22) without saying which wife. Kept unassigned rather than guessed." },
-    { "page": "p08", "head": "Kiprugut Boror Arap Tuga", "wife": null,
-      "children": ["Grace Cherotich"],
-      "note": "Numbered last on page 8; page 9 opens with her as 22." },
-
-    { "page": "p09", "head": "Kipsum Chemirmir", "wife": "Anyany",
-      "children": ["Cheboiyo", "Cherono Kobot Siaraga", "Christopher Sum", "Jacobo Kiplagat",
-                   "Barnaba Kipkimo", "Charles Kipserem", "Chepugut", "Thomas Sum", "Chepchangoi"],
-      "note": "Wife's name doubtful at full zoom." },
-
-    { "page": "p09", "head": "Kipchumba Anthony Maina", "wife": "Chemagut Kobot Torkewel",
-      "children": ["Augustine", "Anna", "Nicholas Arap Chumba", "Sylvester Arap Chumba", "Pius Chumba",
-                   "Rosemary Abdi", "Dorothy", "Kimabwai"] },
-
-    { "page": "p10", "head": "Kaptich Arap Manyo", "wife": "Tabararo",
-      "children": ["Cherwon Kaptich", "Kinyor Kaptich", "Kipkeny Kaptich", "Chepkogei",
-                   "Veronicah Chebarias", "Tamenei", "Tapkeron Kaptich", "Joseph Kimingeny"] },
-    { "page": "p10", "head": "Kaptich Arap Manyo", "wife": "Taprantich",
-      "children": ["Taptalai", "Gabriel Kaptich", "Kiprotich Kaptich", "Kimenjo Kaptich", "Chepkurgat",
-                   "Kimisoi Kaptich", "Kipsanga Kaptich", "Elizabeth Kaptich", "Mary Kaptich"],
-      "note": "Page 10's own summary stops at ten of the seventeen. Both counts kept." },
-
-    { "page": "p11", "head": "Kimugun Arap Kirwa", "wife": "Kobot Chelel",
-      "children": ["Chelel", "Christine Senge"] },
-    { "page": "p11", "head": "Kimugun Arap Kirwa", "wife": "Kobot Arusei",
-      "children": ["Arusei Arap Mugun", "Chepkuto", "Nyongio Samoei", "Joho Arap Sang", "Kimingeny",
-                   "Peter Arusei", "Jane Cheboo", "Lilan Cherotich"] },
-
-    { "page": "p11", "head": "Kipchobong Arap Manyo", "wife": "Kobot Nyakilei",
-      "children": ["Dinah Cherngotich", "Perise Chephemboi", "Sarai Cherubet", "Violet Chepchirchir"] }
+    {
+      "page": "p02",
+      "head": "Chesaniak Kogo",
+      "wife": null,
+      "children": [
+        "Kiboror",
+        "Kipsarmat",
+        "Kipkeiyo",
+        "Kibelio",
+        "Kipkoker"
+      ],
+      "note": "Page 1 draws the five as a bracket. No husband is named for Chesaniak in either book."
+    },
+    {
+      "page": "p02",
+      "head": "Kiboror",
+      "wife": "Cheptoloe",
+      "children": [
+        "Chemirmir",
+        "Kiprantich"
+      ],
+      "note": "A third line was started and left as a dotted rule — a name slot the writer never filled."
+    },
+    {
+      "page": "p02",
+      "head": "Kiboror",
+      "wife": "Tapkeron",
+      "children": [
+        "Kimanyo Boror",
+        "Chepngok",
+        "Maina Arap Kogo",
+        "Kibot Boror",
+        "Kobot Chebichiny",
+        "Arap Boror Agui",
+        "Kimugun",
+        "Tapnyolei",
+        "Seroney"
+      ]
+    },
+    {
+      "page": "p02",
+      "head": "Kiboror",
+      "wife": "Chebatumo / Chebotesituk",
+      "children": [
+        "Tabwoko",
+        "Tabusambu",
+        "Chelegui Boror Kiprop",
+        "Kiprugut Boror Arap Tuga",
+        "Kobot Cheptenges"
+      ],
+      "note": "The book writes 'Has Four (4) wives' and names three. The fourth has no page, no line and no name in either book."
+    },
+    {
+      "page": "p03",
+      "head": "Chemirmir",
+      "wife": null,
+      "children": [
+        "Kipsum Chemirmir",
+        "Kipchumba Anthony Maina",
+        "[unnamed daughter of Chemirmir]"
+      ]
+    },
+    {
+      "page": "p04",
+      "head": "Kimanyo Boror",
+      "wife": "Tabotolei Gogo",
+      "children": [
+        "Kaptich Arap Manyo",
+        "Kimugun Arap Kirwa"
+      ]
+    },
+    {
+      "page": "p04",
+      "head": "Kimanyo Boror",
+      "wife": "Kobot Kipchobong",
+      "children": [
+        "Kipchobong Arap Manyo",
+        "Kobot Rongoei"
+      ]
+    },
+    {
+      "page": "p04",
+      "head": "Kimanyo Boror",
+      "wife": "Tabarno",
+      "children": [
+        "Johana Arap Manyo",
+        "Naftali Arap Manyo",
+        "Chebile"
+      ]
+    },
+    {
+      "page": "p05",
+      "head": "Kibelio",
+      "wife": "Tamereseigogo",
+      "children": [
+        "Kiptoo Barkewet Arap Bek",
+        "Kipkorir Arap Mugun",
+        "Kobot Chebutmoi",
+        "Bari Arap Beki",
+        "Petro Kipketing Arap Beki",
+        "Kobot Chepsiror",
+        "Malakwen Arap Singuei",
+        "Boroas Cherop",
+        "Arap Kogo"
+      ],
+      "note": "Page 5 heading was first written 'Chepengok' and struck out. Margin: 'Kiptoo Bar'."
+    },
+    {
+      "page": "p05",
+      "head": "Maina Arap Kogo",
+      "wife": "Kobot Chemoso",
+      "children": [
+        "Leah Chemoso",
+        "Senge Kobot Kipkurgoi"
+      ]
+    },
+    {
+      "page": "p05",
+      "head": "Arap Boror Agui",
+      "wife": "Tapkurgor Eoco",
+      "children": [
+        "Kibot Chemata",
+        "Khelel",
+        "Kiptamui Arap Martin",
+        "Kiberen Arap Rugut"
+      ],
+      "note": "Wife's name doubtful at full zoom."
+    },
+    {
+      "page": "p06",
+      "head": "Tabwoko",
+      "wife": "Kapsegut",
+      "children": [
+        "Kobot Chesambu",
+        "Kobot Sewerei",
+        "Kobot Kiplelgo",
+        "Chebongoke"
+      ],
+      "note": "A fifth line is left blank."
+    },
+    {
+      "page": "p06",
+      "head": "Tabusambu",
+      "wife": "Chemolari",
+      "children": [
+        "Simon Kosut",
+        "Catherme Senge"
+      ],
+      "note": "The book writes 'Chemolari from: Marianga' — marriage, not descent."
+    },
+    {
+      "page": "p06",
+      "head": "Chelegui Boror Kiprop",
+      "wife": "Taplelei",
+      "children": [
+        "Cheptoo Kobot Abraham",
+        "Socho Kobot Jimmy",
+        "Esther Chepkoech Chemuit",
+        "Reuben Chelegui",
+        "Mary Tapkeon"
+      ]
+    },
+    {
+      "page": "p06",
+      "head": "Chelegui Boror Kiprop",
+      "wife": "Kobot Amusei",
+      "children": [
+        "Kipkurgat",
+        "Paul Rop"
+      ],
+      "note": "Lines 2 to 4 of this wife's list are left blank."
+    },
+    {
+      "page": "p07",
+      "head": "Kiprugut Boror Arap Tuga",
+      "wife": "Chetbungei",
+      "children": [
+        "Salome Chepkering",
+        "Alice Chephirony",
+        "Emily Chesang",
+        "Dorcas Chepkiryor"
+      ]
+    },
+    {
+      "page": "p07",
+      "head": "Kiprugut Boror Arap Tuga",
+      "wife": "Tapsirori",
+      "children": [],
+      "note": "No issue in 19 years — the book says so plainly."
+    },
+    {
+      "page": "p07",
+      "head": "Kiprugut Boror Arap Tuga",
+      "wife": "Taptuwei Gogo",
+      "children": [
+        "Clara Tarus",
+        "Mary Rop",
+        "John Rugut",
+        "Simon Kosit",
+        "Jacinta Chogo",
+        "Georgina Chepkiorit",
+        "Peter Rugut Kimutai",
+        "Dinah Chebosukut"
+      ],
+      "note": "The book dates her to 17 December 1988."
+    },
+    {
+      "page": "p07",
+      "head": "Kiprugut Boror Arap Tuga",
+      "wife": "Cheptabut",
+      "children": [
+        "Philip Kipkereng Rugut",
+        "Lucas Too"
+      ],
+      "note": "Page 7: Cheptabut — Kobot Chepkigen. The 2020 book had a placeholder for her; this one names her."
+    },
+    {
+      "page": "p08",
+      "head": "Kiprugut Boror Arap Tuga",
+      "wife": null,
+      "children": [
+        "Ritta Chumo",
+        "Catherine Setienei",
+        "Julius Chemirmir Rugut",
+        "Joseph Kipserem Rugut",
+        "Jonathan Malakwen Rugut",
+        "Agatha Chepkoech Sum",
+        "Marcellah Chepkogei",
+        "Grace Cherotich"
+      ],
+      "note": "Page 8 names these eight without saying which wife bore them — kept unassigned rather than guessed. The summary numbers them 15 to 22; the 22nd, Grace Cherotich, is written at the top of page 9."
+    },
+    {
+      "page": "p09",
+      "head": "Kipsum Chemirmir",
+      "wife": "Anyany",
+      "children": [
+        "Cheboiyo",
+        "Cherono Kobot Siaraga",
+        "Christopher Sum",
+        "Jacobo Kiplagat",
+        "Barnaba Kipkimo",
+        "Charles Kipserem",
+        "Chepugut",
+        "Thomas Sum",
+        "Chepchangoi"
+      ],
+      "note": "Wife's name doubtful at full zoom."
+    },
+    {
+      "page": "p09",
+      "head": "Kipchumba Anthony Maina",
+      "wife": "Chemagut Kobot Torkewel",
+      "children": [
+        "Augustine",
+        "Anna",
+        "Nicholas Arap Chumba",
+        "Sylvester Arap Chumba",
+        "Pius Chumba",
+        "Rosemary Abdi",
+        "Dorothy",
+        "Kimabwai"
+      ]
+    },
+    {
+      "page": "p10",
+      "head": "Kaptich Arap Manyo",
+      "wife": "Tabararo",
+      "children": [
+        "Cherwon Kaptich",
+        "Kinyor Kaptich",
+        "Kipkeny Kaptich",
+        "Chepkogei",
+        "Veronicah Chebarias",
+        "Tamenei",
+        "Tapkeron Kaptich",
+        "Joseph Kimingeny"
+      ]
+    },
+    {
+      "page": "p10",
+      "head": "Kaptich Arap Manyo",
+      "wife": "Taprantich",
+      "children": [
+        "Taptalai",
+        "Gabriel Kaptich",
+        "Kiprotich Kaptich",
+        "Kimenjo Kaptich",
+        "Chepkurgat",
+        "Kimisoi Kaptich",
+        "Kipsanga Kaptich",
+        "Elizabeth Kaptich",
+        "Mary Kaptich"
+      ],
+      "note": "Page 10's own summary stops at ten of the seventeen. Both counts kept."
+    },
+    {
+      "page": "p11",
+      "head": "Kimugun Arap Kirwa",
+      "wife": "Kobot Chelel",
+      "children": [
+        "Chelel",
+        "Christine Senge"
+      ]
+    },
+    {
+      "page": "p11",
+      "head": "Kimugun Arap Kirwa",
+      "wife": "Kobot Arusei",
+      "children": [
+        "Arusei Arap Mugun",
+        "Chepkuto",
+        "Nyongio Samoei",
+        "Joho Arap Sang",
+        "Kimingeny",
+        "Peter Arusei",
+        "Jane Cheboo",
+        "Lilan Cherotich"
+      ]
+    },
+    {
+      "page": "p11",
+      "head": "Kipchobong Arap Manyo",
+      "wife": "Kobot Nyakilei",
+      "children": [
+        "Dinah Cherngotich",
+        "Perise Chephemboi",
+        "Sarai Cherubet",
+        "Violet Chepchirchir"
+      ]
+    }
   ]
 }
