@@ -407,14 +407,30 @@ most of them the two agree. Where they do not, both are kept:
 | house | detail list | its own summary |
 | --- | --- | --- |
 | Kaptich Arap Manyo | 17 (pages 10 and 11) | 10 (foot of page 10) |
-| Kirugut Boror arap Tuga | 4 + 8 + 8 + 2 (page 7) | 21 (page 8) |
+| Kiprugut Boror arap Tuga | 14 under the wives (page 7) + 8 named with no wife (page 8) = 22 | 22 — numbered 1 to 21 on page 8, and the **22nd is the first line of page 9** |
 | Malakwen Singoei | 13 + 14 = 27 (page 15) | 27 (page 16) — balances exactly |
+
+Two of the three balance, and they balance in different ways:
+
+**Kiprugut Boror arap Tuga.** Page 7 hangs fourteen children under three wives
+(Chetbungei 4, Tapsirori none — *no issue in 19 years* — Taptuwei Gogo 8, Cheptabut 2).
+Page 8 then numbers the rest without naming a wife at all: 15) Ritta, 16) Catherine,
+17) Julius, 18) Joseph, 19) Jonathan, 20) Agatha, 21) Marcellah — and page 8 runs out of
+paper on that twenty-first line. The twenty-second is written at the top of the next
+sheet, alone above the *GRAND SONS OF KIBOROR* heading: **“22) Grace Cherotich.”**
+Fourteen plus eight is twenty-two, and the summary carries twenty-two. Nothing is
+missing here — the count only looks short if you stop reading at the foot of page 8.
+
+**Kaptich Arap Manyo** is the one that does not balance: seventeen names in detail,
+ten in the summary at the foot of the same page, and the writer never comes back.
 
 Still open, and staying open until someone says otherwise:
 
 - **Kiboror's fourth wife.** Three of four are named; the fourth has no page, no line,
   and no name in either book.
 - **Chebatumo / Chebotesituk** — the third wife, written twice by the same hand.
-- **Cheepgok (page 2) against Chepngok (page 3)** — one child, two spellings.
+- **Cheepgok (page 2), Chepngok (page 3), Chengok (page 5)** — one daughter of Kiboror
+  in three spellings; page 5's "never married" is what keeps her from having a house of
+  her own. Held as one person, with all three spellings on her card.
 - **Cheptoloe** — the first wife's name is clear, but whether the second element is
   *-toloe* or *-tolo* cannot be settled from these photographs.

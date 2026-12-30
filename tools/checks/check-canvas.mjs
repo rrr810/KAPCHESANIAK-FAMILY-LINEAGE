@@ -134,6 +134,9 @@ check("Houses still draws households", d.querySelectorAll("#houses .house").leng
   const looseBoxes = [...d.querySelectorAll("#houses .house")].filter((h) => /No children recorded/.test(h.textContent));
   const names = looseBoxes.flatMap((h) => [...h.querySelectorAll(".kid")].map((b) => b.textContent.trim()));
   check("no wife is filed as 'no children recorded'", !names.some((n) => /rosbella|ludia|jane singoei|esther rugut/i.test(n)), names.join(", "));
+  const kipHouse = d.querySelector('#houses .house[data-head="kiprugut-boror-arap-tuga"]');
+  check("Kiprugut's house carries twenty-two children", kipHouse?.querySelector(".house-count")?.textContent.trim() === "22",
+    kipHouse?.querySelector(".house-count")?.textContent.trim() || "house not found");
   const peterHouse = d.querySelector('#houses .house[data-head="peter-rugut-kimutai"]');
   check("…and Rosbella is inside Peter's house, as the mother", !!peterHouse && /Rosebella Rugut/.test(peterHouse.textContent) && peterHouse.querySelectorAll(".kid").length >= 7,
     peterHouse ? `${peterHouse.querySelectorAll(".kid").length} chips` : "house not found");
