@@ -37,3 +37,40 @@ And if you see anyone missing from the pages — a child, a wife, a whole house 
 You can answer by voice note if it is easier, and in Kiswahili or Kalenjin also fine.
 
 Asante sana.
+
+---
+
+## Short version — for an elder who will not read a long message
+
+Three questions only. Paste as-is.
+
+> Habari yako. We read your book — all 21 pages. Thank you.
+>
+> Only 3 questions:
+>
+> 1. Kiboror had 4 wives. You wrote 3: Cheptoloe, Tapkeron, Chebatumo. What was the 4th wife's name?
+>
+> 2. Whose sons are these? Kobot Arap Bett · John Mukuros · Tunui Kipketer · Stephen Kimarwa Chumba?
+>
+> 3. Kiprugut had 22 children. Which wife bore these eight? Ritta · Catherine · Julius · Joseph · Jonathan · Agatha · Marcellah · Grace
+>
+> Reply by number, one word is enough. Voice note is fine. Asante.
+
+## Kiswahili — same three questions
+
+> Habari yako. Tumepokea kitabu chako, tulisoma kurasa zote 21. Asante sana.
+>
+> Maswali matatu tu:
+>
+> 1. Kiboror alikuwa na wake wanne. Uliandika watatu: Cheptoloe, Tapkeron, Chebatumo. Jina la wa nne ni nani?
+>
+> 2. Hawa ni watoto wa nani? Kobot Arap Bett · John Mukuros · Tunui Kipketer · Stephen Kimarwa Chumba
+>
+> 3. Kiprugut alikuwa na watoto 22. Mama yao ni nani kwa hawa: Ritta · Catherine · Julius · Joseph · Jonathan · Agatha · Marcellah · Grace?
+>
+> Jibu kwa namba. Sauti pia ni sawa. Asante.
+
+## If he cannot read at all
+
+Do not send text. Call him and read the three questions aloud — that is three minutes,
+and question 3 is the one that matters most.
