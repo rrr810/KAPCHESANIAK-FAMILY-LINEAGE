@@ -325,7 +325,7 @@ const MODE_STORE = "kapchesaniak.mode.v3";
 
 /* the build this script belongs to; compared against the meta tag in the page
    so a half-cached deploy can say so instead of drawing nothing */
-const APP_VERSION = "20261226-1759";
+const APP_VERSION = "20261230-1129";
 
 function genWord(g) {
   return `G${g + 1}`;
