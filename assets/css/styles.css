@@ -2037,6 +2037,19 @@ dialog.about .prose {
   margin: 7px 0 0;
   font-size: 12px;
   color: var(--ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+/* the children under a house belong to both of them — say so */
+.house-with {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8a8574);
+  margin-right: 2px;
 }
 
 .house-kids {

@@ -128,7 +128,16 @@ await wait(300);
 check("Chart still draws boxes", d.querySelectorAll("#chart-boxes .cbox").length > 100, `${d.querySelectorAll("#chart-boxes .cbox").length} boxes`);
 click(d.querySelector("#mode-houses"));
 await wait(300);
-check("Houses still draws households", d.querySelectorAll("#houses .house").length > 40, `${d.querySelectorAll("#houses .house").length} houses`);
+check("Houses still draws households", d.querySelectorAll("#houses .house").length > 30, `${d.querySelectorAll("#houses .house").length} households`);
+{
+  /* a mother is not a childless household: the loose box must never list a wife */
+  const looseBoxes = [...d.querySelectorAll("#houses .house")].filter((h) => /No children recorded/.test(h.textContent));
+  const names = looseBoxes.flatMap((h) => [...h.querySelectorAll(".kid")].map((b) => b.textContent.trim()));
+  check("no wife is filed as 'no children recorded'", !names.some((n) => /rosbella|ludia|jane singoei|esther rugut/i.test(n)), names.join(", "));
+  const peterHouse = d.querySelector('#houses .house[data-head="peter-rugut-kimutai"]');
+  check("…and Rosbella is inside Peter's house, as the mother", !!peterHouse && /Rosebella Rugut/.test(peterHouse.textContent) && peterHouse.querySelectorAll(".kid").length >= 7,
+    peterHouse ? `${peterHouse.querySelectorAll(".kid").length} chips` : "house not found");
+}
 click(d.querySelector("#mode-map"));
 await wait(300);
 check("back on the canvas", !d.querySelector("#app").classList.contains("is-tree") && d.querySelectorAll(".card").length > 50);

@@ -325,7 +325,7 @@ const MODE_STORE = "kapchesaniak.mode.v3";
 
 /* the build this script belongs to; compared against the meta tag in the page
    so a half-cached deploy can say so instead of drawing nothing */
-const APP_VERSION = "20261230-1129";
+const APP_VERSION = "20261230-1213";
 
 function genWord(g) {
   return `G${g + 1}`;
@@ -366,11 +366,15 @@ function housesModel() {
     }
   }
   /* anyone with no children of their own and no parents in the book would
-     otherwise appear nowhere, so park them in their own generation band */
+     otherwise appear nowhere, so park them in their own generation band.
+     A wife is not one of them: she is drawn as a chip inside her husband's
+     house, and counting her here listed mothers as "no children recorded". */
   for (const p of model.people) {
     const g = model.generationOf.get(p.id);
     if (g === undefined || placed.has(p.id)) continue;
     if (p.father || p.mother) continue;              /* shown as a child of their house */
+    if ((model.childrenOf.get(p.id) || []).length) continue;      /* she is a mother — her house has the children */
+    if ((p.spouses || []).some((id) => model.byId.has(id))) continue; /* a spouse sits inside the other's house */
     bands[g].loose.push(p);
     placed.add(p.id);
   }
@@ -413,7 +417,7 @@ function houseBlock(p, model) {
       </button>
       <span class="house-count">${kids.length}</span>
     </div>
-    ${spouses.length ? `<p class="house-spouses">${spouses.map((sp) => `<button type="button" class="kid" data-id="${esc(sp.id)}"><span class="dot"></span>${esc(sp.given)}</button>`).join(" ") || ""}</p>` : ""}
+    ${spouses.length ? `<p class="house-spouses"><span class="house-with">${p.gender === "f" ? "with her husband" : "with"}</span>${spouses.map((sp) => `<button type="button" class="kid" data-id="${esc(sp.id)}"><span class="dot"></span>${esc(sp.given)}</button>`).join(" ") || ""}</p>` : ""}
     ${kids.length ? `<div class="house-kids">${kids.map(kidChip).join("")}</div>` : ""}
   </article>`;
 }
