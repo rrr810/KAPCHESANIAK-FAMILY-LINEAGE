@@ -13,6 +13,11 @@ of the same list), so it is entered as page 11.
 
 ## Page 11 — Kaptich's list continued, then Kimugun and Kipchobon
 
+The sheet opens with numbers 11 to 17 of the summary begun at the foot of page 10 — the
+tail of Kaptich Arap Manyo's children, not a new list. Its circled page number reads
+11; an earlier reading took it for 17 because of the numeral at the head of the column.
+
+
 > 11) Kiprotich Kaptich
 > 12) Kimenjo Kaptich
 > 13) Chepkurgat
@@ -34,10 +39,10 @@ of the same list), so it is entered as page 11.
 >   1) Arusei Arap Mugun
 >   2) Chepkuto
 >   3) Nyongio Samoei
->   4) Joho Arap Sang[?]
+>   4) John Arap Sang        [read at full zoom; earlier note took it for Joho]
 >   5) Kimingeny
 >   Late : 6) Peter Arusei   #[phone omitted]
->   7) Jane Cheboo[?]
+>   7) Jane Cheboo           [clear at full zoom]
 >   8) Lilan Cherotich
 
 > TITLE: KIPCHOBON ARAP MANYO DESCENDANTS :
@@ -297,7 +302,7 @@ with **Aron Kipngetich** third — the spelling the family settled on, written p
 > ✓ wife : Paulina Kosut
 > siblings Blessed :
 >   1 Victor Kiplagat
->   2 Alexander Kiplarbai[?]
+>   2 Alexander Kiptarbei      [read at full zoom]
 >   3 Paul Kimurgor
 >   4 Henry Kibet
 >   5 Magret Chiri
@@ -406,11 +411,19 @@ most of them the two agree. Where they do not, both are kept:
 
 | house | detail list | its own summary |
 | --- | --- | --- |
-| Kaptich Arap Manyo | 17 (pages 10 and 11) | 10 (foot of page 10) |
+| Kaptich Arap Manyo | 8 by Tabararo + 9 by Taprantich = 17 (page 10) | 17 — numbered 1 to 10 on page 10, and **11 to 17 at the top of page 11** |
 | Kiprugut Boror arap Tuga | 14 under the wives (page 7) + 8 named with no wife (page 8) = 22 | 22 — numbered 1 to 21 on page 8, and the **22nd is the first line of page 9** |
 | Malakwen Singoei | 13 + 14 = 27 (page 15) | 27 (page 16) — balances exactly |
 
-Two of the three balance, and they balance in different ways:
+**All three balance.** Two of them only look short if you stop reading at the foot of a
+page, because the writer kept numbering onto the next sheet:
+
+**Kaptich Arap Manyo.** Page 10 hangs eight children under Tabararo and nine under
+Taprantich. Its summary runs 1) Cherwon … 10) Gabriel Kaptich and then stops, because
+that is the last ruled line on the sheet. The next sheet opens with 11) Kiprotich,
+12) Kimenjo, 13) Chepkurgat, 14) Kimisoi, 15) Kipsanga, 16) Elizabeth, 17) Mary.
+Seventeen. The two struck lines on page 10 — ~~Kimentai~~ ~~Ismael~~ and
+~~Kimisoi~~ ~~Kipsanga~~ — resolve there as Kimenjo and Chepkurgat.
 
 **Kiprugut Boror arap Tuga.** Page 7 hangs fourteen children under three wives
 (Chetbungei 4, Tapsirori none — *no issue in 19 years* — Taptuwei Gogo 8, Cheptabut 2).
@@ -418,11 +431,13 @@ Page 8 then numbers the rest without naming a wife at all: 15) Ritta, 16) Cather
 17) Julius, 18) Joseph, 19) Jonathan, 20) Agatha, 21) Marcellah — and page 8 runs out of
 paper on that twenty-first line. The twenty-second is written at the top of the next
 sheet, alone above the *GRAND SONS OF KIBOROR* heading: **“22) Grace Cherotich.”**
-Fourteen plus eight is twenty-two, and the summary carries twenty-two. Nothing is
-missing here — the count only looks short if you stop reading at the foot of page 8.
+Fourteen plus eight is twenty-two, and the summary carries twenty-two.
 
-**Kaptich Arap Manyo** is the one that does not balance: seventeen names in detail,
-ten in the summary at the foot of the same page, and the writer never comes back.
+**Malakwen Singoei** is the tidy one: thirteen by Jane and fourteen by Rebaca, and the
+summary on page 16 writes 27 without needing another sheet.
+
+What does *not* balance is the number of daughters and sons the arrows mark, and the
+spelling of half the surnames — see the open list below.
 
 Still open, and staying open until someone says otherwise:
 

@@ -471,7 +471,7 @@
         "taprantich"
       ],
       "photo": "",
-      "story": "",
+      "story": "Two wives, seventeen children: eight by Tabararo, nine by Taprantich. The summary runs 1 to 10 on page 10 and 11 to 17 at the top of page 11.",
       "source": "p10"
     },
     {
@@ -1563,9 +1563,8 @@
       "mother": null,
       "spouses": [],
       "photo": "",
-      "story": "Page 8 reads 'Grace Cherotich Ruel[?]'.",
-      "source": "p08",
-      "doubtful": true
+      "story": "Clear at full zoom on page 9, alone above the GRAND SONS heading as number 22.",
+      "source": "p08"
     },
     {
       "id": "cheboiyo",
@@ -1582,7 +1581,7 @@
       "mother": "anyany",
       "spouses": [],
       "photo": "",
-      "story": "Ink is doubtful at full zoom.",
+      "story": "Reads Cheboiyo at full zoom; the middle strokes could be read as Chebosio.",
       "source": "p09",
       "doubtful": true
     },
@@ -1780,7 +1779,7 @@
       "father": "kipchumba-anthony-maina",
       "mother": "chemagut-kobot-torkewel",
       "spouses": [
-        "florence-tolam"
+        "flomena-talam"
       ],
       "photo": "",
       "story": "Late. Page 20 gives his house, Lelwak.",
@@ -1841,7 +1840,7 @@
       "mother": "chemagut-kobot-torkewel",
       "spouses": [],
       "photo": "",
-      "story": "Surname doubtful at full zoom.",
+      "story": "Reads Rosemary Abd- with the last stroke ambiguous at full zoom.",
       "source": "p09",
       "doubtful": true
     },
@@ -1878,9 +1877,8 @@
       "mother": "chemagut-kobot-torkewel",
       "spouses": [],
       "photo": "",
-      "story": "Ink is doubtful at full zoom.",
-      "source": "p09",
-      "doubtful": true
+      "story": "Clear at full zoom on page 9.",
+      "source": "p09"
     },
     {
       "id": "cherwon-kaptich",
@@ -2279,8 +2277,8 @@
       "source": "p11"
     },
     {
-      "id": "joho-arap-sang",
-      "given": "Joho Arap Sang",
+      "id": "john-arap-sang",
+      "given": "John Arap Sang",
       "family": "",
       "gender": "m",
       "born": null,
@@ -2293,9 +2291,8 @@
       "mother": "kobot-arusei",
       "spouses": [],
       "photo": "",
-      "story": "Ink is doubtful at full zoom.",
-      "source": "p11",
-      "doubtful": true
+      "story": "Read at full zoom on page 11: the first name is John, not Joho. A phone number follows on the same line and is not copied.",
+      "source": "p11"
     },
     {
       "id": "kimingeny",
@@ -2348,9 +2345,8 @@
       "mother": "kobot-arusei",
       "spouses": [],
       "photo": "",
-      "story": "Surname doubtful at full zoom.",
-      "source": "p11",
-      "doubtful": true
+      "story": "Reads Cheboo at full zoom; could be Chebii in another hand — kept as written.",
+      "source": "p11"
     },
     {
       "id": "lilan-cherotich",
@@ -3575,7 +3571,7 @@
       "mother": "ludia-sang",
       "spouses": [],
       "photo": "",
-      "story": "Page 14 reads 'Susana Che[?] Chebet Cheruto Rot[?]' — two elements cannot be read with certainty.",
+      "story": "Read at full zoom: a word after Susana is struck through, then Cheuto Rot- runs into a phone number that is not copied. Left doubtful.",
       "source": "p14",
       "doubtful": true
     },
@@ -4296,7 +4292,7 @@
       "mother": "rebecca-mugun",
       "spouses": [],
       "photo": "",
-      "story": "Surname doubtful at full zoom.",
+      "story": "Read at full zoom: the surname ends in a loop that reads p or b — Cherop if p, Cherbp if b. Left doubtful.",
       "source": "p17",
       "doubtful": true
     },
@@ -4351,7 +4347,7 @@
       "mother": "anna-cheptabut",
       "spouses": [],
       "photo": "",
-      "story": "First name doubtful at full zoom.",
+      "story": "Read at full zoom: the surname could be Cherotich or Cherotek. Left doubtful.",
       "source": "p17",
       "doubtful": true
     },
@@ -4990,8 +4986,8 @@
       "source": "p19"
     },
     {
-      "id": "alexander-kiplarbai",
-      "given": "Alexander Kiplarbai",
+      "id": "alexander-kiptarbei",
+      "given": "Alexander Kiptarbei",
       "family": "",
       "gender": "m",
       "born": null,
@@ -5004,9 +5000,8 @@
       "mother": "paulina-kosut",
       "spouses": [],
       "photo": "",
-      "story": "Surname doubtful at full zoom.",
-      "source": "p19",
-      "doubtful": true
+      "story": "Read at full zoom on page 19: Kiptarbei — the earlier reading 'Kiplarbai' missed the t and the crossing of the b.",
+      "source": "p19"
     },
     {
       "id": "paul-kimurgor",
@@ -5131,9 +5126,8 @@
       "mother": "rozbella-too",
       "spouses": [],
       "photo": "",
-      "story": "First element doubtful at full zoom.",
-      "source": "p19",
-      "doubtful": true
+      "story": "Clear at full zoom on page 19.",
+      "source": "p19"
     },
     {
       "id": "tom-john-kipkorir",
@@ -5509,7 +5503,7 @@
       "clan": "",
       "ipinda": "",
       "father": "nicholas-arap-chumba",
-      "mother": "florence-tolam",
+      "mother": "flomena-talam",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -5527,7 +5521,7 @@
       "clan": "",
       "ipinda": "",
       "father": "nicholas-arap-chumba",
-      "mother": "florence-tolam",
+      "mother": "flomena-talam",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -5545,7 +5539,7 @@
       "clan": "",
       "ipinda": "",
       "father": "nicholas-arap-chumba",
-      "mother": "florence-tolam",
+      "mother": "flomena-talam",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -5563,7 +5557,7 @@
       "clan": "",
       "ipinda": "",
       "father": "nicholas-arap-chumba",
-      "mother": "florence-tolam",
+      "mother": "flomena-talam",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -5581,7 +5575,7 @@
       "clan": "",
       "ipinda": "",
       "father": "nicholas-arap-chumba",
-      "mother": "florence-tolam",
+      "mother": "flomena-talam",
       "spouses": [],
       "photo": "",
       "story": "",
@@ -5599,12 +5593,11 @@
       "clan": "",
       "ipinda": "",
       "father": "nicholas-arap-chumba",
-      "mother": "florence-tolam",
+      "mother": "flomena-talam",
       "spouses": [],
       "photo": "",
-      "story": "Surname doubtful at full zoom.",
-      "source": "p20",
-      "doubtful": true
+      "story": "Clear at full zoom on page 20.",
+      "source": "p20"
     },
     {
       "id": "caroline-chumba",
@@ -6497,8 +6490,8 @@
       "source": "p20"
     },
     {
-      "id": "florence-tolam",
-      "given": "Florence Tolam",
+      "id": "flomena-talam",
+      "given": "Flomena Talam",
       "family": "",
       "gender": "f",
       "born": null,
