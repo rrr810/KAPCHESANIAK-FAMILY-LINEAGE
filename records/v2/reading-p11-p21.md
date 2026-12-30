@@ -401,14 +401,14 @@ closes the loop between the top of the book and its last page.
 
 ## Where the book now stands
 
-21 pages, read twice over, three houses where the writer's own arithmetic does not agree:
+21 pages, read twice over. Most houses carry a detail list and a numbered summary, and in
+most of them the two agree. Where they do not, both are kept:
 
-| house | detail list | summary list |
+| house | detail list | its own summary |
 | --- | --- | --- |
-| Kaptich Arap Manyo | 17 | 10 |
-| Kalenjin naming | — | — |
-
-and one where it agrees exactly: Malakwen Singoei, 13 + 14 = 27 = 27.
+| Kaptich Arap Manyo | 17 (pages 10 and 11) | 10 (foot of page 10) |
+| Kirugut Boror arap Tuga | 4 + 8 + 8 + 2 (page 7) | 21 (page 8) |
+| Malakwen Singoei | 13 + 14 = 27 (page 15) | 27 (page 16) — balances exactly |
 
 Still open, and staying open until someone says otherwise:
 
