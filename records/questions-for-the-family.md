@@ -74,3 +74,37 @@ Three questions only. Paste as-is.
 
 Do not send text. Call him and read the three questions aloud — that is three minutes,
 and question 3 is the one that matters most.
+
+---
+
+## The last four — sent after pages 22–28 arrived
+
+Short enough for a voice note. Kiswahili first, then English.
+
+> Habari yako, asante sana kwa kurasa 22–28. Tumezipokea zote. Sasa ni watu 471 kwenye mti.
+>
+> Maswali manne ya mwisho:
+>
+> 1. Kuna ukurasa wa 29? Ukurasa 28 unaishia namba 62.
+> 2. Kiboror alikuwa na wake wanne, lakini watatu tu wameandikwa. Jina la wa nne ni nani?
+> 3. Hawa ni watoto wa nani? Kobot Arap Bett · John Mukuros · Tunui Kipketer · Stephen Kimarwa Chumba
+> 4. Watoto wanane wa Kiprugut hawana mama: Ritta · Catherine · Julius · Joseph · Jonathan · Agatha · Marcellah · Grace. Mama yao ni nani?
+>
+> Jibu kwa namba tu. Asante sana.
+
+> Hello, thank you for pages 22–28 — all received. That is 471 people on the tree now.
+>
+> Four last questions:
+>
+> 1. Is there a page 29? Page 28 stops at number 62.
+> 2. Kiboror had four wives but only three are written. What was the fourth wife's name?
+> 3. Whose sons are these? Kobot Arap Bett · John Mukuros · Tunui Kipketer · Stephen Kimarwa Chumba
+> 4. Eight of Kiprugut's children have no mother written: Ritta · Catherine · Julius · Joseph · Jonathan · Agatha · Marcellah · Grace. Which wife bore them?
+>
+> Answer by number, that is enough. Thank you.
+
+One more, only if someone younger is with him and can write: thirteen names on pages
+22–26 were read through a smudge and are marked [?] on the site — Kiptekei, Priscilla
+Chesireme, Philimon Kiplimo Runoi, Roseline Jelkemel, Chepkoech Ba, Stanley Barmoi,
+Vascalis lel, Simon Rop Kipchwany, Scolastica Cheset, Kimutai Kipruto, Susan Surkan,
+Alfred Kipngetich, Amos Kiplop. Ask them to write those thirteen out plainly.
