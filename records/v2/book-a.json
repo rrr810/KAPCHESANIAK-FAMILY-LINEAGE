@@ -317,33 +317,38 @@
     {
       "name": "Salome Chepkering",
       "gender": "f",
-      "page": "p07"
+      "page": "p07",
+      "note": "Page 22: married to Arap Lagat (Cheboskwony) of Chebrangany."
     },
     {
-      "name": "Alice Chephirony",
+      "name": "Alice Chepketer",
       "gender": "f",
       "page": "p07",
-      "note": "Page 8: Alice Chepketer Chemirony."
+      "note": "Page 22 writes her Alice Chepketer, married to Chemirony of Kitale; page 7's spelling was Alice Chephirony."
     },
     {
       "name": "Emily Chesang",
       "gender": "f",
-      "page": "p07"
+      "page": "p07",
+      "note": "Page 23: married to Stanley Barmoi of the Elgeyo Border."
     },
     {
       "name": "Dorcas Chepkiryor",
       "gender": "f",
-      "page": "p07"
+      "page": "p07",
+      "note": "Page 23: married to Arap Mibei of Kipkaren River."
     },
     {
-      "name": "Clara Tarus",
+      "name": "Clara Tanui",
       "gender": "f",
-      "page": "p07"
+      "page": "p07",
+      "note": "Written 'Clara Tarus' on page 7 and 'Clara Tanui' on page 22, where she married Alexander Tanui of Kobujoi. Marked late."
     },
     {
       "name": "Mary Rop",
       "gender": "f",
-      "page": "p07"
+      "page": "p07",
+      "note": "Page 24: married to Simon Rop Kipchwany of Mogoon."
     },
     {
       "name": "John Rugut",
@@ -356,14 +361,16 @@
       "page": "p07"
     },
     {
-      "name": "Jacinta Chogo",
+      "name": "Jacinta Chuge",
       "gender": "f",
-      "page": "p07"
+      "page": "p07",
+      "note": "Page 22 writes her Jacinta Chuge, married to Dominic Chuge of Lelwak; page 7 had Chogo."
     },
     {
-      "name": "Georgina Chepkiorit",
+      "name": "Georgina Chepkorir",
       "gender": "f",
-      "page": "p07"
+      "page": "p07",
+      "note": "Page 24 writes her Georgina Chepkorir and heads her children 'Sisterhood' with no husband named."
     },
     {
       "name": "Peter Rugut Kimutai",
@@ -372,9 +379,10 @@
       "note": "Page 8: Peter Rugut; page 18 names his house in full."
     },
     {
-      "name": "Dinah Chebosukut",
+      "name": "Dinah Chebasukut",
       "gender": "f",
-      "page": "p07"
+      "page": "p07",
+      "note": "Page 25 writes her Dinah Chebasukut, married to Busienei of Simbi / Lelmotok."
     },
     {
       "name": "Philip Kipkereng Rugut",
@@ -388,14 +396,16 @@
       "page": "p07"
     },
     {
-      "name": "Ritta Chumo",
+      "name": "Ritha Tapkeron Chumo",
       "gender": "f",
-      "page": "p08"
+      "page": "p08",
+      "note": "Page 25 writes her Ritha Tapkeron Chumo, married to Christopher Chumo. Marked late."
     },
     {
-      "name": "Catherine Setienei",
+      "name": "Catherina Senge Sitienei",
       "gender": "f",
-      "page": "p08"
+      "page": "p08",
+      "note": "Page 25 writes her Catherina Senge Sitienei, married to Vincent Sitienei of Emdin."
     },
     {
       "name": "Julius Chemirmir Rugut",
@@ -415,15 +425,17 @@
     {
       "name": "Agatha Chepkoech Sum",
       "gender": "f",
-      "page": "p08"
+      "page": "p08",
+      "note": "Page 26: married to Peter Sum of Cheptiret."
     },
     {
       "name": "Marcellah Chepkogei",
       "gender": "f",
-      "page": "p08"
+      "page": "p08",
+      "note": "Page 26: married to Thomas Sum of Kamobo – Kapsabet."
     },
     {
-      "name": "Grace Cherotich",
+      "name": "Grace Cherotich Koech",
       "gender": "f",
       "page": "p08",
       "note": "Clear at full zoom on page 9, alone above the GRAND SONS heading as number 22."
@@ -866,7 +878,7 @@
       "wife": "Chetbungei",
       "children": [
         "Salome Chepkering",
-        "Alice Chephirony",
+        "Alice Chepketer",
         "Emily Chesang",
         "Dorcas Chepkiryor"
       ]
@@ -883,14 +895,14 @@
       "head": "Kiprugut Boror Arap Tuga",
       "wife": "Taptuwei Gogo",
       "children": [
-        "Clara Tarus",
+        "Clara Tanui",
         "Mary Rop",
         "John Rugut",
         "Simon Kosit",
-        "Jacinta Chogo",
-        "Georgina Chepkiorit",
+        "Jacinta Chuge",
+        "Georgina Chepkorir",
         "Peter Rugut Kimutai",
-        "Dinah Chebosukut"
+        "Dinah Chebasukut"
       ],
       "note": "The book dates her to 17 December 1988."
     },
@@ -909,14 +921,14 @@
       "head": "Kiprugut Boror Arap Tuga",
       "wife": null,
       "children": [
-        "Ritta Chumo",
-        "Catherine Setienei",
+        "Ritha Tapkeron Chumo",
+        "Catherina Senge Sitienei",
         "Julius Chemirmir Rugut",
         "Joseph Kipserem Rugut",
         "Jonathan Malakwen Rugut",
         "Agatha Chepkoech Sum",
         "Marcellah Chepkogei",
-        "Grace Cherotich"
+        "Grace Cherotich Koech"
       ],
       "note": "Page 8 names these eight without saying which wife bore them — kept unassigned rather than guessed. The summary numbers them 15 to 22; the 22nd, Grace Cherotich, is written at the top of page 9."
     },

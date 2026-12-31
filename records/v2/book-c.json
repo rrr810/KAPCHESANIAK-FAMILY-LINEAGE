@@ -1,0 +1,717 @@
+{
+  "_what": "The 2026 book, pages 22-28 — the daughters' wing and the grand-children.",
+  "_pages": "records/v2/reading-p22-p28.md",
+  "founder": null,
+  "people": [
+    {
+      "name": "Arap Lagat (Cheboskwony)",
+      "gender": "m",
+      "page": "p22",
+      "note": "Married Salome Chepkering. Chebrangany."
+    },
+    {
+      "name": "Kiptekei[?]",
+      "gender": "m",
+      "page": "p22",
+      "doubtful": true,
+      "note": "Late."
+    },
+    {
+      "name": "Priscilla Chesireme[?]",
+      "gender": "f",
+      "page": "p22",
+      "doubtful": true
+    },
+    {
+      "name": "Philimon Kiplimo Runoi[?]",
+      "gender": "m",
+      "page": "p22",
+      "doubtful": true
+    },
+    {
+      "name": "Roseline Jelkemel[?]",
+      "gender": "f",
+      "page": "p22",
+      "doubtful": true
+    },
+    {
+      "name": "Chemirony",
+      "gender": "m",
+      "page": "p22",
+      "note": "Married Alice Chepketer. Kitale."
+    },
+    {
+      "name": "Cheptoo Wilson",
+      "gender": "f",
+      "page": "p22"
+    },
+    {
+      "name": "Chepkoech Ba[?]",
+      "gender": "f",
+      "page": "p22",
+      "doubtful": true
+    },
+    {
+      "name": "Nicholas Kiptoo",
+      "gender": "m",
+      "page": "p22"
+    },
+    {
+      "name": "Stanley Barmoi[?]",
+      "gender": "m",
+      "page": "p23",
+      "doubtful": true,
+      "note": "Married Emily Chesang. Elgeyo Border."
+    },
+    {
+      "name": "Cherotich Rose",
+      "gender": "f",
+      "page": "p23",
+      "note": "Late."
+    },
+    {
+      "name": "Daniel Benjamin",
+      "gender": "m",
+      "page": "p23"
+    },
+    {
+      "name": "Eluid",
+      "gender": "m",
+      "page": "p23"
+    },
+    {
+      "name": "Arap Mibei",
+      "gender": "m",
+      "page": "p23",
+      "note": "Married Dorcas Chepkiryor. Kipkaren River."
+    },
+    {
+      "name": "Kiprotich",
+      "gender": "m",
+      "page": "p23"
+    },
+    {
+      "name": "Nillah",
+      "gender": "f",
+      "page": "p23"
+    },
+    {
+      "name": "Alfred Kiplimo",
+      "gender": "m",
+      "page": "p23"
+    },
+    {
+      "name": "Alexander Tanui (Kobujoi)",
+      "gender": "m",
+      "page": "p23",
+      "note": "Married Clara Tanui of Kobujoi."
+    },
+    {
+      "name": "Stephen lel",
+      "gender": "m",
+      "page": "p23"
+    },
+    {
+      "name": "Alfred lel",
+      "gender": "m",
+      "page": "p23"
+    },
+    {
+      "name": "Vascalis lel",
+      "gender": "m",
+      "page": "p23",
+      "doubtful": true
+    },
+    {
+      "name": "Francis",
+      "gender": "m",
+      "page": "p23",
+      "note": "Late."
+    },
+    {
+      "name": "Mathias",
+      "gender": "m",
+      "page": "p23",
+      "note": "Late."
+    },
+    {
+      "name": "Zacharia",
+      "gender": "m",
+      "page": "p23"
+    },
+    {
+      "name": "Simon Rop Kipchwany[?]",
+      "gender": "m",
+      "page": "p24",
+      "doubtful": true,
+      "note": "Married Mary Rop. Mogoon."
+    },
+    {
+      "name": "Esther Chemeli",
+      "gender": "f",
+      "page": "p24"
+    },
+    {
+      "name": "Juliana Sawe",
+      "gender": "f",
+      "page": "p24"
+    },
+    {
+      "name": "Cornelius Lelei",
+      "gender": "m",
+      "page": "p24"
+    },
+    {
+      "name": "Abraham Tuwei",
+      "gender": "m",
+      "page": "p24"
+    },
+    {
+      "name": "Susan Kurgat",
+      "gender": "f",
+      "page": "p24",
+      "note": "Written 'Susan Kurgat Dr.'"
+    },
+    {
+      "name": "Ambrose Sang",
+      "gender": "m",
+      "page": "p24"
+    },
+    {
+      "name": "Diana Sang",
+      "gender": "f",
+      "page": "p24"
+    },
+    {
+      "name": "Dominic Chuge",
+      "gender": "m",
+      "page": "p24",
+      "note": "Married Jacinta Chuge. Lelwak."
+    },
+    {
+      "name": "Scolastica Cheset[?]",
+      "gender": "f",
+      "page": "p24",
+      "doubtful": true
+    },
+    {
+      "name": "Pascal Kipkorir",
+      "gender": "m",
+      "page": "p24"
+    },
+    {
+      "name": "Robert Kipchumba Too",
+      "gender": "m",
+      "page": "p24"
+    },
+    {
+      "name": "Kimutai Kipruto[?]",
+      "gender": "m",
+      "page": "p24",
+      "doubtful": true
+    },
+    {
+      "name": "Alfred Too Kipyego",
+      "gender": "m",
+      "page": "p24"
+    },
+    {
+      "name": "Januarius Too",
+      "gender": "m",
+      "page": "p24"
+    },
+    {
+      "name": "Susan Surkan[?]",
+      "gender": "f",
+      "page": "p24",
+      "doubtful": true
+    },
+    {
+      "name": "Chelulei",
+      "gender": "m",
+      "page": "p24",
+      "note": "Georgina Chepkorir's house, written 'Sisterhood'. Emdin / Simbi / Chematich."
+    },
+    {
+      "name": "Kibel",
+      "gender": "m",
+      "page": "p24"
+    },
+    {
+      "name": "Kilele",
+      "gender": "m",
+      "page": "p24"
+    },
+    {
+      "name": "Busienei",
+      "gender": "m",
+      "page": "p25",
+      "note": "Married Dinah Chebasukut. Simbi / Lelmotok, Kesses."
+    },
+    {
+      "name": "Chesang",
+      "gender": "f",
+      "page": "p25"
+    },
+    {
+      "name": "Chebiwot",
+      "gender": "f",
+      "page": "p25"
+    },
+    {
+      "name": "Christopher Chumo",
+      "gender": "m",
+      "page": "p25",
+      "note": "Married Ritha Tapkeron Chumo."
+    },
+    {
+      "name": "Rose Chepkemboi",
+      "gender": "f",
+      "page": "p25"
+    },
+    {
+      "name": "Denis Kiprono Koech",
+      "gender": "m",
+      "page": "p25"
+    },
+    {
+      "name": "Agatta Cheruto",
+      "gender": "f",
+      "page": "p25"
+    },
+    {
+      "name": "Felix Koech",
+      "gender": "m",
+      "page": "p25"
+    },
+    {
+      "name": "Stephen Koech",
+      "gender": "m",
+      "page": "p25"
+    },
+    {
+      "name": "John Koech",
+      "gender": "m",
+      "page": "p25"
+    },
+    {
+      "name": "Alfred Kipngetich[?]",
+      "gender": "m",
+      "page": "p25",
+      "doubtful": true
+    },
+    {
+      "name": "Sally Chebichiny",
+      "gender": "f",
+      "page": "p25"
+    },
+    {
+      "name": "Magret Chelimo",
+      "gender": "f",
+      "page": "p25"
+    },
+    {
+      "name": "Flora Chebet",
+      "gender": "f",
+      "page": "p25"
+    },
+    {
+      "name": "Esther Chesang",
+      "gender": "f",
+      "page": "p25"
+    },
+    {
+      "name": "Denis Chemutai",
+      "gender": "m",
+      "page": "p25",
+      "note": "Line 13 was started as Agnes, struck out and written Denis Chemutai."
+    },
+    {
+      "name": "Vincent Sitienei",
+      "gender": "m",
+      "page": "p25",
+      "note": "Married Catherina Senge Sitienei. Emdin."
+    },
+    {
+      "name": "Regina Chepkemboi",
+      "gender": "f",
+      "page": "p25"
+    },
+    {
+      "name": "Musa Kipkoech",
+      "gender": "m",
+      "page": "p25"
+    },
+    {
+      "name": "Mika Cheptoo",
+      "gender": "f",
+      "page": "p25"
+    },
+    {
+      "name": "Josephina Chepngetich",
+      "gender": "f",
+      "page": "p25",
+      "note": "Late."
+    },
+    {
+      "name": "Noah Kipkoech",
+      "gender": "m",
+      "page": "p26"
+    },
+    {
+      "name": "Susan Chebwambok",
+      "gender": "f",
+      "page": "p26"
+    },
+    {
+      "name": "Cyrus Kirwa",
+      "gender": "m",
+      "page": "p26"
+    },
+    {
+      "name": "William Kiprono",
+      "gender": "m",
+      "page": "p26"
+    },
+    {
+      "name": "Reuben Kiplagat",
+      "gender": "m",
+      "page": "p26"
+    },
+    {
+      "name": "Daniel Kipkogei",
+      "gender": "m",
+      "page": "p26"
+    },
+    {
+      "name": "Victor Kibet",
+      "gender": "m",
+      "page": "p26"
+    },
+    {
+      "name": "Peter Sum",
+      "gender": "m",
+      "page": "p26",
+      "note": "Married Agatha Chepkoech Sum. Cheptiret."
+    },
+    {
+      "name": "Chilee Cheruto",
+      "gender": "f",
+      "page": "p26"
+    },
+    {
+      "name": "Norah Chebet",
+      "gender": "f",
+      "page": "p26"
+    },
+    {
+      "name": "Enock Kiptoo",
+      "gender": "m",
+      "page": "p26"
+    },
+    {
+      "name": "Thomas Sum",
+      "gender": "m",
+      "page": "p26",
+      "note": "Married Marcellah Chepkogei. Kamobo – Kapsabet."
+    },
+    {
+      "name": "Nelly Chepkorir",
+      "gender": "f",
+      "page": "p26"
+    },
+    {
+      "name": "Jackline Chemutai",
+      "gender": "f",
+      "page": "p26"
+    },
+    {
+      "name": "Zipora Chemeli",
+      "gender": "f",
+      "page": "p26"
+    },
+    {
+      "name": "Enock Kiplagat",
+      "gender": "m",
+      "page": "p26"
+    },
+    {
+      "name": "Emanuel Kiprotich",
+      "gender": "m",
+      "page": "p26"
+    },
+    {
+      "name": "Drubena Chepnyetich",
+      "gender": "f",
+      "page": "p26"
+    },
+    {
+      "name": "Joseph Koech",
+      "gender": "m",
+      "page": "p26",
+      "note": "Married Grace Cherotich Koech. Cheptiret."
+    },
+    {
+      "name": "Jackline Chepkorir",
+      "gender": "f",
+      "page": "p26"
+    },
+    {
+      "name": "Hosea Kipchirchir",
+      "gender": "m",
+      "page": "p26"
+    },
+    {
+      "name": "Phila Chelimo",
+      "gender": "f",
+      "page": "p27"
+    },
+    {
+      "name": "Ruth Chemeli",
+      "gender": "f",
+      "page": "p27"
+    },
+    {
+      "name": "Baula Chemutai",
+      "gender": "f",
+      "page": "p27"
+    }
+  ],
+  "unions": [
+    {
+      "page": "p22",
+      "head": "Arap Lagat (Cheboskwony)",
+      "wife": "Salome Chepkering",
+      "children": [
+        "Kiptekei[?]",
+        "Priscilla Chesireme[?]",
+        "Philimon Kiplimo Runoi[?]",
+        "Roseline Jelkemel[?]",
+        "Chebet"
+      ],
+      "note": "Chebrangany. Five children, the fifth written as a lone 'Chebet' in the margin."
+    },
+    {
+      "page": "p22",
+      "head": "Chemirony",
+      "wife": "Alice Chepketer",
+      "children": [
+        "Cheptoo Wilson",
+        "Isaac Kiprop",
+        "Chepkoech Ba[?]",
+        "Nicholas Kiptoo",
+        "Chebet"
+      ],
+      "note": "Kitale. The fifth child is written as a lone 'Chebet' in the margin."
+    },
+    {
+      "page": "p23",
+      "head": "Stanley Barmoi[?]",
+      "wife": "Emily Chesang",
+      "children": [
+        "Chelagat",
+        "Cherotich Rose",
+        "Daniel Benjamin",
+        "Benard",
+        "Daniel",
+        "Eluid",
+        "Kiptoo"
+      ],
+      "note": "Elgeyo Border. Two sons both called Daniel — kept as the page has them."
+    },
+    {
+      "page": "p23",
+      "head": "Arap Mibei",
+      "wife": "Dorcas Chepkiryor",
+      "children": [
+        "Kiprotich",
+        "Nillah",
+        "Chepkemboi",
+        "Cheruto",
+        "Alfred Kiplimo",
+        "Kipleting",
+        "Chepkosgei",
+        "Chelagat"
+      ],
+      "note": "Kipkaren River."
+    },
+    {
+      "page": "p23",
+      "head": "Alexander Tanui (Kobujoi)",
+      "wife": "Clara Tanui",
+      "children": [
+        "Julia",
+        "Angela",
+        "Stephen lel",
+        "Jane",
+        "Alfred lel",
+        "Leah",
+        "Agatha sister",
+        "Lucy",
+        "Vascalis lel",
+        "Francis",
+        "Mathias",
+        "Jacob",
+        "Mike",
+        "Zacharia"
+      ],
+      "note": "Kobujoi. Fourteen children; the page's own count at the foot is seven boys and six daughters, and Jacob and Mike are marked twins."
+    },
+    {
+      "page": "p24",
+      "head": "Simon Rop Kipchwany[?]",
+      "wife": "Mary Rop",
+      "children": [
+        "Esther Chemeli",
+        "David Sang",
+        "Rose Rop",
+        "Juliana Sawe",
+        "Solomon Sang",
+        "Cornelius Lelei",
+        "Abraham Tuwei",
+        "Susan Kurgat",
+        "Ambrose Sang",
+        "Elizabeth Sang",
+        "John Sang",
+        "Julius Sang",
+        "Diana Sang"
+      ],
+      "note": "Mogoon."
+    },
+    {
+      "page": "p24",
+      "head": "Dominic Chuge",
+      "wife": "Jacinta Chuge",
+      "children": [
+        "Scolastica Cheset[?]",
+        "Pascal Kipkorir",
+        "Robert Kipchumba Too",
+        "Kimutai Kipruto[?]",
+        "Alfred Too Kipyego",
+        "Julius Too",
+        "Januarius Too",
+        "Susan Surkan[?]"
+      ],
+      "note": "Lelwak."
+    },
+    {
+      "page": "p24",
+      "head": "Georgina Chepkorir",
+      "wife": null,
+      "children": [
+        "Chelulei",
+        "Kibel",
+        "Kilele"
+      ],
+      "note": "Emdin / Simbi / Chematich. The page calls her section 'Sisterhood' and names no husband — three children, no father written."
+    },
+    {
+      "page": "p25",
+      "head": "Busienei",
+      "wife": "Dinah Chebasukut",
+      "children": [
+        "Chesang",
+        "Chepchirchir",
+        "Kiprono",
+        "Chebiwot",
+        "Judy"
+      ],
+      "note": "Simbi / Lelmotok, Kesses."
+    },
+    {
+      "page": "p25",
+      "head": "Christopher Chumo",
+      "wife": "Ritha Tapkeron Chumo",
+      "children": [
+        "Rose Chepkemboi",
+        "Denis Kiprono Koech",
+        "Agatta Cheruto",
+        "Felix Koech",
+        "Stephen Koech",
+        "John Koech",
+        "Alfred Kipngetich[?]",
+        "Sally Chebichiny",
+        "Magret Chelimo",
+        "Joyce Cherobon",
+        "Flora Chebet",
+        "Esther Chesang",
+        "Denis Chemutai"
+      ],
+      "note": "Thirteen."
+    },
+    {
+      "page": "p25",
+      "head": "Vincent Sitienei",
+      "wife": "Catherina Senge Sitienei",
+      "children": [
+        "Regina Chepkemboi",
+        "Musa Kipkoech",
+        "Mika Cheptoo",
+        "Josephina Chepngetich",
+        "Noah Kipkoech",
+        "Susan Chebwambok",
+        "Cyrus Kirwa",
+        "William Kiprono",
+        "Reuben Kiplagat",
+        "Daniel Kipkogei",
+        "Victor Kibet"
+      ],
+      "note": "Emdin. Eleven: the first four on page 25, the rest continuing at the top of page 26."
+    },
+    {
+      "page": "p26",
+      "head": "Peter Sum",
+      "wife": "Agatha Chepkoech Sum",
+      "children": [
+        "Chilee Cheruto",
+        "Norah Chebet",
+        "Emanuel",
+        "Enock Kiptoo"
+      ],
+      "note": "Cheptiret."
+    },
+    {
+      "page": "p26",
+      "head": "Thomas Sum",
+      "wife": "Marcellah Chepkogei",
+      "children": [
+        "Nelly Chepkorir",
+        "Jackline Chemutai",
+        "Zipora Chemeli",
+        "Mercy Cheruto",
+        "Enock Kiplagat",
+        "Emanuel Kiprotich",
+        "Drubena Chepnyetich"
+      ],
+      "note": "Kamobo – Kapsabet."
+    },
+    {
+      "page": "p26",
+      "head": "Joseph Koech",
+      "wife": "Grace Cherotich Koech",
+      "children": [
+        "Jackline Chepkorir",
+        "Noah Kipruto",
+        "Hosea Kipchirchir",
+        "Phila Chelimo",
+        "Ruth Chemeli",
+        "Baula Chemutai"
+      ],
+      "note": "Cheptiret. The first three on page 26, the last three at the top of page 27."
+    }
+  ],
+  "summaries": [
+    {
+      "page": "p27",
+      "of": "Kiprugut Boror Arap Tuga — grand children, sons' wing",
+      "count": 46,
+      "note": "Numbered 1 to 46; the page's own total line reads 46, with the boys/girls tallies left blank."
+    },
+    {
+      "page": "p28",
+      "of": "Kiprugut Boror Arap Tuga — grand children, daughters' wing",
+      "count": 62,
+      "note": "Numbered 1 to 62 and stopping at 62, although the detail pages go on — Marcellah's seven and Grace's six are not yet numbered, so this summary is unfinished rather than wrong."
+    }
+  ]
+}
