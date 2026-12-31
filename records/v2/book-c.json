@@ -475,6 +475,91 @@
       "name": "Baula Chemutai",
       "gender": "f",
       "page": "p27"
+    },
+    {
+      "name": "Reuben Cheluguy",
+      "gender": "m",
+      "page": "p29",
+      "note": "Son of Chelegui Boror Kiprop, number 4 in page 7's summary, where he is written 'Rewben Chelegui'. Page 29, his own sheet, spells him Reuben Cheluguy and gives him two wives and fourteen children."
+    },
+    {
+      "name": "Jane Chesang Cheluguy",
+      "gender": "f",
+      "page": "p29"
+    },
+    {
+      "name": "Ruth Chepngetich Cheluguy",
+      "gender": "f",
+      "page": "p29"
+    },
+    {
+      "name": "Rachel Chelimo",
+      "gender": "f",
+      "page": "p29"
+    },
+    {
+      "name": "Rebecca Cherotich",
+      "gender": "f",
+      "page": "p29"
+    },
+    {
+      "name": "Benna Cheruto",
+      "gender": "f",
+      "page": "p29"
+    },
+    {
+      "name": "Joel Kipchirchir",
+      "gender": "m",
+      "page": "p29",
+      "note": "Page 29 adds 'vs.' after this line — meaning unclear, so the name stands as written and the mark is recorded here."
+    },
+    {
+      "name": "Daniel Kimutai",
+      "gender": "m",
+      "page": "p29"
+    },
+    {
+      "name": "David Kipkoech",
+      "gender": "m",
+      "page": "p29"
+    },
+    {
+      "name": "Sammy Kipkosgei",
+      "gender": "m",
+      "page": "p29"
+    },
+    {
+      "name": "William Bill Arusei",
+      "gender": "m",
+      "page": "p29"
+    },
+    {
+      "name": "Christopher Kibiwot Bwo[?]",
+      "gender": "m",
+      "page": "p29",
+      "doubtful": true,
+      "note": "The surname is cut by the crease of the page and cannot be read. Twin of Moses Kiptoo, by the brace the writer drew against their two lines."
+    },
+    {
+      "name": "Moses Kiptoo",
+      "gender": "m",
+      "page": "p29",
+      "note": "Twin of Christopher Kibiwot, by the brace against their two lines."
+    },
+    {
+      "name": "Lydia Chepchumba",
+      "gender": "f",
+      "page": "p29"
+    },
+    {
+      "name": "Victor Kibet",
+      "gender": "m",
+      "page": "p29"
+    },
+    {
+      "name": "Brian Kiprop",
+      "gender": "m",
+      "page": "p29"
     }
   ],
   "unions": [
@@ -698,6 +783,36 @@
         "Baula Chemutai"
       ],
       "note": "Cheptiret. The first three on page 26, the last three at the top of page 27."
+    },
+    {
+      "page": "p29",
+      "head": "Reuben Cheluguy",
+      "wife": "Jane Chesang Cheluguy",
+      "children": [
+        "Rachel Chelimo",
+        "Rebecca Cherotich",
+        "Benna Cheruto",
+        "Joel Kipchirchir",
+        "Daniel Kimutai",
+        "David Kipkoech",
+        "Rose Chebet",
+        "Sammy Kipkosgei",
+        "William Bill Arusei",
+        "Christopher Kibiwot Bwo[?]",
+        "Moses Kiptoo",
+        "Lydia Chepchumba"
+      ],
+      "note": "Twelve children. Christopher Kibiwot and Moses Kiptoo are braced together and marked twins."
+    },
+    {
+      "page": "p29",
+      "head": "Reuben Cheluguy",
+      "wife": "Ruth Chepngetich Cheluguy",
+      "children": [
+        "Victor Kibet",
+        "Brian Kiprop"
+      ],
+      "note": "Two children."
     }
   ],
   "summaries": [

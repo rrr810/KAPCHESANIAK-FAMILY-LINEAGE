@@ -24,3 +24,9 @@ number circled on each: p22, p23, p24, p25, p26, p27, p28. One duplicate photogr
 page 25 arrived with them and is kept once. Read in `records/v2/reading-p22-p28.md`.
 
 The daughters' summary on p28 stops at 62 mid-house, so a page 29 is expected.
+
+## Page 29 (sent 31 December, second batch)
+
+Reuben Cheluguy's own sheet — two wives, fourteen children. Arrived as a WhatsApp
+photograph of a phone screen, so it is stored as a cropped PNG (`p29.png`) rather than a
+JPEG straight from the camera. Read in `records/v2/reading-p29.md`.

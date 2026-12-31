@@ -295,9 +295,10 @@
       "page": "p06"
     },
     {
-      "name": "Reuben Chelegui",
+      "name": "Reuben Cheluguy",
       "gender": "m",
-      "page": "p06"
+      "page": "p06",
+      "note": "Page 7 spells him 'Rewben Chelegui'; page 29, his own sheet, spells him Reuben Cheluguy and gives him two wives and fourteen children."
     },
     {
       "name": "Mary Tapkeon",
@@ -858,7 +859,7 @@
         "Cheptoo Kobot Abraham",
         "Socho Kobot Jimmy",
         "Esther Chepkoech Chemuit",
-        "Reuben Chelegui",
+        "Reuben Cheluguy",
         "Mary Tapkeon"
       ]
     },

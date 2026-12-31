@@ -262,6 +262,7 @@ const RENAMED = {
   "georgina-chepkiorit": "georgina-chepkorir",
   "ritha-chumo": "ritha-tapkeron-chumo",
   "catherine-setienei": "catherina-senge-sitienei",
+  "reuben-chelegui": "reuben-cheluguy",
 };
 
 const data = {
