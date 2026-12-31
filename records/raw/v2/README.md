@@ -16,3 +16,11 @@ Read in full: `records/v2/reading-p01-p10.md` and `records/v2/reading-p11-p21.md
 
 Everything else — `data/family.json`, the build script — is still the 2020 reading until
 the diff is done and the family has seen it.
+
+## Pages 22–28 (sent 31 December)
+
+The daughters' wing, and the grand-children counted twice. Seven sheets named by the
+number circled on each: p22, p23, p24, p25, p26, p27, p28. One duplicate photograph of
+page 25 arrived with them and is kept once. Read in `records/v2/reading-p22-p28.md`.
+
+The daughters' summary on p28 stops at 62 mid-house, so a page 29 is expected.
